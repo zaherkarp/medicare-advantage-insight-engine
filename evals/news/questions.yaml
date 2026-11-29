@@ -16,7 +16,7 @@ _meta:
   known_limits: A story whose relevance is visible only in its summary, not its title, can be missed.
     Relevant sets may therefore be incomplete; vetting should add any story you know is missing.
   frozen_at: '2026-11-29'
-  content_sha256: 24121ccea48f5bb5a98b1f62d17db35654e5499e80329f37db1fc390374ffb18
+  content_sha256: 1ac15119811b5fa6c672bb5de3a10e94e963d8fec7853ba76742cc79f4995c38
   content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8;
     see ma_signal_monitor.research.news.questions.questions_sha256
   scored_items: every item whose vetting is not rejected
@@ -486,30 +486,24 @@ questions:
   - stories:
     - 766d0564842a5b6c
     - f4221b16253acad7
-    grade: 2
-  - stories:
-    - 54d7a8dce440c68f
-    grade: 2
-  - stories:
-    - b99346eda08bf450
-    grade: 2
-  - stories:
-    - 1e94c9e86e314b6f
-    grade: 2
-  - stories:
     - 6535fffed23526aa
     grade: 2
   - stories:
+    - 54d7a8dce440c68f
     - aa647a8610e3cca0
     grade: 2
   - stories:
+    - b99346eda08bf450
     - 796c1d37c2045c92
     grade: 2
   - stories:
+    - 1e94c9e86e314b6f
     - d7a763302ceeb8ea
+    - ca0b9982f18368e1
     grade: 2
   - stories:
     - 20f7b3ff0c1d1278
+    - 093202a2854fb393
     grade: 2
   - stories:
     - 15704bed1be9a1ae
@@ -532,18 +526,12 @@ questions:
   - stories:
     - bade9f3326c0b12e
     grade: 2
-  - stories:
-    - ca0b9982f18368e1
-    grade: 2
-  - stories:
-    - 093202a2854fb393
-    grade: 2
   distractors: []
   failure_mode_targeted: A long tail of near-empty docket entries; the answer is spread across many stories.
   query_source: drafted
   vetting: edited
   note: 'Owner vetting (2026-11-29): tracker and docket entries graded 2, as 2027 star-ratings suits.
-    Each payer''s entries form one unit.'
+    Each payer''s news and docket entries form one unit; the five-payer roundup is its own unit.'
 - id: news-dev-020
   query: which big insurers are pulling back from Medicare Advantage for 2027 and cutting plans
   question_type: natural_language
