@@ -58,15 +58,13 @@ def test_every_pooled_story_is_graded_with_a_reason(pool):
             )
 
 
-def _frozen(pool):
-    f = copy.deepcopy(pool)
-    f["_meta"]["status"] = "frozen (test)"
-    f["_meta"]["content_sha256"] = questions_sha256(f["questions"])
-    return f
+def test_committed_pool_is_frozen_and_unchanged(pool):
+    assert pool["_meta"]["status"].startswith("frozen")
+    assert pool["_meta"]["content_sha256"] == questions_sha256(pool["questions"])
 
 
 def test_merged_units_add_only_positive_grades(pool, questions):
-    merged = P.merged_units(questions, _frozen(pool))
+    merged = P.merged_units(questions, pool)
     by_id = {q["id"]: q for q in questions}
     for p in pool["questions"]:
         positive = [j for j in p["judgments"] if j["grade"] > 0]
@@ -74,9 +72,11 @@ def test_merged_units_add_only_positive_grades(pool, questions):
 
 
 def test_merged_units_refuse_an_unfrozen_or_edited_pool(pool, questions):
+    draft = copy.deepcopy(pool)
+    draft["_meta"]["status"] = "draft, pending owner vetting; not frozen"
     with pytest.raises(P.PoolError, match="not frozen"):
-        P.merged_units(questions, pool)
-    edited = _frozen(pool)
+        P.merged_units(questions, draft)
+    edited = copy.deepcopy(pool)
     edited["questions"][0]["judgments"][0]["grade"] = 2
     with pytest.raises(P.PoolError, match="changed"):
         P.merged_units(questions, edited)

@@ -1,5 +1,7 @@
+# News retrieval track: pooled judgments (FROZEN 2026-11-29).
+# Do not edit: any change breaks content_sha256 and merged_units() refuses the file.
 _meta:
-  status: draft, pending owner vetting; not frozen
+  status: frozen 2026-11-29 after owner vetting (all drafted grades accepted)
   depth: 10
   conditions:
   - A0
@@ -18,6 +20,10 @@ _meta:
     answer in view and no record of which condition returned the story. A summary that does not mention
     the asked-about entity or event gets 0, except roundups that plausibly include it, which get 1 with
     that stated.
+  frozen_at: '2026-11-29'
+  content_sha256: 73a78643fd8f0543c9d0a0db32e2e82d1af492dbce5ec7b9dd49e04d8642f667
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8;
+    see ma_signal_monitor.research.news.questions.questions_sha256
 questions:
 - id: news-dev-001
   query: SCAN Health Plan star ratings lawsuit
