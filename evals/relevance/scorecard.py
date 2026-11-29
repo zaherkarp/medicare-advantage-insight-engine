@@ -63,13 +63,28 @@ def load(path: str, include_excluded: bool = False) -> list[dict]:
     if excluded and not include_excluded:
         items = [it for it in items if it["item_id"] not in excluded]
     using_proposed = all(it.get("label") is None for it in items)
+    meta = dict(data["_meta"], _unlabeled_dropped=0)
+    if not using_proposed:
+        # A partly labeled set is scored on its owner labels only. Filling the
+        # gaps from proposed_label (derived from the gate) would grade the gate
+        # partly on its own guesses. A wholly unlabeled set keeps the proposed
+        # labels, behind the loud circularity warning in report().
+        labeled = [it for it in items if it.get("label")]
+        meta["_unlabeled_dropped"] = len(items) - len(labeled)
+        items = labeled
     for it in items:
         it["_label"] = it.get("label") or it.get("proposed_label")
-    return items, using_proposed, data["_meta"]
+    return items, using_proposed, meta
 
 
 def report(path: str, include_excluded: bool = False) -> None:
     items, using_proposed, meta = load(path, include_excluded)
+    if meta.get("_unlabeled_dropped"):
+        print(
+            f"Partly labeled: scoring the {len(items)} owner-labeled items; "
+            f"{meta['_unlabeled_dropped']} unlabeled items are left out, not "
+            "filled from proposed_label."
+        )
     if using_proposed:
         print("!" * 76)
         print("!!  USING PROPOSED (heuristic) LABELS — NOT OWNER-CONFIRMED.")
