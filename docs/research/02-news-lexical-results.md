@@ -118,9 +118,27 @@ The same pattern is likely elsewhere. For example, 017's top 5 includes
 for 2027", unjudged and arguably related.
 
 **Inference.** Relevant sets drafted by reading titles miss stories, as the
-question PR warned. Every score above is therefore a lower bound for every
-method. The bound is probably loosest for B, which returns the most
-unjudged stories.
+question PR warned. What that does to each metric differs, and the
+direction is only known for one of them:
+
+- **MRR is a lower bound.** Adding a relevant unit can only move the first
+  relevant hit earlier or leave it where it is.
+- **Recall and nDCG have no guaranteed direction.** A newly judged unit
+  inside the top k raises them. One outside the top k enlarges the
+  denominator, or the ideal DCG, without adding to the numerator, and so
+  lowers them. For example, a method that finds the only judged unit has
+  recall@10 of 1.0. If a second relevant unit is found outside its top 10,
+  that becomes 0.5.
+
+So these recall and nDCG figures are not conservative estimates, and later
+experiments should not treat them as such. Which way they move depends on
+whether the missing stories sit inside or outside each method's top k.
+That is exactly what pooled judging (below) would measure. The one
+unjudged story found so far (018) sits at rank 1 for both A0 and B, which
+would raise both.
+
+(Corrected after review: the first version of this section said every
+score was a lower bound, which is true of MRR only.)
 
 **Recommendation (owner decision).** Pool the top 10 of every condition
 across all questions, which is at most a few hundred stories, and judge
