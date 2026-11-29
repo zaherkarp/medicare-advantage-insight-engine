@@ -1,7 +1,7 @@
 # 02. News track: first lexical results
 
 Run `experiments/news/2026-11-29-lexical/` (`results.json`, `report.md`), at
-commit `d06fbc8`, over snapshot `fc5139d1` and the frozen question set
+commit `f701c14`, over snapshot `fc5139d1` and the frozen question set
 `1ac15119` (31 scored: 28 answerable, 3 unanswerable). Conditions are as in
 `01-news-track-protocol.md` §4. Development data only: nothing here is a
 held-out result, and n = 28 answerable questions throughout.
