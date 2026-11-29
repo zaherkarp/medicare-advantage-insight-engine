@@ -44,7 +44,7 @@ questions:
   failure_mode_targeted: 'The insurer''s name is also an ordinary word: substring and prefix matching
     hit lung, calcium and full-body scan stories.'
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: 093202 is a docket entry with no text beyond the caption, so it gets 1. feb9ae is a roundup of
     2027 suits whose summary does not name SCAN; grade it up if you know SCAN is in it.
 - id: news-dev-002
@@ -64,7 +64,7 @@ questions:
   failure_mode_targeted: Three insurers publish identically templated dividend headlines; only the payer
     name separates them.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: This is the case where title-similarity clustering wrongly merged five dividend stories into one
     group.
 - id: news-dev-003
@@ -90,7 +90,7 @@ questions:
   failure_mode_targeted: Many unrelated Anthem stories (provider contracts, data sharing, hospital disputes)
     share the entity name.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: 'The three CourtListener filings are grouped as one unit: same case, and none states the subject
     in its summary.'
 - id: news-dev-004
@@ -114,7 +114,7 @@ questions:
   failure_mode_targeted: CVS appears in many unrelated legal and corporate stories (the split, the opioid
     settlement, the FTC insulin case).
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-005
   query: IDR entities denied recertification
@@ -136,7 +136,7 @@ questions:
   distractors: []
   failure_mode_targeted: The acronym is expanded in some titles and replaced by 'arbiters' in others.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: e1c75d and d626fd report the same decision and form one unit.
 - id: news-dev-006
   query: RPM third-party vendor payment delay
@@ -164,7 +164,7 @@ questions:
   failure_mode_targeted: Acronym in the query, expansion in most titles; the grade-1 stories cover the
     earlier proposal, not the delay.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-007
   query: QBP spending 2026
@@ -179,7 +179,7 @@ questions:
   distractors: []
   failure_mode_targeted: Acronym in the query, spelled out in the only relevant title.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-008
   query: special needs plan footprint changes for 2027
@@ -198,7 +198,7 @@ questions:
   failure_mode_targeted: 'The reverse of the usual direction: the query spells it out, the titles use
     ''SNP'' and ''C-SNPs''.'
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-009
   query: what did CMS rename ICHRA to
@@ -216,7 +216,7 @@ questions:
   distractors: []
   failure_mode_targeted: The old and new names for the same arrangement; later stories use only 'CHOICE'.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: 'The many CHOICE-only stories are left unjudged on purpose: they use the new name but do not say
     it replaced ICHRA.'
 - id: news-dev-010
@@ -237,7 +237,7 @@ questions:
   - 75e8e10d3469065d
   failure_mode_targeted: The acronym never appears in a relevant title.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-011
   query: IBX Medicare Advantage coding settlement
@@ -258,7 +258,7 @@ questions:
   failure_mode_targeted: Titles say 'Independence Blue Cross', never 'IBX'; other IBX stories are about
     hospital disputes.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-012
   query: Medicare coverage of weight-loss drugs
@@ -294,7 +294,7 @@ questions:
   distractors: []
   failure_mode_targeted: No relevant title says 'weight loss'; they say GLP-1, Bridge or BALANCE.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: 'Employer and commercial GLP-1 coverage stories are not judged relevant: the query asks about
     Medicare.'
 - id: news-dev-013
@@ -326,7 +326,7 @@ questions:
   distractors: []
   failure_mode_targeted: '''Ghost networks'' and ''provider directory accuracy'' name the same problem.'
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: The five proposed-rule stories form one unit. The grade-1 stories are about directories generally
     or commercial plans.
 - id: news-dev-014
@@ -346,7 +346,7 @@ questions:
   failure_mode_targeted: Titles say 'CenterWell', 'joint venture' and 'BlackRock' rather than 'sells'
     or 'primary care clinics'.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: All four report the same deal.
 - id: news-dev-015
   query: Medicare Improvement Fund premium rebate
@@ -368,7 +368,7 @@ questions:
   distractors: []
   failure_mode_targeted: The official program name against the popular '$90 payments' framing.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-016
   query: Medicare Advantage plans hit with enrollment sanctions
@@ -426,7 +426,7 @@ questions:
   failure_mode_targeted: Stories about the July recalculation of the 2026 ratings use nearly the same
     words.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-018
   query: Medicare Advantage upcoding settlements
@@ -462,16 +462,16 @@ questions:
   - 9f2e2bdf0377a60c
   failure_mode_targeted: Each settlement is a separate unit, so returning one many times earns nothing.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: The UnitedHealthcare-TeamHealth case is commercial emergency department upcoding, not Medicare
     Advantage.
 - id: news-dev-019
   query: which insurers have sued CMS over their 2027 star ratings
   question_type: multi_story
   answerable: true
-  expected_answer: News coverage confirms at least Centene, CVS/Aetna, Healthfirst and Alignment; the
-    trackers list further star-ratings suits (SCAN, Mount Carmel, Elevance, BCBS Rhode Island, UPMC for
-    You and others) without stating the ratings year.
+  expected_answer: At least Centene, CVS/Aetna, Healthfirst, Alignment, SCAN, Mount Carmel, Elevance,
+    BCBS Rhode Island, UPMC for You, Verda and Molina, from news coverage plus the litigation trackers
+    and dockets.
   relevant:
   - stories:
     - feb9ae90e1e3041a
@@ -491,52 +491,52 @@ questions:
     grade: 2
   - stories:
     - 6535fffed23526aa
-    grade: 1
+    grade: 2
   - stories:
     - aa647a8610e3cca0
-    grade: 1
+    grade: 2
   - stories:
     - 796c1d37c2045c92
-    grade: 1
+    grade: 2
   - stories:
     - d7a763302ceeb8ea
-    grade: 1
+    grade: 2
   - stories:
     - 20f7b3ff0c1d1278
-    grade: 1
+    grade: 2
   - stories:
     - 15704bed1be9a1ae
     - 536ea430b33e71d2
-    grade: 1
+    grade: 2
   - stories:
     - a8e4f47e1255a1d0
     - e1dea8763ee0a56b
-    grade: 1
+    grade: 2
   - stories:
     - cc173fc05ec472ad
     - e9de69afb5a76b9a
-    grade: 1
+    grade: 2
   - stories:
     - 438394178acdadf8
-    grade: 1
+    grade: 2
   - stories:
     - 266a5081d7ebc25b
-    grade: 1
+    grade: 2
   - stories:
     - bade9f3326c0b12e
-    grade: 1
+    grade: 2
   - stories:
     - ca0b9982f18368e1
-    grade: 1
+    grade: 2
   - stories:
     - 093202a2854fb393
-    grade: 1
+    grade: 2
   distractors: []
   failure_mode_targeted: A long tail of near-empty docket entries; the answer is spread across many stories.
   query_source: drafted
-  vetting: pending
-  note: Tracker and docket entries get 1 because their text never states which ratings year is at issue.
-    Each payer's entries form one unit. Please check these grades.
+  vetting: edited
+  note: 'Owner vetting (2026-11-29): tracker and docket entries graded 2, as 2027 star-ratings suits.
+    Each payer''s entries form one unit.'
 - id: news-dev-020
   query: which big insurers are pulling back from Medicare Advantage for 2027 and cutting plans
   question_type: natural_language
@@ -578,7 +578,7 @@ questions:
   distractors: []
   failure_mode_targeted: 'A long natural-language question: an all-terms-required matcher returns nothing.'
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-021
   query: how much will standalone Part D premiums change in 2027
@@ -610,7 +610,7 @@ questions:
   failure_mode_targeted: A good answer needs both sides; a ranker that returns only the most-repeated
     story misses the conflict.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: The KFF 50% coverage is one unit across seven outlets.
 - id: news-dev-022
   query: what share of Medicare beneficiaries are enrolled in Medicare Advantage
@@ -631,7 +631,7 @@ questions:
   distractors: []
   failure_mode_targeted: Three correct numbers that disagree; a good result shows why.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-023
   query: Medicare Advantage enrollment share projected for 2036
@@ -645,7 +645,7 @@ questions:
   distractors: []
   failure_mode_targeted: One exact number, in a title.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-024
   query: how many Medicare beneficiaries will have their plans terminated at the end of 2026
@@ -664,7 +664,7 @@ questions:
   distractors: []
   failure_mode_targeted: The query's wording ('terminated') matches only one of the two titles.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-025
   query: why is Providence Health Plan shutting down
@@ -684,7 +684,7 @@ questions:
   failure_mode_targeted: A why-question; a separate Providence story about MA plans owing it $1B is a
     strong distractor.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-026
   query: did the court let Aetna force Jefferson Health into arbitration over its level of severity policy
@@ -702,7 +702,7 @@ questions:
   distractors: []
   failure_mode_targeted: The query's affirmative wording against a denial in the evidence.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-027
   query: did UnitedHealth's independent audit look at how it denies claims
@@ -726,7 +726,7 @@ questions:
   failure_mode_targeted: The relevant evidence says the audit did not cover denials; a story that only
     reports the audit is grade 1.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-028
   query: Clover Health star ratings court win appealed
@@ -753,7 +753,7 @@ questions:
   failure_mode_targeted: Clover is a pure MA insurer whose stories often lack MA vocabulary; the appeal
     is by CMS, not Clover.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
 - id: news-dev-029
   query: what does the end of the Part D premium stabilization demonstration mean for Medicare Advantage
@@ -781,7 +781,7 @@ questions:
   failure_mode_targeted: Only one story takes the Medicare Advantage angle; the rest report the end of
     the program in general.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: The announcement coverage is one unit. It and the KFF analysis get 1 because neither addresses
     Medicare Advantage, which is what the query asks.
 - id: news-dev-030
@@ -794,7 +794,7 @@ questions:
   - 21e334eacd6e700a
   failure_mode_targeted: 'Must abstain: the 2028 Advance Notice is not in the snapshot.'
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: Absence checked by reading every title and by a substring scan of titles and summaries for 'advance
     notice' (0 hits).
 - id: news-dev-031
@@ -808,7 +808,7 @@ questions:
   failure_mode_targeted: 'Must abstain: Kaiser appears in many stories and star-ratings suits are plentiful,
     but no story joins them.'
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: Absence checked by reading every title and by scanning titles and summaries for Kaiser within
     80 characters of 'star rating' (0 hits).
 - id: news-dev-032
@@ -820,6 +820,6 @@ questions:
   distractors: []
   failure_mode_targeted: 'Must abstain: both companies appear constantly; no merger is reported.'
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: Absence checked by reading every title and by scanning for Humana or Cigna near 'acquire' or 'merge'
     (0 hits).
