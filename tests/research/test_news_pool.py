@@ -1,0 +1,82 @@
+"""Tests for the news-track judging pool (research/news/pool.py)."""
+
+import copy
+from pathlib import Path
+
+import pytest
+import yaml
+
+from ma_signal_monitor.research.news import pool as P
+from ma_signal_monitor.research.news.questions import questions_sha256
+
+ROOT = Path(__file__).resolve().parents[2]
+POOL = ROOT / "evals" / "news" / "pool-2026-11-29.yaml"
+QUESTIONS = ROOT / "evals" / "news" / "questions.yaml"
+
+
+@pytest.fixture(scope="module")
+def pool():
+    return yaml.safe_load(POOL.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def questions():
+    return yaml.safe_load(QUESTIONS.read_text(encoding="utf-8"))["questions"]
+
+
+def test_committed_pool_matches_a_fresh_build(pool):
+    fresh = P.build_pool()
+    assert fresh["_meta"]["questions_sha256"] == pool["_meta"]["questions_sha256"]
+    assert fresh["_meta"]["snapshot_sha256"] == pool["_meta"]["snapshot_sha256"]
+    assert [
+        (q["id"], [j["story"] for j in q["judgments"]]) for q in fresh["questions"]
+    ] == [(q["id"], [j["story"] for j in q["judgments"]]) for q in pool["questions"]]
+
+
+def test_pool_never_contains_an_already_judged_story(pool, questions):
+    by_id = {q["id"]: q for q in questions}
+    for p in pool["questions"]:
+        judged = P.judged_stories(by_id[p["id"]])
+        assert not judged & {j["story"] for j in p["judgments"]}, p["id"]
+
+
+def test_pool_is_blind_and_sorted(pool):
+    for p in pool["questions"]:
+        stories = [j["story"] for j in p["judgments"]]
+        assert stories == sorted(stories), p["id"]
+        for j in p["judgments"]:
+            assert set(j) == {"story", "grade", "reason"}, p["id"]
+
+
+def test_every_pooled_story_is_graded_with_a_reason(pool):
+    for p in pool["questions"]:
+        for j in p["judgments"]:
+            assert j["grade"] in (0, 1, 2), (p["id"], j["story"])
+            assert isinstance(j["reason"], str) and j["reason"].strip(), (
+                p["id"],
+                j["story"],
+            )
+
+
+def _frozen(pool):
+    f = copy.deepcopy(pool)
+    f["_meta"]["status"] = "frozen (test)"
+    f["_meta"]["content_sha256"] = questions_sha256(f["questions"])
+    return f
+
+
+def test_merged_units_add_only_positive_grades(pool, questions):
+    merged = P.merged_units(questions, _frozen(pool))
+    by_id = {q["id"]: q for q in questions}
+    for p in pool["questions"]:
+        positive = [j for j in p["judgments"] if j["grade"] > 0]
+        assert len(merged[p["id"]]) == len(by_id[p["id"]]["relevant"]) + len(positive)
+
+
+def test_merged_units_refuse_an_unfrozen_or_edited_pool(pool, questions):
+    with pytest.raises(P.PoolError, match="not frozen"):
+        P.merged_units(questions, pool)
+    edited = _frozen(pool)
+    edited["questions"][0]["judgments"][0]["grade"] = 2
+    with pytest.raises(P.PoolError, match="changed"):
+        P.merged_units(questions, edited)
