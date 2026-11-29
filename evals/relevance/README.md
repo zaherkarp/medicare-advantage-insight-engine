@@ -185,6 +185,18 @@ on the owner-labeled holdout:
       for the current threshold. Do not switch it on. The labels brief payer
       business news, Medicaid/ACA payer news and CMS rulemaking that the gate's
       MA-vocabulary premise excludes; which bar is intended is an owner decision.
+- [x] **The gate becomes a rescue path instead of a filter (policy C).**
+      `backtest.py` compared four policies; C (the threshold, plus any story
+      the gate tiers `brief`) keeps everything the threshold surfaces and adds
+      about 0.3 stories a day. On the 22 stories it adds that no holdout had
+      labeled (`holdout_c_adds_2026-11.yaml`, owner labels), 15 are wanted
+      (9 Brief, 6 Context) and 3 are noise. Shipped as `ma_eligibility_rescue`
+      (#102, default off) and switched on in `deploy-pages.yml` (#104) on
+      2026-11-27; roll back with the repo Variable `MA_ELIGIBILITY_RESCUE=false`.
+      **No golden-set case was added, deliberately.** The golden set gates the
+      relevance *score*, and the rescue changes no score (a test pins that);
+      its behavior is covered by `tests/test_eligibility_rescue.py` instead.
+      Revisit if the rescue ever starts adjusting scores.
 - [ ] **Next (separate PRs):** a source-tier trust rule for the curated FCA/MA
       litigation feeds (the text-only recall blind spot — e.g. *US v. Anthem*
       RADV scored 0.26 and was missed), and a borderline LLM/classifier
