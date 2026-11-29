@@ -7,6 +7,11 @@ story earns nothing extra. Ranks are positions in the retriever's own list,
 so duplicates still occupy the places they take.
 
 "strict" counts grade-2 units only; "lenient" counts grade 1 or 2.
+
+Float sums use ``math.fsum`` (exactly rounded) rather than ``sum``: Python
+3.12 changed ``sum`` on floats to compensated summation, so the same inputs
+gave results differing in the last digit on 3.11 and 3.13, and the committed
+results stopped reproducing across the versions CI runs.
 """
 
 from __future__ import annotations
@@ -60,13 +65,13 @@ def ndcg_at(ranking: list[str], units: list[dict], k: int = 10) -> float | None:
     if not units:
         return None
     ranks = first_ranks(ranking, units)
-    dcg = sum(
+    dcg = math.fsum(
         u["grade"] / math.log2(r + 1)
         for u, r in zip(units, ranks)
         if r is not None and r <= k
     )
     ideal = sorted((u["grade"] for u in units), reverse=True)[:k]
-    idcg = sum(g / math.log2(i + 2) for i, g in enumerate(ideal))
+    idcg = math.fsum(g / math.log2(i + 2) for i, g in enumerate(ideal))
     return dcg / idcg if idcg else None
 
 
@@ -93,8 +98,8 @@ def paired_bootstrap(
         return {"mean_diff": None, "ci95": [None, None], "n": 0}
     rng = random.Random(seed)
     means = sorted(
-        sum(rng.choice(diffs) for _ in range(n)) / n for _ in range(resamples)
+        math.fsum(rng.choice(diffs) for _ in range(n)) / n for _ in range(resamples)
     )
     lo = means[int(0.025 * resamples)]
     hi = means[int(0.975 * resamples) - 1]
-    return {"mean_diff": sum(diffs) / n, "ci95": [lo, hi], "n": n, "seed": seed}
+    return {"mean_diff": math.fsum(diffs) / n, "ci95": [lo, hi], "n": n, "seed": seed}
