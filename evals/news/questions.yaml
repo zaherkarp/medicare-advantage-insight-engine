@@ -1,7 +1,8 @@
-# News retrieval track: development questions (DRAFT).
-# Protocol: docs/research/01-news-track-protocol.md section 5. Vet each item, then freeze.
+# News retrieval track: development questions (FROZEN 2026-11-29).
+# Protocol: docs/research/01-news-track-protocol.md section 5. Do not edit:
+# any change breaks content_sha256 and load_frozen() refuses the file.
 _meta:
-  status: draft, pending owner vetting; not frozen
+  status: frozen 2026-11-29 after owner vetting
   snapshot: evals/news/snapshot
   snapshot_sha256: fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad
   protocol: docs/research/01-news-track-protocol.md
@@ -14,6 +15,11 @@ _meta:
     that the unanswerable questions have no answer. No retriever exists in the repository.
   known_limits: A story whose relevance is visible only in its summary, not its title, can be missed.
     Relevant sets may therefore be incomplete; vetting should add any story you know is missing.
+  frozen_at: '2026-11-29'
+  content_sha256: 24121ccea48f5bb5a98b1f62d17db35654e5499e80329f37db1fc390374ffb18
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8;
+    see ma_signal_monitor.research.news.questions.questions_sha256
+  scored_items: every item whose vetting is not rejected
 questions:
 - id: news-dev-001
   query: SCAN Health Plan star ratings lawsuit
@@ -398,9 +404,10 @@ questions:
   distractors: []
   failure_mode_targeted: Freeze, suspension, sanction and cease-and-desist describe the same kind of action.
   query_source: drafted
-  vetting: pending
-  note: 2c9edb is a state regulator's freeze, not a CMS sanction. Graded 2 because the query does not
-    say CMS; downgrade if it should.
+  vetting: rejected
+  note: '2c9edb is a state regulator''s freeze, not a CMS sanction. Graded 2 because the query does not
+    say CMS; downgrade if it should. Owner vetting (2026-11-29): rejected. It mixed a state regulator''s
+    freeze into a question read as CMS sanctions. Kept in the file, not scored.'
 - id: news-dev-017
   query: which insurers gained or lost in the 2027 star ratings
   question_type: distractor_rich

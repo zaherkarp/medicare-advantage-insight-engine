@@ -5,11 +5,13 @@ pinned snapshot, grades and fields follow protocol §5, and no item contradicts
 itself. Offline and deterministic.
 """
 
+import copy
 from pathlib import Path
 
 import pytest
 import yaml
 
+from ma_signal_monitor.research.news import questions
 from ma_signal_monitor.research.news import snapshot as snap
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -117,7 +119,44 @@ def test_no_story_is_counted_twice_within_a_question(data):
         assert len(q["distractors"]) == len(set(q["distractors"])), q["id"]
 
 
-def test_set_is_not_frozen_while_any_item_is_pending(data):
-    pending = any(q["vetting"] == "pending" for q in data["questions"])
-    if pending:
-        assert "not frozen" in data["_meta"]["status"]
+def test_committed_set_is_frozen_and_unchanged():
+    data = questions.load_frozen(QUESTIONS)
+    assert data["_meta"]["content_sha256"] == questions.questions_sha256(
+        data["questions"]
+    )
+
+
+def _write(tmp_path, data):
+    path = tmp_path / "q.yaml"
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    return path
+
+
+def test_any_edit_after_freezing_is_refused(data, tmp_path):
+    edited = copy.deepcopy(data)
+    edited["questions"][0]["relevant"][0]["grade"] = 1
+    with pytest.raises(questions.QuestionSetError, match="changed since it was frozen"):
+        questions.load_frozen(_write(tmp_path, edited))
+
+
+def test_an_unfrozen_set_is_refused(data, tmp_path):
+    draft = copy.deepcopy(data)
+    draft["_meta"]["status"] = "draft, pending owner vetting; not frozen"
+    with pytest.raises(questions.QuestionSetError, match="not frozen"):
+        questions.load_frozen(_write(tmp_path, draft))
+
+
+def test_a_frozen_set_with_pending_items_is_refused(data, tmp_path):
+    bad = copy.deepcopy(data)
+    bad["questions"][0]["vetting"] = "pending"
+    bad["_meta"]["content_sha256"] = questions.questions_sha256(bad["questions"])
+    with pytest.raises(questions.QuestionSetError, match="pending"):
+        questions.load_frozen(_write(tmp_path, bad))
+
+
+def test_hash_ignores_key_order_but_not_content():
+    a = [{"id": "x", "query": "q", "relevant": []}]
+    b = [{"relevant": [], "query": "q", "id": "x"}]
+    c = [{"id": "x", "query": "q2", "relevant": []}]
+    assert questions.questions_sha256(a) == questions.questions_sha256(b)
+    assert questions.questions_sha256(a) != questions.questions_sha256(c)
