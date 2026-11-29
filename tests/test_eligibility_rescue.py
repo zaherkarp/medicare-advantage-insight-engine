@@ -215,3 +215,32 @@ def test_archive_repair_rebuild_matches_ingestion(real_config):
     assert on["eligibility_tier"] == "brief"
     assert on["public_draft"] is not None
     assert on["relevance_score"] == off["relevance_score"]
+
+
+# -- briefing lede ------------------------------------------------------------
+
+
+def test_lede_counts_rescued_stories(real_config, tmp_path):
+    # The lede summarises the briefing window; it must count a rescued story
+    # the briefing can show, and only when the rescue is on.
+    for flag in (False, True):
+        real_config.ma_eligibility_rescue = flag
+        store = StateStore(tmp_path / f"l{flag}.db", eligibility_rescue=flag)
+        _seed(store, "over", score=0.5, tier="exclude")
+        _seed(store, "brief-under", score=0.2, tier="brief", hours_ago=2)
+        digest = build_digest(store, real_config, now=NOW)
+        store.close()
+        assert digest.lede is not None
+        assert digest.lede.total == (2 if flag else 1)
+
+
+def test_angles_facets_ignore_rescue(tmp_path):
+    # The Angles page reads the same facet query at the archive floor; a
+    # rescued row under that floor must not appear there.
+    store = StateStore(tmp_path / "angles.db", eligibility_rescue=True)
+    _seed(store, "brief-low", score=0.05, tier="brief")
+    since = NOW - timedelta(days=1)
+    assert store.get_recent_story_facets(since, min_score=0.1) == []
+    rows = store.get_recent_story_facets(since, min_score=0.1, include_rescued=True)
+    assert [r["item_id"] for r in rows] == ["brief-low"]
+    store.close()
