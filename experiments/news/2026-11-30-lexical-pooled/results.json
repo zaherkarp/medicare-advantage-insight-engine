@@ -1,0 +1,3767 @@
+{
+  "aggregate": {
+    "A0": {
+      "abstained_on_unanswerable": 3,
+      "answerable_n": 28,
+      "empty_on_answerable": 23,
+      "mrr_lenient": 0.17857142857142858,
+      "mrr_strict": 0.17857142857142858,
+      "ndcg@10": 0.10563159882304822,
+      "recall@10_lenient": 0.07355442176870748,
+      "recall@10_strict": 0.125,
+      "recall@1_lenient": 0.07355442176870748,
+      "recall@1_strict": 0.125,
+      "recall@20_lenient": 0.07355442176870748,
+      "recall@20_strict": 0.125,
+      "recall@5_lenient": 0.07355442176870748,
+      "recall@5_strict": 0.125,
+      "unanswerable_n": 3
+    },
+    "A1": {
+      "abstained_on_unanswerable": 3,
+      "answerable_n": 28,
+      "empty_on_answerable": 23,
+      "mrr_lenient": 0.17857142857142858,
+      "mrr_strict": 0.17857142857142858,
+      "ndcg@10": 0.10563159882304822,
+      "recall@10_lenient": 0.07355442176870748,
+      "recall@10_strict": 0.125,
+      "recall@1_lenient": 0.07355442176870748,
+      "recall@1_strict": 0.125,
+      "recall@20_lenient": 0.07355442176870748,
+      "recall@20_strict": 0.125,
+      "recall@5_lenient": 0.07355442176870748,
+      "recall@5_strict": 0.125,
+      "unanswerable_n": 3
+    },
+    "A1u": {
+      "abstained_on_unanswerable": 3,
+      "answerable_n": 28,
+      "empty_on_answerable": 23,
+      "mrr_lenient": 0.17857142857142858,
+      "mrr_strict": 0.17857142857142858,
+      "ndcg@10": 0.10563159882304822,
+      "recall@10_lenient": 0.07355442176870748,
+      "recall@10_strict": 0.125,
+      "recall@1_lenient": 0.07355442176870748,
+      "recall@1_strict": 0.125,
+      "recall@20_lenient": 0.07355442176870748,
+      "recall@20_strict": 0.125,
+      "recall@5_lenient": 0.07355442176870748,
+      "recall@5_strict": 0.125,
+      "unanswerable_n": 3
+    },
+    "B": {
+      "abstained_on_unanswerable": 0,
+      "answerable_n": 28,
+      "empty_on_answerable": 0,
+      "mrr_lenient": 0.8529503391345497,
+      "mrr_strict": 0.8261646248488353,
+      "ndcg@10": 0.6777982021243576,
+      "recall@10_lenient": 0.6504676870748299,
+      "recall@10_strict": 0.6916666666666667,
+      "recall@1_lenient": 0.3118197278911565,
+      "recall@1_strict": 0.5714285714285714,
+      "recall@20_lenient": 0.7230867346938775,
+      "recall@20_strict": 0.7511904761904762,
+      "recall@5_lenient": 0.5207908163265306,
+      "recall@5_strict": 0.6708333333333333,
+      "unanswerable_n": 3
+    }
+  },
+  "b_abstention": {
+    "fitted_accuracy": 0.9354838709677419,
+    "fitted_threshold": -10.991950976975449,
+    "note": "threshold fitted on the evaluation questions themselves; optimistic",
+    "top_bm25": {
+      "news-dev-001": -15.205549586877812,
+      "news-dev-002": -18.26353112847825,
+      "news-dev-003": -19.934849622621773,
+      "news-dev-004": -16.525521530837146,
+      "news-dev-005": -23.276811968700567,
+      "news-dev-006": -28.565342758493347,
+      "news-dev-007": -10.348232413553593,
+      "news-dev-008": -15.763974440818293,
+      "news-dev-009": -11.418766889811266,
+      "news-dev-010": -17.30479991217785,
+      "news-dev-011": -12.623334284030115,
+      "news-dev-012": -17.53902516907353,
+      "news-dev-013": -10.991950976975449,
+      "news-dev-014": -29.03577744834529,
+      "news-dev-015": -24.190667454603858,
+      "news-dev-017": -16.178210278880147,
+      "news-dev-018": -13.02246174416862,
+      "news-dev-019": -26.123201416768836,
+      "news-dev-020": -23.479441332296442,
+      "news-dev-021": -16.502491200169253,
+      "news-dev-022": -13.000543431898318,
+      "news-dev-023": -20.12484669754589,
+      "news-dev-024": -26.951525654004087,
+      "news-dev-025": -14.859235213589592,
+      "news-dev-026": -39.96972886645359,
+      "news-dev-027": -18.362217320092444,
+      "news-dev-028": -22.793575755878315,
+      "news-dev-029": -31.37861284223487,
+      "news-dev-030": -10.503186651997792,
+      "news-dev-031": -16.817598083357172,
+      "news-dev-032": -9.64686199715405
+    }
+  },
+  "by_type_recall@10_lenient": {
+    "A0": {
+      "acronym": {
+        "mean": 0.09722222222222222,
+        "n": 6
+      },
+      "conflicting_sources": {
+        "mean": 0.0,
+        "n": 2
+      },
+      "distractor_rich": {
+        "mean": 0.0,
+        "n": 1
+      },
+      "entity_ambiguity": {
+        "mean": 0.25,
+        "n": 4
+      },
+      "exact_numeric": {
+        "mean": 0.0,
+        "n": 2
+      },
+      "multi_story": {
+        "mean": 0.07142857142857142,
+        "n": 2
+      },
+      "natural_language": {
+        "mean": 0.0,
+        "n": 3
+      },
+      "negation": {
+        "mean": 0.0,
+        "n": 3
+      },
+      "terminology_drift": {
+        "mean": 0.06666666666666667,
+        "n": 5
+      }
+    },
+    "A1": {
+      "acronym": {
+        "mean": 0.09722222222222222,
+        "n": 6
+      },
+      "conflicting_sources": {
+        "mean": 0.0,
+        "n": 2
+      },
+      "distractor_rich": {
+        "mean": 0.0,
+        "n": 1
+      },
+      "entity_ambiguity": {
+        "mean": 0.25,
+        "n": 4
+      },
+      "exact_numeric": {
+        "mean": 0.0,
+        "n": 2
+      },
+      "multi_story": {
+        "mean": 0.07142857142857142,
+        "n": 2
+      },
+      "natural_language": {
+        "mean": 0.0,
+        "n": 3
+      },
+      "negation": {
+        "mean": 0.0,
+        "n": 3
+      },
+      "terminology_drift": {
+        "mean": 0.06666666666666667,
+        "n": 5
+      }
+    },
+    "A1u": {
+      "acronym": {
+        "mean": 0.09722222222222222,
+        "n": 6
+      },
+      "conflicting_sources": {
+        "mean": 0.0,
+        "n": 2
+      },
+      "distractor_rich": {
+        "mean": 0.0,
+        "n": 1
+      },
+      "entity_ambiguity": {
+        "mean": 0.25,
+        "n": 4
+      },
+      "exact_numeric": {
+        "mean": 0.0,
+        "n": 2
+      },
+      "multi_story": {
+        "mean": 0.07142857142857142,
+        "n": 2
+      },
+      "natural_language": {
+        "mean": 0.0,
+        "n": 3
+      },
+      "negation": {
+        "mean": 0.0,
+        "n": 3
+      },
+      "terminology_drift": {
+        "mean": 0.06666666666666667,
+        "n": 5
+      }
+    },
+    "B": {
+      "acronym": {
+        "mean": 0.4166666666666667,
+        "n": 6
+      },
+      "conflicting_sources": {
+        "mean": 0.5833333333333334,
+        "n": 2
+      },
+      "distractor_rich": {
+        "mean": 0.6,
+        "n": 1
+      },
+      "entity_ambiguity": {
+        "mean": 0.6916666666666667,
+        "n": 4
+      },
+      "exact_numeric": {
+        "mean": 0.9,
+        "n": 2
+      },
+      "multi_story": {
+        "mean": 0.4107142857142857,
+        "n": 2
+      },
+      "natural_language": {
+        "mean": 0.8333333333333334,
+        "n": 3
+      },
+      "negation": {
+        "mean": 0.8888888888888888,
+        "n": 3
+      },
+      "terminology_drift": {
+        "mean": 0.6783333333333333,
+        "n": 5
+      }
+    }
+  },
+  "comparisons": {
+    "A0->A1u": {
+      "hit@10_lenient_mcnemar": {
+        "a_only": 0,
+        "b_only": 0,
+        "discordant": 0,
+        "p_value": 1.0
+      },
+      "mrr_strict_bootstrap": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_diff": 0.0,
+        "n": 28,
+        "seed": 20261129
+      },
+      "ndcg@10_bootstrap": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_diff": 0.0,
+        "n": 28,
+        "seed": 20261129
+      }
+    },
+    "A0->B": {
+      "hit@10_lenient_mcnemar": {
+        "a_only": 0,
+        "b_only": 20,
+        "discordant": 20,
+        "p_value": 1.9073486328125e-06
+      },
+      "mrr_strict_bootstrap": {
+        "ci95": [
+          0.4826863925548136,
+          0.8068181818181818
+        ],
+        "mean_diff": 0.6475931962774067,
+        "n": 28,
+        "seed": 20261129
+      },
+      "ndcg@10_bootstrap": {
+        "ci95": [
+          0.44585111135345423,
+          0.6913756173738445
+        ],
+        "mean_diff": 0.5721666033013094,
+        "n": 28,
+        "seed": 20261129
+      }
+    },
+    "A1->B": {
+      "hit@10_lenient_mcnemar": {
+        "a_only": 0,
+        "b_only": 20,
+        "discordant": 20,
+        "p_value": 1.9073486328125e-06
+      },
+      "mrr_strict_bootstrap": {
+        "ci95": [
+          0.4826863925548136,
+          0.8068181818181818
+        ],
+        "mean_diff": 0.6475931962774067,
+        "n": 28,
+        "seed": 20261129
+      },
+      "ndcg@10_bootstrap": {
+        "ci95": [
+          0.44585111135345423,
+          0.6913756173738445
+        ],
+        "mean_diff": 0.5721666033013094,
+        "n": 28,
+        "seed": 20261129
+      }
+    },
+    "A1u->A1": {
+      "hit@10_lenient_mcnemar": {
+        "a_only": 0,
+        "b_only": 0,
+        "discordant": 0,
+        "p_value": 1.0
+      },
+      "mrr_strict_bootstrap": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_diff": 0.0,
+        "n": 28,
+        "seed": 20261129
+      },
+      "ndcg@10_bootstrap": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean_diff": 0.0,
+        "n": 28,
+        "seed": 20261129
+      }
+    }
+  },
+  "provenance": {
+    "conditions": [
+      "A0",
+      "A1u",
+      "A1",
+      "B"
+    ],
+    "git": {
+      "commit": "8aeadf3434769abd6719b385c66d2608363d155d",
+      "dirty": false
+    },
+    "judgments": "frozen question set plus pooled judgments",
+    "pool": {
+      "content_sha256": "73a78643fd8f0543c9d0a0db32e2e82d1af492dbce5ec7b9dd49e04d8642f667",
+      "depth": 10,
+      "file_sha256": "b3fe4c7d9ad168f7693b14a897efe53ffea4d21c953797d0eb62eaf76c29762e",
+      "path": "evals/news/pool-2026-11-29.yaml",
+      "units_added": 23
+    },
+    "python": "3.13.18",
+    "questions_scored": 31,
+    "questions_sha256": "1ac15119811b5fa6c672bb5de3a10e94e963d8fec7853ba76742cc79f4995c38",
+    "run_at": "2026-11-30T03:14:54+00:00",
+    "snapshot_sha256": "fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad",
+    "sqlite": "3.53.1"
+  },
+  "questions": [
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.7607055879158356,
+          "recall@10_lenient": 0.6,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.2,
+          "recall@1_strict": 0.3333333333333333,
+          "recall@20_lenient": 0.8,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.4,
+          "recall@5_strict": 0.6666666666666666,
+          "returned": 929,
+          "top": [
+            "20f7b3ff0c1d1278",
+            "1c7db6e71960adb3",
+            "827041b75a7fc9f6",
+            "80dc796ac6b703e4",
+            "cfff4c98dca6b71c",
+            "766d0564842a5b6c",
+            "4a71ee6205d11c41",
+            "83a72c828dde3404",
+            "fdabada91e738c32",
+            "54d7a8dce440c68f",
+            "393a0fadce988061",
+            "69ea513923f5a81a",
+            "30ad79d92199e95d",
+            "f4221b16253acad7",
+            "946e6bd6e67699c6",
+            "796c1d37c2045c92",
+            "cc937ff7ce861ac3",
+            "15704bed1be9a1ae",
+            "feb9ae90e1e3041a",
+            "33e37300600dedf3"
+          ],
+          "unit_ranks": [
+            2,
+            1,
+            9,
+            65,
+            19
+          ]
+        }
+      },
+      "id": "news-dev-001",
+      "query": "SCAN Health Plan star ratings lawsuit",
+      "question_type": "entity_ambiguity"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 1.0,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 1.0,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 1.0,
+          "recall@5_strict": 1.0,
+          "returned": 1,
+          "top": [
+            "b9ad52c92883bbd6"
+          ],
+          "unit_ranks": [
+            1
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 1.0,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 1.0,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 1.0,
+          "recall@5_strict": 1.0,
+          "returned": 1,
+          "top": [
+            "b9ad52c92883bbd6"
+          ],
+          "unit_ranks": [
+            1
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 1.0,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 1.0,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 1.0,
+          "recall@5_strict": 1.0,
+          "returned": 1,
+          "top": [
+            "b9ad52c92883bbd6"
+          ],
+          "unit_ranks": [
+            1
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 1.0,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 1.0,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 1.0,
+          "recall@5_strict": 1.0,
+          "returned": 63,
+          "top": [
+            "b9ad52c92883bbd6",
+            "2be0b86c07680ac3",
+            "be6ef99d307c8137",
+            "4ef62945b988d78a",
+            "833da707afd2621c",
+            "555eab6f676cedca",
+            "27fe1e8f60444709",
+            "1583c9c0249c3567",
+            "40910f2687ad8df6",
+            "00ecf672546b3ae5",
+            "398f1c820afbb56d",
+            "bb8dd0f08d314620",
+            "ed904ab6829721a3",
+            "ddbd9c390f40397d",
+            "22ab1c290c3ec360",
+            "8fbeed63a17b03ab",
+            "d3d2b7fda44e25c9",
+            "91a843a9bfbe047e",
+            "c49543bcf2e28e3f",
+            "85c484cccc0e58d8"
+          ],
+          "unit_ranks": [
+            1
+          ]
+        }
+      },
+      "id": "news-dev-002",
+      "query": "Humana quarterly dividend",
+      "question_type": "entity_ambiguity"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.7601875334318685,
+          "recall@10_lenient": 0.5,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.5,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 0.5,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.5,
+          "recall@5_strict": 1.0,
+          "returned": 779,
+          "top": [
+            "8d88b116df8b63bf",
+            "369949b4a27c15af",
+            "fddbb82df43581cc",
+            "bd208f0ed957a2d4",
+            "bac6adbd73c5fb46",
+            "6cf4ba3573768448",
+            "e2f6f5d5961c265f",
+            "c5a38d5f2be4e64e",
+            "ad7b740992dd2e55",
+            "dd621d9aaf6b78d0",
+            "e34fb100a4dca234",
+            "32120b558bf864af",
+            "05fe18fb8f9462c2",
+            "ec1f39e8adcfa714",
+            "e17fcd0de7ee18e6",
+            "d2937bef93fcae77",
+            "1c664363b638cea0",
+            "8ef6e6b854323150",
+            "5e713b888483c008",
+            "b9e251a20148f093"
+          ],
+          "unit_ranks": [
+            1,
+            25
+          ]
+        }
+      },
+      "id": "news-dev-003",
+      "query": "Anthem Medicare Advantage risk adjustment False Claims Act case",
+      "question_type": "entity_ambiguity"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.6202606261352569,
+          "recall@10_lenient": 0.6666666666666666,
+          "recall@10_strict": 0.5,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 0.5,
+          "recall@20_lenient": 0.6666666666666666,
+          "recall@20_strict": 0.5,
+          "recall@5_lenient": 0.3333333333333333,
+          "recall@5_strict": 0.5,
+          "returned": 821,
+          "top": [
+            "54d7a8dce440c68f",
+            "827041b75a7fc9f6",
+            "766d0564842a5b6c",
+            "80dc796ac6b703e4",
+            "1e94c9e86e314b6f",
+            "f4221b16253acad7",
+            "feb9ae90e1e3041a",
+            "87433e8dccf2d717",
+            "cfff4c98dca6b71c",
+            "4a71ee6205d11c41",
+            "9cb19516d97816c2",
+            "946e6bd6e67699c6",
+            "83a72c828dde3404",
+            "d3fd2af2243f85fa",
+            "e4ac122c11e73998",
+            "393a0fadce988061",
+            "14c723b192273710",
+            "94a708988d75ecbb",
+            "266a5081d7ebc25b",
+            "6d06cfe84188d0f8"
+          ],
+          "unit_ranks": [
+            1,
+            137,
+            7
+          ]
+        }
+      },
+      "id": "news-dev-004",
+      "query": "CVS lawsuit over Medicare Advantage star ratings",
+      "question_type": "entity_ambiguity"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.6387878864795979,
+          "recall@10_lenient": 0.3333333333333333,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 0.3333333333333333,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.3333333333333333,
+          "recall@5_strict": 1.0,
+          "returned": 1,
+          "top": [
+            "e1c75da7fdc4603e"
+          ],
+          "unit_ranks": [
+            1,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.6387878864795979,
+          "recall@10_lenient": 0.3333333333333333,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 0.3333333333333333,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.3333333333333333,
+          "recall@5_strict": 1.0,
+          "returned": 1,
+          "top": [
+            "e1c75da7fdc4603e"
+          ],
+          "unit_ranks": [
+            1,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.6387878864795979,
+          "recall@10_lenient": 0.3333333333333333,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 0.3333333333333333,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.3333333333333333,
+          "recall@5_strict": 1.0,
+          "returned": 1,
+          "top": [
+            "e1c75da7fdc4603e"
+          ],
+          "unit_ranks": [
+            1,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.9540734464808885,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.6666666666666666,
+          "recall@5_strict": 1.0,
+          "returned": 43,
+          "top": [
+            "e1c75da7fdc4603e",
+            "5b32bbd3ae670451",
+            "d626fd03e5cce4c0",
+            "b8182c70782bad15",
+            "c77834d7279837fd",
+            "320cd829cc8fcf0f",
+            "ad69e7e2d096798c",
+            "ed286f376eee6a69",
+            "3d1a32d02dcf300f",
+            "ad3134d12c23b0d8",
+            "43b18070de9371cf",
+            "f52fc76a63288408",
+            "881e0d590f8a3d7d",
+            "64e8df3e1a041cdb",
+            "9beff9bde3de0dd6",
+            "b935372b8dca6304",
+            "1bfca62281a799e2",
+            "98361d3819638365",
+            "e38c32af5df6fbb5",
+            "c404f536c63d4225"
+          ],
+          "unit_ranks": [
+            1,
+            2,
+            6
+          ]
+        }
+      },
+      "id": "news-dev-005",
+      "query": "IDR entities denied recertification",
+      "question_type": "acronym"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.5615443777322888,
+          "recall@10_lenient": 0.25,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.25,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 0.25,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.25,
+          "recall@5_strict": 1.0,
+          "returned": 1,
+          "top": [
+            "cf25e461ef51e59b"
+          ],
+          "unit_ranks": [
+            1,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.5615443777322888,
+          "recall@10_lenient": 0.25,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.25,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 0.25,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.25,
+          "recall@5_strict": 1.0,
+          "returned": 1,
+          "top": [
+            "cf25e461ef51e59b"
+          ],
+          "unit_ranks": [
+            1,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.5615443777322888,
+          "recall@10_lenient": 0.25,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.25,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 0.25,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.25,
+          "recall@5_strict": 1.0,
+          "returned": 1,
+          "top": [
+            "cf25e461ef51e59b"
+          ],
+          "unit_ranks": [
+            1,
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.8272656696288416,
+          "recall@10_lenient": 0.75,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.25,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 0.75,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.5,
+          "recall@5_strict": 1.0,
+          "returned": 198,
+          "top": [
+            "cf25e461ef51e59b",
+            "d253efb508fef82b",
+            "57d3ea12e127b7c0",
+            "9ff11b58182e4db2",
+            "c3952770731894ba",
+            "b25525d7e793859f",
+            "448d2aede510714a",
+            "438dd30a804dc019",
+            "d69321416e314010",
+            "4b01047eaed743c8",
+            "d0f47b8a378323b9",
+            "3375e248b88d1271",
+            "030907d23694d33b",
+            "459fa38ed733822b",
+            "ae9b2cff755e55d0",
+            "5edc15eef43393ce",
+            "41587f785a68862b",
+            "49a90aa95426572d",
+            "1ab356f83de66426",
+            "88d715fb0a8ddc2e"
+          ],
+          "unit_ranks": [
+            1,
+            8,
+            150,
+            2
+          ]
+        }
+      },
+      "id": "news-dev-006",
+      "query": "RPM third-party vendor payment delay",
+      "question_type": "acronym"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 0.02631578947368421,
+          "mrr_strict": 0.02631578947368421,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 188,
+          "top": [
+            "fdabada91e738c32",
+            "53ed9f5a1534cd0a",
+            "782f346b6a5dd19c",
+            "2c4821fe51ae120b",
+            "fb280e660ee7e921",
+            "d3a57847e792f828",
+            "ca927ee7d277158a",
+            "75e8e10d3469065d",
+            "4ab8b833487c3d2c",
+            "de4f97e7ae5fde0f",
+            "67ea6c74954530a4",
+            "19236b6a88d87725",
+            "e8e385347d667002",
+            "a2f217e5f4617b70",
+            "df77ee70bb5c443e",
+            "ebd92fe0061b5933",
+            "e3af62ec02d4ecbb",
+            "8b3f063d1e9b57af",
+            "c71a5bc97094bd91",
+            "ed0feb2154651210"
+          ],
+          "unit_ranks": [
+            38
+          ]
+        }
+      },
+      "id": "news-dev-007",
+      "query": "QBP spending 2026",
+      "question_type": "acronym"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.8596139055669277,
+          "recall@10_lenient": 0.75,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.25,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 0.75,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.75,
+          "recall@5_strict": 1.0,
+          "returned": 1034,
+          "top": [
+            "2365347fce00cb7d",
+            "e02bf40687cc4ada",
+            "dc968ee0e52c1e1a",
+            "d5cbaf94c7a19bf6",
+            "2abb0354c658fad0",
+            "6abc9529ed4b56bc",
+            "2c2869c9697ed9ff",
+            "2ab570405a39b9c1",
+            "92d0501eb39492a7",
+            "53aa7573b89d98fc",
+            "df75d988819e5370",
+            "6094664a9a7bcb31",
+            "af181bed5c7b1075",
+            "40910f2687ad8df6",
+            "ba5489add047444b",
+            "ae7e2c58433a5fe9",
+            "e6300bae7f2c0794",
+            "d57385aca021d0bc",
+            "21663a220135bbff",
+            "df8e34eb892de228"
+          ],
+          "unit_ranks": [
+            1,
+            150,
+            4,
+            2
+          ]
+        }
+      },
+      "id": "news-dev-008",
+      "query": "special needs plan footprint changes for 2027",
+      "question_type": "acronym"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 1.0,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.5,
+          "recall@1_strict": 0.5,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 1.0,
+          "recall@5_strict": 1.0,
+          "returned": 1187,
+          "top": [
+            "208a6e7579702b99",
+            "8cd1dc4e87a9be74",
+            "821a714ee89a2a98",
+            "c9b53ce2812a0ed7",
+            "b0ca061236da4562",
+            "e6053da7e33385ea",
+            "4b822e3a6834b43e",
+            "7f5fb78798f57a83",
+            "e96712493522f957",
+            "8b595734be287972",
+            "48c8aa0f59e8a651",
+            "b935372b8dca6304",
+            "082ab0a51357ed75",
+            "a41fe33fdf5f4e92",
+            "e5b5e72d2d69d2a4",
+            "ea9d91f8822625fd",
+            "6e27b12b5860d248",
+            "c43176f59ce830e9",
+            "fc3ef99798cdf1b4",
+            "883f1b402e5496e2"
+          ],
+          "unit_ranks": [
+            2,
+            1
+          ]
+        }
+      },
+      "id": "news-dev-009",
+      "query": "what did CMS rename ICHRA to",
+      "question_type": "terminology_drift"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 0.015384615384615385,
+          "mrr_strict": 0.015384615384615385,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 67,
+          "top": [
+            "27fe1e8f60444709",
+            "1583c9c0249c3567",
+            "3798f66992ea8f75",
+            "35a69d13c9861b91",
+            "be6ef99d307c8137",
+            "4ef62945b988d78a",
+            "24f585c4b49a5283",
+            "555eab6f676cedca",
+            "74dfea18093aa2d3",
+            "75e8e10d3469065d",
+            "8c39ecaf7cd3e6b9",
+            "ebdf148157f54879",
+            "bc338b6f2a562758",
+            "e7fc308eaa779cd0",
+            "65f64aa1e4611473",
+            "398f1c820afbb56d",
+            "59caa033fdc32201",
+            "883f1b402e5496e2",
+            "b9ad52c92883bbd6",
+            "2be0b86c07680ac3"
+          ],
+          "unit_ranks": [
+            65,
+            null
+          ]
+        }
+      },
+      "id": "news-dev-010",
+      "query": "BCBSMA quarterly financial results",
+      "question_type": "acronym"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 0.09090909090909091,
+          "mrr_strict": 0.09090909090909091,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 634,
+          "top": [
+            "25eef08082e7bb52",
+            "7ba7b8a48c8eeb46",
+            "ef6a2a4eb0b31e1c",
+            "b3288b673b2eabb3",
+            "8d88b116df8b63bf",
+            "34351836520e5807",
+            "bac6adbd73c5fb46",
+            "6cf4ba3573768448",
+            "e2f6f5d5961c265f",
+            "c5a38d5f2be4e64e",
+            "64a1687480879f44",
+            "ad7b740992dd2e55",
+            "fddbb82df43581cc",
+            "dd621d9aaf6b78d0",
+            "e64207ea65fe2131",
+            "68b0dd61495b9811",
+            "85295aa9bc7fbbfd",
+            "e96712493522f957",
+            "3a1364a3e9391d2e",
+            "a0afbc4cd61183e1"
+          ],
+          "unit_ranks": [
+            11
+          ]
+        }
+      },
+      "id": "news-dev-011",
+      "query": "IBX Medicare Advantage coding settlement",
+      "question_type": "acronym"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 0.25,
+          "mrr_strict": 0.25,
+          "ndcg@10": 0.12479899252732746,
+          "recall@10_lenient": 0.125,
+          "recall@10_strict": 0.2,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.125,
+          "recall@20_strict": 0.2,
+          "recall@5_lenient": 0.125,
+          "recall@5_strict": 0.2,
+          "returned": 1176,
+          "top": [
+            "74625bff311cd5e1",
+            "3352cbe0469d9646",
+            "ab0fad0cddad06ca",
+            "1e14291417a03bd9",
+            "3f88526e90fccead",
+            "c3107168d08a926c",
+            "cdc70abf3e019171",
+            "3426884b3d50fe4d",
+            "6b42a55f6c88533c",
+            "75bfa6466eca420f",
+            "ccde958fc9ec5dbb",
+            "6fb19470c8b55784",
+            "818e2da32206cd2d",
+            "48854d862e55a786",
+            "a3ddb87fc7b59a1b",
+            "6ab1e4917f589c52",
+            "7c6fd55d0fb2f1eb",
+            "bfcfd934b9a90a5d",
+            "e4e14987214cd34c",
+            "81138fa34b26eb4c"
+          ],
+          "unit_ranks": [
+            4,
+            304,
+            318,
+            182,
+            110,
+            595,
+            null,
+            40
+          ]
+        }
+      },
+      "id": "news-dev-012",
+      "query": "Medicare coverage of weight-loss drugs",
+      "question_type": "terminology_drift"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.6641573537161203,
+          "recall@10_lenient": 0.6,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.2,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 0.8,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.2,
+          "recall@5_strict": 1.0,
+          "returned": 1316,
+          "top": [
+            "60b2af54c16f37b9",
+            "64a1687480879f44",
+            "c57d86ae3bd3c6a9",
+            "814a07ff0e94b39d",
+            "6a6a5dc80c8a870d",
+            "712e6be549be50bb",
+            "b841ca97a3e96296",
+            "05fe18fb8f9462c2",
+            "e17fcd0de7ee18e6",
+            "ce2e1612fa774dad",
+            "b7280a25ebcf10c2",
+            "c5b815969d58f8c3",
+            "a8aff0a0e382d920",
+            "2c2869c9697ed9ff",
+            "9462ce783fcc47eb",
+            "1c664363b638cea0",
+            "c3e0c17420656a0e",
+            "8f41a3ee61db175e",
+            "b24dc4581bb42c79",
+            "b612399ca5c09fc3"
+          ],
+          "unit_ranks": [
+            1,
+            7,
+            39,
+            18,
+            10
+          ]
+        }
+      },
+      "id": "news-dev-013",
+      "query": "inaccurate provider directories in Medicare Advantage",
+      "question_type": "terminology_drift"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 1.0,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 1.0,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 1.0,
+          "recall@5_strict": 1.0,
+          "returned": 1289,
+          "top": [
+            "c49543bcf2e28e3f",
+            "85c484cccc0e58d8",
+            "98cbbaca60e6ceee",
+            "e0af98353bf91d7b",
+            "17b1de5c19f9ceda",
+            "4645b7d779f1de9f",
+            "d54406bd7538ac55",
+            "c3e0c17420656a0e",
+            "00ecf672546b3ae5",
+            "27788eb9d541d398",
+            "c0e3394d71999c59",
+            "2c2869c9697ed9ff",
+            "c6965e25a961e246",
+            "f57ea373ad532650",
+            "c4ef68c921e35a3b",
+            "780040a53fe7b956",
+            "212aa58185dd94fc",
+            "40910f2687ad8df6",
+            "276b7c28632029e7",
+            "978ba20e38d1440e"
+          ],
+          "unit_ranks": [
+            1
+          ]
+        }
+      },
+      "id": "news-dev-014",
+      "query": "Humana sells stake in its senior primary care clinics",
+      "question_type": "terminology_drift"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.46927872602275644,
+          "recall@10_lenient": 0.3333333333333333,
+          "recall@10_strict": 0.3333333333333333,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 0.3333333333333333,
+          "recall@20_lenient": 0.3333333333333333,
+          "recall@20_strict": 0.3333333333333333,
+          "recall@5_lenient": 0.3333333333333333,
+          "recall@5_strict": 0.3333333333333333,
+          "returned": 1,
+          "top": [
+            "9b3aa4f608402ed4"
+          ],
+          "unit_ranks": [
+            1,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.46927872602275644,
+          "recall@10_lenient": 0.3333333333333333,
+          "recall@10_strict": 0.3333333333333333,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 0.3333333333333333,
+          "recall@20_lenient": 0.3333333333333333,
+          "recall@20_strict": 0.3333333333333333,
+          "recall@5_lenient": 0.3333333333333333,
+          "recall@5_strict": 0.3333333333333333,
+          "returned": 1,
+          "top": [
+            "9b3aa4f608402ed4"
+          ],
+          "unit_ranks": [
+            1,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.46927872602275644,
+          "recall@10_lenient": 0.3333333333333333,
+          "recall@10_strict": 0.3333333333333333,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 0.3333333333333333,
+          "recall@20_lenient": 0.3333333333333333,
+          "recall@20_strict": 0.3333333333333333,
+          "recall@5_lenient": 0.3333333333333333,
+          "recall@5_strict": 0.3333333333333333,
+          "returned": 1,
+          "top": [
+            "9b3aa4f608402ed4"
+          ],
+          "unit_ranks": [
+            1,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.7653606369886217,
+          "recall@10_lenient": 0.6666666666666666,
+          "recall@10_strict": 0.6666666666666666,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 0.3333333333333333,
+          "recall@20_lenient": 0.6666666666666666,
+          "recall@20_strict": 0.6666666666666666,
+          "recall@5_lenient": 0.6666666666666666,
+          "recall@5_strict": 0.6666666666666666,
+          "returned": 675,
+          "top": [
+            "9b3aa4f608402ed4",
+            "1a7badfa7011e4aa",
+            "5a4df1a7ee8c4a1e",
+            "648213f52e5b3023",
+            "3b126b42ef08ad48",
+            "287d972fe43c2b72",
+            "6dd4590707395129",
+            "4b044c51b96b99cc",
+            "a40f020eefc85a5b",
+            "8ac9fcd881b57852",
+            "861b049133810397",
+            "53aa7573b89d98fc",
+            "df75d988819e5370",
+            "c1b4909f471f5be7",
+            "ba51f7bae9fb7c97",
+            "f946347a2c98cbb6",
+            "9fdbd061dea6e2fd",
+            "ee726c35d166c1db",
+            "ed869953aa02a2e0",
+            "bc5368a0d94dc04f"
+          ],
+          "unit_ranks": [
+            1,
+            2,
+            101
+          ]
+        }
+      },
+      "id": "news-dev-015",
+      "query": "Medicare Improvement Fund premium rebate",
+      "question_type": "terminology_drift"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 0.5,
+          "mrr_strict": 0.25,
+          "ndcg@10": 0.45708483435214753,
+          "recall@10_lenient": 0.6,
+          "recall@10_strict": 0.3333333333333333,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.9,
+          "recall@20_strict": 0.6666666666666666,
+          "recall@5_lenient": 0.4,
+          "recall@5_strict": 0.3333333333333333,
+          "returned": 1389,
+          "top": [
+            "cc937ff7ce861ac3",
+            "feb9ae90e1e3041a",
+            "cfff4c98dca6b71c",
+            "c5d5549e2a60da54",
+            "30ad79d92199e95d",
+            "4a71ee6205d11c41",
+            "e4ac122c11e73998",
+            "69ea513923f5a81a",
+            "1973d2dc2b027818",
+            "9cb19516d97816c2",
+            "1e94c9e86e314b6f",
+            "d2e28dcab75463b6",
+            "393a0fadce988061",
+            "83a72c828dde3404",
+            "f4221b16253acad7",
+            "1a9cdfe70a64c9bb",
+            "2ab570405a39b9c1",
+            "60353750de6e7f57",
+            "e5b5e72d2d69d2a4",
+            "ca44d8685f7a7f4f"
+          ],
+          "unit_ranks": [
+            13,
+            21,
+            18,
+            14,
+            5,
+            6,
+            8,
+            4,
+            3,
+            2
+          ]
+        }
+      },
+      "id": "news-dev-017",
+      "query": "which insurers gained or lost in the 2027 star ratings",
+      "question_type": "distractor_rich"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.28807377681070706,
+          "recall@10_lenient": 0.14285714285714285,
+          "recall@10_strict": 0.16666666666666666,
+          "recall@1_lenient": 0.14285714285714285,
+          "recall@1_strict": 0.16666666666666666,
+          "recall@20_lenient": 0.14285714285714285,
+          "recall@20_strict": 0.16666666666666666,
+          "recall@5_lenient": 0.14285714285714285,
+          "recall@5_strict": 0.16666666666666666,
+          "returned": 1,
+          "top": [
+            "b3288b673b2eabb3"
+          ],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.28807377681070706,
+          "recall@10_lenient": 0.14285714285714285,
+          "recall@10_strict": 0.16666666666666666,
+          "recall@1_lenient": 0.14285714285714285,
+          "recall@1_strict": 0.16666666666666666,
+          "recall@20_lenient": 0.14285714285714285,
+          "recall@20_strict": 0.16666666666666666,
+          "recall@5_lenient": 0.14285714285714285,
+          "recall@5_strict": 0.16666666666666666,
+          "returned": 1,
+          "top": [
+            "b3288b673b2eabb3"
+          ],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.28807377681070706,
+          "recall@10_lenient": 0.14285714285714285,
+          "recall@10_strict": 0.16666666666666666,
+          "recall@1_lenient": 0.14285714285714285,
+          "recall@1_strict": 0.16666666666666666,
+          "recall@20_lenient": 0.14285714285714285,
+          "recall@20_strict": 0.16666666666666666,
+          "recall@5_lenient": 0.14285714285714285,
+          "recall@5_strict": 0.16666666666666666,
+          "returned": 1,
+          "top": [
+            "b3288b673b2eabb3"
+          ],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.6758982935636582,
+          "recall@10_lenient": 0.5714285714285714,
+          "recall@10_strict": 0.5,
+          "recall@1_lenient": 0.14285714285714285,
+          "recall@1_strict": 0.16666666666666666,
+          "recall@20_lenient": 0.5714285714285714,
+          "recall@20_strict": 0.5,
+          "recall@5_lenient": 0.5714285714285714,
+          "recall@5_strict": 0.5,
+          "returned": 614,
+          "top": [
+            "b3288b673b2eabb3",
+            "7ba7b8a48c8eeb46",
+            "b3bc8e90605b9cfb",
+            "df8e34eb892de228",
+            "67437a64fecfa8ac",
+            "a58ecfaeab97e7eb",
+            "810226d60c4bf658",
+            "59caa033fdc32201",
+            "c5d5549e2a60da54",
+            "2c6e872be80945e1",
+            "e93250e39f2cb058",
+            "9cb19516d97816c2",
+            "853be84d0894dd9b",
+            "14c723b192273710",
+            "25ca1478c7e046d0",
+            "33e37300600dedf3",
+            "c6abf2e7d9111e4e",
+            "ad1968aab8af153f",
+            "9a8907e9d0f87177",
+            "f9b56cf0f34e1826"
+          ],
+          "unit_ranks": [
+            2,
+            163,
+            152,
+            176,
+            3,
+            1,
+            4
+          ]
+        }
+      },
+      "id": "news-dev-018",
+      "query": "Medicare Advantage upcoding settlements",
+      "question_type": "multi_story"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.4537425745411855,
+          "recall@10_lenient": 0.25,
+          "recall@10_strict": 0.25,
+          "recall@1_lenient": 0.08333333333333333,
+          "recall@1_strict": 0.08333333333333333,
+          "recall@20_lenient": 0.25,
+          "recall@20_strict": 0.25,
+          "recall@5_lenient": 0.25,
+          "recall@5_strict": 0.25,
+          "returned": 863,
+          "top": [
+            "feb9ae90e1e3041a",
+            "1e94c9e86e314b6f",
+            "cc937ff7ce861ac3",
+            "f4221b16253acad7",
+            "d2e28dcab75463b6",
+            "827041b75a7fc9f6",
+            "29769af9cab03fb7",
+            "e4ac122c11e73998",
+            "4a71ee6205d11c41",
+            "5998a011c7d11ab0",
+            "9cb19516d97816c2",
+            "cfff4c98dca6b71c",
+            "2ab570405a39b9c1",
+            "c5d5549e2a60da54",
+            "c85b33a247f41576",
+            "766d0564842a5b6c",
+            "1555b6590c3c6311",
+            "83a72c828dde3404",
+            "d3fd2af2243f85fa",
+            "30ad79d92199e95d"
+          ],
+          "unit_ranks": [
+            1,
+            4,
+            94,
+            25,
+            2,
+            71,
+            70,
+            80,
+            81,
+            76,
+            54,
+            null
+          ]
+        }
+      },
+      "id": "news-dev-019",
+      "query": "which insurers have sued CMS over their 2027 star ratings",
+      "question_type": "multi_story"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 0.5,
+          "ndcg@10": 0.5752494524465629,
+          "recall@10_lenient": 0.5,
+          "recall@10_strict": 0.3333333333333333,
+          "recall@1_lenient": 0.07142857142857142,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.5,
+          "recall@20_strict": 0.3333333333333333,
+          "recall@5_lenient": 0.2857142857142857,
+          "recall@5_strict": 0.3333333333333333,
+          "returned": 1373,
+          "top": [
+            "2ab570405a39b9c1",
+            "fb0a11b031442114",
+            "d2e28dcab75463b6",
+            "821a714ee89a2a98",
+            "af181bed5c7b1075",
+            "853be84d0894dd9b",
+            "2365347fce00cb7d",
+            "51f81f02f48e4990",
+            "c5d5549e2a60da54",
+            "46c4c03641c036c9",
+            "9fda8481491a72b4",
+            "8ef5f57670f428ee",
+            "cc937ff7ce861ac3",
+            "ca44d8685f7a7f4f",
+            "270a3a3d550755d4",
+            "ec0f1342b2de97f2",
+            "84d691270b485e0a",
+            "9eefaca9e72598fd",
+            "d31c4367b13b7d1a",
+            "be3625fcf183542a"
+          ],
+          "unit_ranks": [
+            44,
+            3,
+            84,
+            161,
+            198,
+            234,
+            599,
+            4,
+            21,
+            1,
+            7,
+            10,
+            8,
+            2
+          ]
+        }
+      },
+      "id": "news-dev-020",
+      "query": "which big insurers are pulling back from Medicare Advantage for 2027 and cutting plans",
+      "question_type": "natural_language"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.8038170447138584,
+          "recall@10_lenient": 0.8333333333333334,
+          "recall@10_strict": 0.75,
+          "recall@1_lenient": 0.16666666666666666,
+          "recall@1_strict": 0.25,
+          "recall@20_lenient": 0.8333333333333334,
+          "recall@20_strict": 0.75,
+          "recall@5_lenient": 0.5,
+          "recall@5_strict": 0.5,
+          "returned": 1382,
+          "top": [
+            "648213f52e5b3023",
+            "883422e8fa6b6848",
+            "821a714ee89a2a98",
+            "9753c003036f349d",
+            "bb3b8c16748ea7fb",
+            "e5b5e72d2d69d2a4",
+            "71b90eb4013e4a4e",
+            "2abb0354c658fad0",
+            "af181bed5c7b1075",
+            "7162ea5fe58f8c42",
+            "53a71b7b444dc304",
+            "f946347a2c98cbb6",
+            "c95722e003ab9a78",
+            "ab82d115182ef25e",
+            "d22b4a70ba2f53ab",
+            "e3af62ec02d4ecbb",
+            "0f3d707d1101fc71",
+            "5cbc82ce8a0b2662",
+            "8fd592f45024cc3f",
+            "563662c07dcc3893"
+          ],
+          "unit_ranks": [
+            7,
+            2,
+            1,
+            25,
+            4,
+            6
+          ]
+        }
+      },
+      "id": "news-dev-021",
+      "query": "how much will standalone Part D premiums change in 2027",
+      "question_type": "conflicting_sources"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.46927872602275644,
+          "recall@10_lenient": 0.3333333333333333,
+          "recall@10_strict": 0.3333333333333333,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 0.3333333333333333,
+          "recall@20_lenient": 0.6666666666666666,
+          "recall@20_strict": 0.6666666666666666,
+          "recall@5_lenient": 0.3333333333333333,
+          "recall@5_strict": 0.3333333333333333,
+          "returned": 1395,
+          "top": [
+            "c6abf2e7d9111e4e",
+            "f9e6b35241a029c7",
+            "a7d63340fb51afa1",
+            "8b3f063d1e9b57af",
+            "c0d59e87b5dadd36",
+            "b612399ca5c09fc3",
+            "e6300bae7f2c0794",
+            "9b98fe9229b7111e",
+            "8eb16e466356ec77",
+            "9b3aa4f608402ed4",
+            "65c9d00703db09c9",
+            "d04480b910735879",
+            "c3b36e36aa311ab1",
+            "038d27e0501f122d",
+            "2d0172506ad7dea0",
+            "6e0e3f51b639e53a",
+            "bb8dd0f08d314620",
+            "d8e7c52708bedb90",
+            "294cb0ea15b2e0de",
+            "9fb287aebbec489e"
+          ],
+          "unit_ranks": [
+            30,
+            1,
+            18
+          ]
+        }
+      },
+      "id": "news-dev-022",
+      "query": "what share of Medicare beneficiaries are enrolled in Medicare Advantage",
+      "question_type": "conflicting_sources"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.8955796649110442,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.5,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.5,
+          "recall@5_strict": 1.0,
+          "returned": 1055,
+          "top": [
+            "eff7311838328257",
+            "58a302d53579865a",
+            "0715b0cc8c476df7",
+            "ac601955c06cc47d",
+            "bb8dd0f08d314620",
+            "c6abf2e7d9111e4e",
+            "02857061e1db85eb",
+            "2c6e872be80945e1",
+            "ec0f1342b2de97f2",
+            "3c4ab1cc4af7b058",
+            "4b98ffb0cdd63e4e",
+            "2c2869c9697ed9ff",
+            "71b90eb4013e4a4e",
+            "afef4436ebcedeff",
+            "d8e7c52708bedb90",
+            "91cd25238817f1af",
+            "2c9edb45b7a07ea9",
+            "f214f760a1c578e6",
+            "fac37979561a0d2d",
+            "90ff90403265a020"
+          ],
+          "unit_ranks": [
+            1,
+            6
+          ]
+        }
+      },
+      "id": "news-dev-023",
+      "query": "Medicare Advantage enrollment share projected for 2036",
+      "question_type": "exact_numeric"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.8037911643154334,
+          "recall@10_lenient": 0.8,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.2,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 0.8,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.6,
+          "recall@5_strict": 1.0,
+          "returned": 1405,
+          "top": [
+            "c3b36e36aa311ab1",
+            "2abb0354c658fad0",
+            "c0d59e87b5dadd36",
+            "8eb16e466356ec77",
+            "8512a21c81a0dae2",
+            "568f0a6d38ee6076",
+            "d04480b910735879",
+            "27fdb510908d98f3",
+            "e20bd350c76f2925",
+            "0751990e0a728117",
+            "ab82d115182ef25e",
+            "70e4db56c779cf73",
+            "ccde958fc9ec5dbb",
+            "6bf8cfbc71c4ed93",
+            "687e303f98a49f83",
+            "51ec00e1b5aa81f5",
+            "e5b5e72d2d69d2a4",
+            "b77ade22096af770",
+            "027ae0c4aeaccf62",
+            "8e30f6ed2422515c"
+          ],
+          "unit_ranks": [
+            1,
+            477,
+            6,
+            5,
+            4
+          ]
+        }
+      },
+      "id": "news-dev-024",
+      "query": "how many Medicare beneficiaries will have their plans terminated at the end of 2026",
+      "question_type": "exact_numeric"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 1.0,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 1.0,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 1.0,
+          "recall@5_strict": 1.0,
+          "returned": 1055,
+          "top": [
+            "e33d871e031c3c03",
+            "a71cbf56ea18c2f7",
+            "8e252f6bae72edf5",
+            "0492270a9ff2b0c1",
+            "0b9a90451e18094a",
+            "5748bc2b2a0f1d48",
+            "b89629faeafe4559",
+            "ba62c8ddf4d29086",
+            "dc968ee0e52c1e1a",
+            "3fe20837891c6b55",
+            "33e37300600dedf3",
+            "1b9fb1be8fab0bc5",
+            "2a706273f603d0e2",
+            "8174c828048cb2ba",
+            "b4cb8a583f5b3f5e",
+            "48854d862e55a786",
+            "b286c5704b2743f3",
+            "d84cfe9ff17ff973",
+            "610076141d0f99ae",
+            "8ba9e9813fac1042"
+          ],
+          "unit_ranks": [
+            1
+          ]
+        }
+      },
+      "id": "news-dev-025",
+      "query": "why is Providence Health Plan shutting down",
+      "question_type": "natural_language"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.9502344167898356,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.5,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 1.0,
+          "recall@5_strict": 1.0,
+          "returned": 1391,
+          "top": [
+            "476401f9471bfdb3",
+            "e91f421faff147eb",
+            "8fad3d4674fc9f54",
+            "1fb297071df20406",
+            "08a633694bd0228f",
+            "1ab356f83de66426",
+            "6e27b12b5860d248",
+            "58bdbcccf4802182",
+            "17b1de5c19f9ceda",
+            "3b8fe0e5ba7d8106",
+            "49e8cc3530d2743d",
+            "ea9d91f8822625fd",
+            "46237c9499989c7b",
+            "aff0addc22228580",
+            "8f72fd5955221c0b",
+            "ef998283aa146696",
+            "e5fed4bb3f3aa448",
+            "a41fe33fdf5f4e92",
+            "75254d4937dba147",
+            "fc3ef99798cdf1b4"
+          ],
+          "unit_ranks": [
+            1,
+            3
+          ]
+        }
+      },
+      "id": "news-dev-026",
+      "query": "did the court let Aetna force Jefferson Health into arbitration over its level of severity policy",
+      "question_type": "negation"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.6993694869720469,
+          "recall@10_lenient": 0.6666666666666666,
+          "recall@10_strict": 0.5,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 0.5,
+          "recall@20_lenient": 0.6666666666666666,
+          "recall@20_strict": 0.5,
+          "recall@5_lenient": 0.6666666666666666,
+          "recall@5_strict": 0.5,
+          "returned": 1401,
+          "top": [
+            "b935372b8dca6304",
+            "b88f37e7afd25ed4",
+            "ed0002ab699f6d1c",
+            "821a714ee89a2a98",
+            "3ab4acbd04802e77",
+            "259b592ef93038bc",
+            "ab776a7fbc90a716",
+            "4645b7d779f1de9f",
+            "16e80dbc6af56fda",
+            "8e30f6ed2422515c",
+            "6cffb1e8ee60dd32",
+            "c218cef5193ce497",
+            "49a90aa95426572d",
+            "ad3134d12c23b0d8",
+            "8bfaf005c9becdaa",
+            "3fe20837891c6b55",
+            "811c71ff68d3c0a0",
+            "84d691270b485e0a",
+            "b25525d7e793859f",
+            "ad69e7e2d096798c"
+          ],
+          "unit_ranks": [
+            28,
+            1,
+            2
+          ]
+        }
+      },
+      "id": "news-dev-027",
+      "query": "did UnitedHealth's independent audit look at how it denies claims",
+      "question_type": "negation"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 0.8578802484617967,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.16666666666666666,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 0.3333333333333333,
+          "recall@5_strict": 1.0,
+          "returned": 790,
+          "top": [
+            "5998a011c7d11ab0",
+            "393a0fadce988061",
+            "80dc796ac6b703e4",
+            "c2e2a6fd6f7efce6",
+            "f7dd364de135f1be",
+            "130a03153158645e",
+            "827041b75a7fc9f6",
+            "e4ac122c11e73998",
+            "35a69d13c9861b91",
+            "c5d5549e2a60da54",
+            "d3fd2af2243f85fa",
+            "f1046ab676f6b39b",
+            "fdabada91e738c32",
+            "54d7a8dce440c68f",
+            "cfff4c98dca6b71c",
+            "5c32598b8b595f93",
+            "766d0564842a5b6c",
+            "946e6bd6e67699c6",
+            "4a71ee6205d11c41",
+            "9cb19516d97816c2"
+          ],
+          "unit_ranks": [
+            1,
+            9,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      },
+      "id": "news-dev-028",
+      "query": "Clover Health star ratings court win appealed",
+      "question_type": "negation"
+    },
+    {
+      "answerable": true,
+      "conditions": {
+        "A0": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "A1": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "A1u": {
+          "mrr_lenient": 0.0,
+          "mrr_strict": 0.0,
+          "ndcg@10": 0.0,
+          "recall@10_lenient": 0.0,
+          "recall@10_strict": 0.0,
+          "recall@1_lenient": 0.0,
+          "recall@1_strict": 0.0,
+          "recall@20_lenient": 0.0,
+          "recall@20_strict": 0.0,
+          "recall@5_lenient": 0.0,
+          "recall@5_strict": 0.0,
+          "returned": 0,
+          "top": [],
+          "unit_ranks": [
+            null,
+            null,
+            null
+          ]
+        },
+        "B": {
+          "mrr_lenient": 1.0,
+          "mrr_strict": 1.0,
+          "ndcg@10": 1.0,
+          "recall@10_lenient": 1.0,
+          "recall@10_strict": 1.0,
+          "recall@1_lenient": 0.3333333333333333,
+          "recall@1_strict": 1.0,
+          "recall@20_lenient": 1.0,
+          "recall@20_strict": 1.0,
+          "recall@5_lenient": 1.0,
+          "recall@5_strict": 1.0,
+          "returned": 1424,
+          "top": [
+            "9753c003036f349d",
+            "e5b5e72d2d69d2a4",
+            "781c654b2aa7f14f",
+            "8c5394ba763af410",
+            "818e2da32206cd2d",
+            "ab82d115182ef25e",
+            "3a4e42243583748f",
+            "f946347a2c98cbb6",
+            "6ba55694229cee09",
+            "7f244a05792ac634",
+            "9b3aa4f608402ed4",
+            "3b126b42ef08ad48",
+            "4ad1ccb0e58fa0a4",
+            "648213f52e5b3023",
+            "9fb287aebbec489e",
+            "5d997e7a1ac9ec59",
+            "7162ea5fe58f8c42",
+            "70e4db56c779cf73",
+            "48c8aa0f59e8a651",
+            "35384cae874cecac"
+          ],
+          "unit_ranks": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "id": "news-dev-029",
+      "query": "what does the end of the Part D premium stabilization demonstration mean for Medicare Advantage",
+      "question_type": "natural_language"
+    },
+    {
+      "answerable": false,
+      "conditions": {
+        "A0": {
+          "abstained": true,
+          "returned": 0,
+          "top": []
+        },
+        "A1": {
+          "abstained": true,
+          "returned": 0,
+          "top": []
+        },
+        "A1u": {
+          "abstained": true,
+          "returned": 0,
+          "top": []
+        },
+        "B": {
+          "abstained": false,
+          "returned": 712,
+          "top": [
+            "ec1f39e8adcfa714",
+            "66fa20d3d7fba53e",
+            "34351836520e5807",
+            "761242f1baa2910a",
+            "cfcc56c820e9a4fd",
+            "3af8a3f337152294",
+            "3e90652321b830f3",
+            "478508af0a6b0b72",
+            "5d997e7a1ac9ec59",
+            "d4abf8464599baa8",
+            "b3288b673b2eabb3",
+            "1ad083e75120dc66",
+            "6c71e91135fd8f8f",
+            "4b440d8b6d9fa794",
+            "4448272a8e917aa1",
+            "1ea3d2bb4f9d6db7",
+            "141bb2f50c1c48f8",
+            "8fd592f45024cc3f",
+            "c2e2a6fd6f7efce6",
+            "d57385aca021d0bc"
+          ]
+        }
+      },
+      "id": "news-dev-030",
+      "query": "2028 Medicare Advantage advance notice payment increase",
+      "question_type": "unanswerable"
+    },
+    {
+      "answerable": false,
+      "conditions": {
+        "A0": {
+          "abstained": true,
+          "returned": 0,
+          "top": []
+        },
+        "A1": {
+          "abstained": true,
+          "returned": 0,
+          "top": []
+        },
+        "A1u": {
+          "abstained": true,
+          "returned": 0,
+          "top": []
+        },
+        "B": {
+          "abstained": false,
+          "returned": 491,
+          "top": [
+            "63129ca5f6e1807f",
+            "766d0564842a5b6c",
+            "e34fb100a4dca234",
+            "1e94c9e86e314b6f",
+            "827041b75a7fc9f6",
+            "f4221b16253acad7",
+            "feb9ae90e1e3041a",
+            "1ecfe2316127be2b",
+            "cfff4c98dca6b71c",
+            "4a71ee6205d11c41",
+            "dc05b92cc208ec29",
+            "9cb19516d97816c2",
+            "8716a48c08726194",
+            "d3fd2af2243f85fa",
+            "80dc796ac6b703e4",
+            "87433e8dccf2d717",
+            "393a0fadce988061",
+            "83a72c828dde3404",
+            "ce942f102d330d01",
+            "fcef9244f40dced1"
+          ]
+        }
+      },
+      "id": "news-dev-031",
+      "query": "Kaiser Permanente lawsuit over 2027 star ratings",
+      "question_type": "unanswerable"
+    },
+    {
+      "answerable": false,
+      "conditions": {
+        "A0": {
+          "abstained": true,
+          "returned": 0,
+          "top": []
+        },
+        "A1": {
+          "abstained": true,
+          "returned": 0,
+          "top": []
+        },
+        "A1u": {
+          "abstained": true,
+          "returned": 0,
+          "top": []
+        },
+        "B": {
+          "abstained": false,
+          "returned": 506,
+          "top": [
+            "7d80a688d39dbb41",
+            "3c9a05ab006ea544",
+            "b3bc8e90605b9cfb",
+            "25607f38faea98e1",
+            "9fb287aebbec489e",
+            "7544a720ccd10101",
+            "40910f2687ad8df6",
+            "3d6b9460a03785cd",
+            "396b279e3a9c48b9",
+            "28009c843763dd45",
+            "4c9e13d63dee0570",
+            "e3af62ec02d4ecbb",
+            "c3e0c17420656a0e",
+            "d3d2b7fda44e25c9",
+            "f79cc884ad75284a",
+            "036074c74511aeec",
+            "a6684cba8f5075d1",
+            "e7fc308eaa779cd0",
+            "85c484cccc0e58d8",
+            "a26775b3ff30db2f"
+          ]
+        }
+      },
+      "id": "news-dev-032",
+      "query": "Humana merger with Cigna",
+      "question_type": "unanswerable"
+    }
+  ]
+}

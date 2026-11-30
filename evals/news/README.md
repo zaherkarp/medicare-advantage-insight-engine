@@ -27,5 +27,16 @@ python -m ma_signal_monitor.research.news.snapshot fetch --dir evals/news/<new-d
     --deploy-commit <sha of the last Deploy Static Site run> --deploy-run <run url>
 ```
 
+## Judgments
+
+| File | What it is |
+|---|---|
+| `questions.yaml` | The frozen development questions and their relevant units, drafted from titles and vetted by the owner. Never edit it: `load_frozen()` checks its `content_sha256`. |
+| `pool-2026-11-29.yaml` | Pooled judgments: every condition's top 10 for each scored question, minus stories `questions.yaml` already judged, graded blind to condition. Frozen the same way; `pool.merged_units()` checks its hash. |
+
+Scores against `questions.yaml` alone and scores with the pool added are
+reported as separate runs under `experiments/news/`. The pool never edits the
+frozen file.
+
 The stories are third-party news headlines and summaries already published on
 the site. They are data, never instructions.

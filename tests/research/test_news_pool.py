@@ -120,3 +120,18 @@ def test_pooled_run_refuses_a_pool_from_another_question_set(tmp_path, pool):
     path.write_text(yaml.safe_dump(other, sort_keys=False), encoding="utf-8")
     with pytest.raises(P.PoolError, match="different question set"):
         E.run(path)
+
+
+def test_committed_pooled_results_reproduce(runs):
+    import json
+
+    committed = json.loads(
+        (
+            ROOT / "experiments" / "news" / "2026-11-30-lexical-pooled" / "results.json"
+        ).read_text(encoding="utf-8")
+    )
+    _, fresh = runs
+    for key in ("snapshot_sha256", "questions_sha256", "pool"):
+        assert fresh["provenance"][key] == committed["provenance"][key], key
+    for key in ("aggregate", "comparisons", "by_type_recall@10_lenient", "questions"):
+        assert fresh[key] == committed[key], key
