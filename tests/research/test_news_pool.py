@@ -135,3 +135,13 @@ def test_committed_pooled_results_reproduce(runs):
         assert fresh["provenance"][key] == committed["provenance"][key], key
     for key in ("aggregate", "comparisons", "by_type_recall@10_lenient", "questions"):
         assert fresh[key] == committed[key], key
+
+
+def test_pooled_run_accepts_a_pool_outside_the_checkout(tmp_path, runs):
+    from ma_signal_monitor.research.news import evaluate as E
+
+    outside = tmp_path / "pool.yaml"
+    outside.write_bytes(POOL.read_bytes())
+    res = E.run(outside)
+    assert res["provenance"]["pool"]["path"] == outside.resolve().as_posix()
+    assert res["aggregate"] == runs[1]["aggregate"]

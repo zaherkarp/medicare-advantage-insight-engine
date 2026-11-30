@@ -58,6 +58,15 @@ def _git_commit() -> dict:
     }
 
 
+def _display_path(path: Path) -> str:
+    """Repository-relative path for a file in the checkout, absolute otherwise."""
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(ROOT).as_posix()
+    except ValueError:
+        return resolved.as_posix()
+
+
 def score_question(
     q: dict, ranking: list[str], units: list[dict] | None = None
 ) -> dict:
@@ -152,7 +161,7 @@ def run(pool_path: Path | None = None) -> dict:
             raise P.PoolError("pool was built from a different question set")
         units = P.merged_units(data["questions"], pool)
         pool_prov = {
-            "path": pool_path.resolve().relative_to(ROOT).as_posix(),
+            "path": _display_path(pool_path),
             "file_sha256": hashlib.sha256(pool_path.read_bytes()).hexdigest(),
             "content_sha256": pool["_meta"]["content_sha256"],
             "depth": pool["_meta"]["depth"],
