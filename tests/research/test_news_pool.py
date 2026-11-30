@@ -89,7 +89,12 @@ def test_merged_units_refuse_an_unfrozen_or_edited_pool(pool, questions):
 def runs():
     from ma_signal_monitor.research.news import evaluate as E
 
-    return E.run(), E.run(POOL)
+    from ma_signal_monitor.research.news.retrievers import BASE_CONDITIONS
+
+    return (
+        E.run(conditions=BASE_CONDITIONS),
+        E.run(POOL, conditions=BASE_CONDITIONS),
+    )
 
 
 def test_pooled_run_changes_judgments_not_rankings(runs):
@@ -103,8 +108,8 @@ def test_pooled_run_changes_judgments_not_rankings(runs):
 
 def test_pooled_run_records_its_pool(runs, pool):
     frozen, pooled = runs
-    assert frozen["provenance"]["pool"] is None
-    prov = pooled["provenance"]["pool"]
+    assert frozen["provenance"]["pools"] == []
+    (prov,) = pooled["provenance"]["pools"]
     assert prov["content_sha256"] == pool["_meta"]["content_sha256"]
     assert prov["units_added"] == sum(
         1 for p in pool["questions"] for j in p["judgments"] if j["grade"] > 0
@@ -119,7 +124,7 @@ def test_pooled_run_refuses_a_pool_from_another_question_set(tmp_path, pool):
     path = tmp_path / "pool.yaml"
     path.write_text(yaml.safe_dump(other, sort_keys=False), encoding="utf-8")
     with pytest.raises(P.PoolError, match="different question set"):
-        E.run(path)
+        E.run(path, conditions=("B",))
 
 
 def test_committed_pooled_results_reproduce(runs):
@@ -131,8 +136,10 @@ def test_committed_pooled_results_reproduce(runs):
         ).read_text(encoding="utf-8")
     )
     _, fresh = runs
-    for key in ("snapshot_sha256", "questions_sha256", "pool"):
+    for key in ("snapshot_sha256", "questions_sha256"):
         assert fresh["provenance"][key] == committed["provenance"][key], key
+    # The committed run predates multiple pools and recorded its one pool as "pool".
+    assert fresh["provenance"]["pools"] == [committed["provenance"]["pool"]]
     for key in ("aggregate", "comparisons", "by_type_recall@10_lenient", "questions"):
         assert fresh[key] == committed[key], key
 
@@ -142,6 +149,36 @@ def test_pooled_run_accepts_a_pool_outside_the_checkout(tmp_path, runs):
 
     outside = tmp_path / "pool.yaml"
     outside.write_bytes(POOL.read_bytes())
-    res = E.run(outside)
-    assert res["provenance"]["pool"]["path"] == outside.resolve().as_posix()
+    from ma_signal_monitor.research.news.retrievers import BASE_CONDITIONS
+
+    res = E.run(outside, conditions=BASE_CONDITIONS)
+    assert res["provenance"]["pools"][0]["path"] == outside.resolve().as_posix()
     assert res["aggregate"] == runs[1]["aggregate"]
+
+
+# --- The condition C pool --------------------------------------------------------
+
+POOL_C = ROOT / "evals" / "news" / "pool-2026-11-30-c.yaml"
+
+
+def test_c_pool_rebuilds_and_excludes_every_earlier_judgment(pool, questions):
+    c_pool = yaml.safe_load(POOL_C.read_text(encoding="utf-8"))
+    fresh = P.build_pool(conditions=("C",), exclude=[pool])
+    assert [
+        (q["id"], [j["story"] for j in q["judgments"]]) for q in fresh["questions"]
+    ] == [(q["id"], [j["story"] for j in q["judgments"]]) for q in c_pool["questions"]]
+    assert c_pool["_meta"]["excludes"] == [pool["_meta"]["content_sha256"]]
+    assert c_pool["_meta"]["blind"].startswith("not blind")
+    earlier = P.pooled_stories([pool])
+    by_id = {q["id"]: q for q in questions}
+    for q in c_pool["questions"]:
+        mine = {j["story"] for j in q["judgments"]}
+        assert not mine & earlier.get(q["id"], set()), q["id"]
+        assert not mine & P.judged_stories(by_id[q["id"]]), q["id"]
+
+
+def test_merged_units_refuse_a_story_judged_in_two_pools(pool, questions):
+    twice = copy.deepcopy(pool)
+    twice["_meta"]["content_sha256"] = questions_sha256(twice["questions"])
+    with pytest.raises(P.PoolError, match="judged twice"):
+        P.merged_units(questions, [pool, twice])
