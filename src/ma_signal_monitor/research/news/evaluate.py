@@ -3,6 +3,13 @@
 Usage::
 
     python -m ma_signal_monitor.research.news.evaluate --out experiments/news/<run-id>
+    python -m ma_signal_monitor.research.news.evaluate --out experiments/news/<run-id> \
+        --pool evals/news/pool-<date>.yaml
+
+Without ``--pool`` the relevant units are the frozen question set's own. With
+it, they are the frozen units plus every pooled story graded 1 or 2
+(:func:`pool.merged_units`), and the pool must be frozen and unedited. The
+rankings are identical either way; only the judgments differ.
 
 Writes ``results.json`` (provenance, per-question rankings and metrics,
 aggregates, paired comparisons) and ``report.md`` (the same numbers for
@@ -13,6 +20,7 @@ snapshot and the question set are verified by hash before anything runs.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import platform
 import sqlite3
@@ -23,7 +31,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from statistics import mean
 
+import yaml
+
 from ma_signal_monitor.research.news import metrics as M
+from ma_signal_monitor.research.news import pool as P
 from ma_signal_monitor.research.news import questions as Q
 from ma_signal_monitor.research.news import snapshot as S
 from ma_signal_monitor.research.news.retrievers import CONDITIONS, FtsIndex, build_a0
@@ -47,8 +58,10 @@ def _git_commit() -> dict:
     }
 
 
-def score_question(q: dict, ranking: list[str]) -> dict:
-    units = q["relevant"]
+def score_question(
+    q: dict, ranking: list[str], units: list[dict] | None = None
+) -> dict:
+    units = q["relevant"] if units is None else units
     out: dict = {"returned": len(ranking), "top": ranking[:KEEP]}
     if not q["answerable"]:
         out["abstained"] = len(ranking) == 0
@@ -129,8 +142,24 @@ def b_abstention(per_q: list[dict], index: FtsIndex, qs: dict) -> dict:
     }
 
 
-def run() -> dict:
+def run(pool_path: Path | None = None) -> dict:
     data = Q.load_frozen(QUESTIONS)
+    units = None
+    pool_prov = None
+    if pool_path is not None:
+        pool = yaml.safe_load(pool_path.read_text(encoding="utf-8"))
+        if pool["_meta"]["questions_sha256"] != data["_meta"]["content_sha256"]:
+            raise P.PoolError("pool was built from a different question set")
+        units = P.merged_units(data["questions"], pool)
+        pool_prov = {
+            "path": pool_path.resolve().relative_to(ROOT).as_posix(),
+            "file_sha256": hashlib.sha256(pool_path.read_bytes()).hexdigest(),
+            "content_sha256": pool["_meta"]["content_sha256"],
+            "depth": pool["_meta"]["depth"],
+            "units_added": sum(
+                1 for p in pool["questions"] for j in p["judgments"] if j["grade"] > 0
+            ),
+        }
     manifest = S.read_manifest(SNAPSHOT)
     raw = S.load_raw(SNAPSHOT, manifest)
     stories = S.load_corpus(SNAPSHOT)
@@ -146,7 +175,12 @@ def run() -> dict:
                 "question_type": q["question_type"],
                 "answerable": q["answerable"],
                 "conditions": {
-                    c: score_question(q, retr[c](q["query"])) for c in CONDITIONS
+                    c: score_question(
+                        q,
+                        retr[c](q["query"]),
+                        None if units is None else units[q["id"]],
+                    )
+                    for c in CONDITIONS
                 },
             }
         )
@@ -161,6 +195,10 @@ def run() -> dict:
             "python": platform.python_version(),
             "sqlite": sqlite3.sqlite_version,
             "conditions": list(CONDITIONS),
+            "judgments": "frozen question set only"
+            if pool_prov is None
+            else "frozen question set plus pooled judgments",
+            "pool": pool_prov,
         },
         "aggregate": {c: aggregate(per_q, c) for c in CONDITIONS},
         "by_type_recall@10_lenient": {
@@ -179,13 +217,26 @@ def _f(x) -> str:
 def report(res: dict) -> str:
     p = res["provenance"]
     agg = res["aggregate"]
+    pool = p.get("pool")
+    title = "# News track: first lexical results"
+    if pool:
+        title += " (pooled judgments)"
     lines = [
-        "# News track: first lexical results",
+        title,
         "",
         f"Run {p['run_at']} at commit `{p['git']['commit'][:12]}`"
         f"{' (dirty)' if p['git']['dirty'] else ''}; snapshot `{p['snapshot_sha256'][:12]}`, "
         f"questions `{p['questions_sha256'][:12]}` ({p['questions_scored']} scored).",
         "",
+    ]
+    if pool:
+        lines += [
+            f"Judgments: the frozen set plus pool `{pool['path']}` (content "
+            f"`{pool['content_sha256'][:12]}`, depth {pool['depth']}), which adds "
+            f"{pool['units_added']} units.",
+            "",
+        ]
+    lines += [
         "## Aggregates (answerable questions)",
         "",
         "| Metric | " + " | ".join(CONDITIONS) + " |",
@@ -279,8 +330,11 @@ def report(res: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--pool", type=Path, default=None)
     args = parser.parse_args(argv)
-    res = run()
+    res = run(args.pool)
+    if (args.out / "results.json").exists():
+        raise SystemExit(f"{args.out}/results.json exists; a run is never overwritten")
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "results.json").write_text(
         json.dumps(res, indent=2, sort_keys=True) + "\n", encoding="utf-8"

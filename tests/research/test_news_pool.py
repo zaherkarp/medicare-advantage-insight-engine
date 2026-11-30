@@ -80,3 +80,43 @@ def test_merged_units_refuse_an_unfrozen_or_edited_pool(pool, questions):
     edited["questions"][0]["judgments"][0]["grade"] = 2
     with pytest.raises(P.PoolError, match="changed"):
         P.merged_units(questions, edited)
+
+
+# --- Pooled scoring (evaluate --pool) ----------------------------------------
+
+
+@pytest.fixture(scope="module")
+def runs():
+    from ma_signal_monitor.research.news import evaluate as E
+
+    return E.run(), E.run(POOL)
+
+
+def test_pooled_run_changes_judgments_not_rankings(runs):
+    frozen, pooled = runs
+    for f, p in zip(frozen["questions"], pooled["questions"], strict=True):
+        assert f["id"] == p["id"]
+        for c in f["conditions"]:
+            assert f["conditions"][c]["top"] == p["conditions"][c]["top"]
+            assert f["conditions"][c]["returned"] == p["conditions"][c]["returned"]
+
+
+def test_pooled_run_records_its_pool(runs, pool):
+    frozen, pooled = runs
+    assert frozen["provenance"]["pool"] is None
+    prov = pooled["provenance"]["pool"]
+    assert prov["content_sha256"] == pool["_meta"]["content_sha256"]
+    assert prov["units_added"] == sum(
+        1 for p in pool["questions"] for j in p["judgments"] if j["grade"] > 0
+    )
+
+
+def test_pooled_run_refuses_a_pool_from_another_question_set(tmp_path, pool):
+    from ma_signal_monitor.research.news import evaluate as E
+
+    other = copy.deepcopy(pool)
+    other["_meta"]["questions_sha256"] = "0" * 64
+    path = tmp_path / "pool.yaml"
+    path.write_text(yaml.safe_dump(other, sort_keys=False), encoding="utf-8")
+    with pytest.raises(P.PoolError, match="different question set"):
+        E.run(path)
