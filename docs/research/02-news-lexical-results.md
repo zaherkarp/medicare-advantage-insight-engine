@@ -6,6 +6,11 @@ commit `f701c14`, over snapshot `fc5139d1` and the frozen question set
 `01-news-track-protocol.md` §4. Development data only: nothing here is a
 held-out result, and n = 28 answerable questions throughout.
 
+§1 to §4 report the run against the frozen judgments and are kept as they
+were. §5 re-scores the same rankings with the pooled judgments added, run
+`experiments/news/2026-11-30-lexical-pooled/`. Where the two disagree on an
+absolute number, §5 is the better estimate.
+
 ---
 
 ## 1. Headline numbers
@@ -150,11 +155,71 @@ advantage is 20 questions to 0. But the absolute numbers will move.
 
 ---
 
-## 5. Decisions this run suggests, none taken
+## 5. Pooled re-score
+
+Run `experiments/news/2026-11-30-lexical-pooled/` at commit `8aeadf3`,
+scoring the same rankings as §1 against the frozen judgments plus the
+pooled ones in `evals/news/pool-2026-11-29.yaml` (content `73a78643`). The
+pool is the top 10 of every condition for every scored question, judged
+blind to condition, vetted by the owner, and frozen before any metric was
+computed on it. It added 23 units (20 at grade 1, 3 at grade 2). Rankings
+are unchanged; only the judgments differ.
+
+| Answerable questions (n = 28) | A0, A1u, A1 frozen | A0, A1u, A1 pooled | B frozen | B pooled |
+|---|---|---|---|---|
+| MRR, strict | 0.143 | 0.179 | 0.796 | 0.826 |
+| Recall@10, strict | 0.119 | 0.125 | 0.673 | 0.692 |
+| Recall@10, lenient | 0.068 | 0.074 | 0.587 | 0.650 |
+| nDCG@10 | 0.095 | 0.106 | 0.639 | 0.678 |
+
+A0, A1u and A1 remain identical to one another. A1 -> B is unchanged in
+substance: hit@10 lenient 0 / 20, exact McNemar p < 0.001, MRR strict diff
++0.648 [0.483, 0.807] (was +0.653 [0.489, 0.810]).
+
+**Observation.** The changes are concentrated in four questions.
+
+- **018 (upcoding settlements).** The story §4 flagged was judged grade 2.
+  A0's single result and B's first result are now correct, so A0's
+  reciprocal rank goes from 0 to 1. This is the whole of A0's MRR gain.
+- **017 (who gained or lost in the 2027 ratings).** B had no relevant story
+  in its top 10 under the frozen set. With the pool it has six, at ranks 2
+  to 8, and its first grade-2 hit moves from rank 13 to rank 4.
+- **020 (pulling back from MA).** B's first grade-2 hit moves from rank 3
+  to rank 2.
+- **004, 008, 021, 024.** Pooled grade-1 stories inside B's top 10 raise
+  lenient recall. They do not touch strict metrics.
+
+One movement went the other way: B's nDCG@10 on 023 fell from 1.000 to
+0.896. B already had the only frozen unit at rank 1. The pooled grade-1
+unit sits at rank 6, while the ideal ranking puts it at rank 2, so it adds
+more to the ideal DCG than to B's. A perfect score against one unit is not
+perfect against two.
+
+**What is now exact and what is not.** Every story in any condition's top
+10 is judged, so any metric that only looks at the top 10 is exact with
+respect to these judgments. MRR depends on rank beyond 10 only where the
+first strict hit sits deeper. That is three questions for B (007 at rank
+38, 010 at rank 65, 011 at rank 11) and none for A0, A1u or A1. A story at
+rank 11 is the best those three could do, so B's MRR strict lies in
+[0.826, 0.831], and A0, A1u and A1 are exactly 0.179. Recall@20 is not
+exact, since ranks 11 to 20 are only partly judged. Recall at any depth is
+still measured against a pool, so a relevant story no condition put in its
+top 10 is missing from every denominator. Such a story would lower recall.
+
+**Inference.** The comparison between conditions holds, and the absolute
+numbers moved up modestly, as §4 predicted for the one story it had found.
+The largest correction was to B on 017, where the frozen set had missed
+the stories B retrieved. The pool did not change any conclusion in §2.
+
+---
+
+## 6. Decisions this run suggests, none taken
 
 1. **Pooled judging (§4)** before any further condition is added, so new
    conditions are not scored against a set that systematically misses
-   what they retrieve.
+   what they retrieve. Done for these four conditions (§5). A new
+   condition will need its own top 10 judged the same way before its
+   scores are comparable.
 2. **Owner-written short queries**, to test A0 -> A1u and A1u -> A1 where
    they are not vacuous.
 3. **Acronym and alias expansion** as the next lexical condition (§3).
@@ -162,17 +227,21 @@ advantage is 20 questions to 0. But the absolute numbers will move.
 4. **The production question.** The deployed site search is A0. On these
    queries an OR-ranked BM25 (B) is dramatically better. Shipping that is a
    production change with its own PR and its own owner decision, and it
-   should wait at least for the pooled re-score.
+   should wait at least for the pooled re-score. That re-score is now in
+   §5 and does not change the case.
 
 ## Reproducing
 
 ```bash
 python -m ma_signal_monitor.research.news.evaluate --out <dir>
+python -m ma_signal_monitor.research.news.evaluate --out <dir> \
+    --pool evals/news/pool-2026-11-29.yaml
 ```
 
 `tests/research/test_news_retrieval.py::test_committed_results_reproduce`
-re-runs the evaluation and checks every number against the committed
-`results.json`. The A0 reproduction was also checked once against the
+re-runs the frozen evaluation and checks every number against the committed
+`results.json`; `test_news_pool.py::test_committed_pooled_results_reproduce`
+does the same for the pooled run. The A0 reproduction was also checked once against the
 deployed JavaScript filter, run in Node 22 over the same snapshot. On the
 32 question queries plus 8 edge cases it returned the same stories in the
 same order: 1,598 hits, no mismatches. CI has no Node, so that check is
