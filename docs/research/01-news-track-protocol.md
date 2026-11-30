@@ -120,6 +120,31 @@ condition after A0 runs through the same SQLite FTS5 index over
 | **A1u** | FTS5 with the current `_fts_query` (quoted prefix terms joined by AND); results in the same newest-first order as A0, no ranking | Matching only: fields and match rule change, order does not |
 | **A1** | The same FTS5 match as A1u, ordered by `bm25()` | Ranking only: identical candidate set to A1u |
 | **B** | FTS5 with the same quoted prefix terms joined by OR, ordered by `bm25()` | The conjunction only: same ranker and tokenizer as A1 |
+| **C** | B's query with acronym and alias expansions appended as OR'd FTS5 phrases, ordered by `bm25()` | The expansions only: a query with none returns exactly B's ranking. Added 2026-11-30, after the first run (§4a) |
+
+**§4a. Condition C (added 2026-11-30, after the first run).** The first run
+found that B fails on acronym questions because the acronym never appears in
+the relevant story (`02-news-lexical-results.md` §3). That analysis names the
+failing acronyms, so a table written from it would fix those questions by
+construction. The table is therefore assembled mechanically from sources
+written without the questions in view, and nothing in it is curated:
+
+- the CMS public glossary (`https://www.cms.gov/acronyms`), pinned as
+  `evals/news/aliases/cms-glossary-2026-11-30.json`, every row kept;
+- the production payer alias groups (`ma_signal_monitor/payers.py`);
+- acronyms the corpus defines itself in "Long Form (ABBR)" patterns, kept
+  only where the long form's initials spell the acronym.
+
+Acronyms are matched case-sensitively in the query and payer aliases as whole
+words, case-insensitively. The table is what a deployable system could use,
+so C measures what such a table buys, including the noise of acronyms with
+several unrelated expansions. It is not expected to fix every acronym
+question: an acronym no source defines (the owner decided on 2026-11-30 not
+to write one in) stays a failure.
+
+C's top 10 is pooled and judged before C is scored, like the first pool. That
+pool cannot be blind to condition: every story in it was returned by C and by
+no earlier condition. This is reported with the result.
 
 A1u to A1 measures what ranking buys, on an identical candidate set. A1 to B
 measures what requiring every term costs. The first assessment predicted the
