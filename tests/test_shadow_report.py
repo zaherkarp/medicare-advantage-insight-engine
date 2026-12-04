@@ -279,3 +279,34 @@ def test_scorecard_skips_items_excluded_from_scoring(tmp_path):
     assert [it["item_id"] for it in kept] == ["keep"]
     both, _, _ = scorecard.load(str(holdout), include_excluded=True)
     assert [it["item_id"] for it in both] == ["keep", "reused"]
+
+
+def test_scorecard_partly_labeled_scores_owner_labels_only(tmp_path):
+    # proposed_label comes from the gate; on a partly labeled set it must not
+    # stand in for the missing owner labels.
+    from evals.relevance import scorecard
+
+    holdout = tmp_path / "h.yaml"
+    items = [
+        {"item_id": "a", "label": "irrelevant", "proposed_label": "relevant_brief"},
+        {"item_id": "b", "label": None, "proposed_label": "relevant_brief"},
+        {"item_id": "c", "label": None, "proposed_label": "relevant_brief"},
+    ]
+    holdout.write_text(yaml.safe_dump({"_meta": {"n": 3}, "items": items}))
+    kept, using_proposed, meta = scorecard.load(str(holdout))
+    assert not using_proposed
+    assert [it["item_id"] for it in kept] == ["a"]
+    assert [it["_label"] for it in kept] == ["irrelevant"]
+    assert meta["_unlabeled_dropped"] == 2
+
+
+def test_scorecard_unlabeled_keeps_proposed_labels(tmp_path):
+    # A wholly unlabeled set still runs on proposed labels, behind the warning.
+    from evals.relevance import scorecard
+
+    holdout = tmp_path / "h.yaml"
+    items = [{"item_id": "a", "label": None, "proposed_label": "irrelevant"}]
+    holdout.write_text(yaml.safe_dump({"_meta": {"n": 1}, "items": items}))
+    kept, using_proposed, meta = scorecard.load(str(holdout))
+    assert using_proposed and kept[0]["_label"] == "irrelevant"
+    assert meta["_unlabeled_dropped"] == 0

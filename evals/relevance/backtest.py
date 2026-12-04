@@ -117,10 +117,11 @@ def accuracy(holdout_path: str) -> dict:
     from evals.relevance.scorecard import load
 
     items, _, meta = load(holdout_path)
-    # Score only stories the owner labeled. scorecard.load fills a missing
-    # label from proposed_label, which is derived from the gate itself, so a
-    # partly labeled set would grade the policies partly on their own guesses.
-    total = len(items)
+    # Score only stories the owner labeled: proposed_label is derived from the
+    # gate, so it must never grade the policies. scorecard.load already drops
+    # unlabeled items from a partly labeled set and reports how many; a wholly
+    # unlabeled set comes back with proposed labels, removed here.
+    total = len(items) + meta.get("_unlabeled_dropped", 0)
     items = [it for it in items if it.get("label")]
     brief = [it for it in items if it["_label"] == "relevant_brief"]
     wanted = [
