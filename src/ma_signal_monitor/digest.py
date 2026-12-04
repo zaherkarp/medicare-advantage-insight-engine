@@ -147,13 +147,19 @@ def _build_lede(store: StateStore, config: AppConfig, now: datetime, since: date
     current = [
         _facet_dict(r)
         for r in store.get_recent_story_facets(
-            since=since, min_score=config.digest_min_score, until=now
+            since=since,
+            min_score=config.digest_min_score,
+            until=now,
+            include_rescued=True,
         )
     ]
     previous = [
         _facet_dict(r)
         for r in store.get_recent_story_facets(
-            since=prev_since, min_score=config.digest_min_score, until=since
+            since=prev_since,
+            min_score=config.digest_min_score,
+            until=since,
+            include_rescued=True,
         )
     ]
     return build_lede(current, previous, now, config)

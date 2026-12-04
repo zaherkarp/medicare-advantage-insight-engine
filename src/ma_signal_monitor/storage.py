@@ -1002,6 +1002,7 @@ class StateStore:
         since: datetime,
         min_score: float = 0.0,
         until: datetime | None = None,
+        include_rescued: bool = False,
     ) -> list[sqlite3.Row]:
         """Return every windowed story with just the lens facets, uncapped.
 
@@ -1015,6 +1016,12 @@ class StateStore:
         exclusive, ``min_score`` floor, representatives only via
         ``duplicate_of IS NULL``). No LIMIT: the windows are time-bounded, so a
         single week's public-story set stays small enough to scan whole.
+
+        ``include_rescued`` (the digest lede only) also admits 'brief'-tier
+        rows under ``min_score`` when the store carries ``eligibility_rescue``,
+        so the lede counts the same stories the briefing can show. The Angles
+        page leaves it off: its floor is the archive floor, and a rescued row
+        under that floor is published nowhere else.
         """
         conn = self._get_conn()
         until_clause = ""
@@ -1023,13 +1030,18 @@ class StateStore:
             until_clause = " AND COALESCE(published_date, fetched_at) < ?"
             params.append(until.isoformat())
         elig_clause = self._display_floor_sql()
+        score_clause = (
+            f"(relevance_score >= ? OR {_BRIEF_FLOOR_CLAUSE})"
+            if include_rescued and self.eligibility_rescue
+            else "relevance_score >= ?"
+        )
         rows = conn.execute(
             f"""SELECT item_id, title, link, source_name, published_date,
                        fetched_at, relevance_score, primary_category,
                        categories, entities, states
                   FROM stories
                  WHERE COALESCE(published_date, fetched_at) >= ?{until_clause}
-                   AND relevance_score >= ?
+                   AND {score_clause}
                    AND duplicate_of IS NULL{elig_clause}
                  ORDER BY relevance_score DESC,
                           COALESCE(published_date, fetched_at) DESC""",
