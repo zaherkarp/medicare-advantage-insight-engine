@@ -1,5 +1,8 @@
+# News retrieval track: pooled judgments for condition C (FROZEN 2026-12-06).
+# Do not edit: any change breaks content_sha256 and merged_units() refuses the file.
 _meta:
-  status: draft, pending owner vetting; not frozen
+  status: frozen 2026-12-06 after owner vetting (16 drafted grades accepted; afd1f5 for news-dev-019 raised
+    from 0 to 1)
   depth: 10
   conditions:
   - C
@@ -15,6 +18,10 @@ _meta:
   unit_rule: each newly judged story with grade 1 or 2 is its own unit
   how_judged: 'Judged by Claude from each story''s title and summary, with the question and its expected
     answer in view, by the same rules as pool-2026-11-29. Not blind: every story was returned by C.'
+  frozen_at: '2026-12-06'
+  content_sha256: e10c62b4031ea7a8b37a67f963e9605011de33154612fecd64f7c90d1303ead1
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8;
+    see ma_signal_monitor.research.news.questions.questions_sha256
 questions:
 - id: news-dev-001
   query: SCAN Health Plan star ratings lawsuit
@@ -98,9 +105,9 @@ questions:
     grade: 0
     reason: Trade-group statement on the 2027 ratings; names no lawsuit.
   - story: afd1f54c6d1db5bd
-    grade: 0
-    reason: A 2025 opinion in an earlier Alignment star-ratings case, not the 2027 suit; same rule as
-      this question's first-pool zeros.
+    grade: 1
+    reason: A 2025 opinion in an earlier Alignment star-ratings suit against HHS; not the 2027 suit, but
+      owner-graded 1 as related background on insurers suing over star ratings.
   - story: c2e2a6fd6f7efce6
     grade: 0
     reason: Clover's case is over its 2026 ratings, not a 2027 lawsuit.
