@@ -182,3 +182,24 @@ def test_merged_units_refuse_a_story_judged_in_two_pools(pool, questions):
     twice["_meta"]["content_sha256"] = questions_sha256(twice["questions"])
     with pytest.raises(P.PoolError, match="judged twice"):
         P.merged_units(questions, [pool, twice])
+
+
+def test_committed_c_results_reproduce():
+    """The committed C run re-scores to the same numbers from both frozen pools."""
+    import json
+
+    from ma_signal_monitor.research.news import evaluate as E
+
+    committed = json.loads(
+        (
+            ROOT / "experiments" / "news" / "2026-12-06-lexical-c" / "results.json"
+        ).read_text(encoding="utf-8")
+    )
+    # Reproduce with the conditions and pools the run recorded, so a later
+    # change to the defaults cannot silently change what is compared.
+    pools = [ROOT / p["path"] for p in committed["provenance"]["pools"]]
+    fresh = E.run(pools, conditions=tuple(committed["provenance"]["conditions"]))
+    for key in ("snapshot_sha256", "questions_sha256", "pools", "conditions"):
+        assert fresh["provenance"][key] == committed["provenance"][key], key
+    for key in ("aggregate", "comparisons", "by_type_recall@10_lenient", "questions"):
+        assert fresh[key] == committed[key], key

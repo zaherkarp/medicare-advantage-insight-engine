@@ -33,7 +33,7 @@ python -m ma_signal_monitor.research.news.snapshot fetch --dir evals/news/<new-d
 |---|---|
 | `questions.yaml` | The frozen development questions and their relevant units, drafted from titles and vetted by the owner. Never edit it: `load_frozen()` checks its `content_sha256`. |
 | `pool-2026-11-29.yaml` | Pooled judgments: every condition's top 10 for each scored question, minus stories `questions.yaml` already judged, graded blind to condition. Frozen the same way; `pool.merged_units()` checks its hash. |
-| `pool-2026-11-30-c.yaml` | Pooled judgments for condition C: its top 10 for each scored question, minus every story judged above. Not blind to condition, since every story came from C. |
+| `pool-2026-11-30-c.yaml` | Pooled judgments for condition C: its top 10 for each scored question, minus every story judged above. Not blind to condition, since every story came from C. Frozen 2026-12-06 after owner vetting. |
 
 Scores against `questions.yaml` alone and scores with the pool added are
 reported as separate runs under `experiments/news/`. The pool never edits the
