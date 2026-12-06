@@ -203,3 +203,16 @@ def test_committed_c_results_reproduce():
         assert fresh["provenance"][key] == committed["provenance"][key], key
     for key in ("aggregate", "comparisons", "by_type_recall@10_lenient", "questions"):
         assert fresh[key] == committed[key], key
+
+
+def test_report_renders_for_a_condition_subset_without_a0():
+    """report() must not assume A0 ran: a B and C run renders every section."""
+    from ma_signal_monitor.research.news import evaluate as E
+
+    res = E.run(
+        [POOL, ROOT / "evals" / "news" / "pool-2026-11-30-c.yaml"],
+        conditions=("B", "C"),
+    )
+    text = E.report(res)
+    assert "## Recall@10 (lenient) by question type" in text
+    assert "| A0 |" not in text

@@ -320,7 +320,8 @@ def report(res: dict) -> str:
     lines.append("| Type (n) | " + " | ".join(conds) + " |")
     lines.append("|---|" + "---|" * len(conds))
     for t in types:
-        n = res["by_type_recall@10_lenient"]["A0"][t]["n"]
+        # Counts are the same for every condition; read them from one that ran.
+        n = res["by_type_recall@10_lenient"][conds[0]][t]["n"]
         lines.append(
             f"| {t} ({n}) | "
             + " | ".join(
