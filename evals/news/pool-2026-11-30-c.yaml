@@ -1,0 +1,170 @@
+# News retrieval track: pooled judgments for condition C (FROZEN 2026-12-06).
+# Do not edit: any change breaks content_sha256 and merged_units() refuses the file.
+_meta:
+  status: frozen 2026-12-06 after owner vetting (16 drafted grades accepted; afd1f5 for news-dev-019 raised
+    from 0 to 1)
+  depth: 10
+  conditions:
+  - C
+  snapshot_sha256: fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad
+  questions_sha256: 1ac15119811b5fa6c672bb5de3a10e94e963d8fec7853ba76742cc79f4995c38
+  grades:
+    2: directly answers
+    1: related, partially answers
+    0: not relevant
+  blind: 'not blind: every story here was returned by C; stories sorted by id'
+  excludes:
+  - 73a78643fd8f0543c9d0a0db32e2e82d1af492dbce5ec7b9dd49e04d8642f667
+  unit_rule: each newly judged story with grade 1 or 2 is its own unit
+  how_judged: 'Judged by Claude from each story''s title and summary, with the question and its expected
+    answer in view, by the same rules as pool-2026-11-29. Not blind: every story was returned by C.'
+  frozen_at: '2026-12-06'
+  content_sha256: e10c62b4031ea7a8b37a67f963e9605011de33154612fecd64f7c90d1303ead1
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8;
+    see ma_signal_monitor.research.news.questions.questions_sha256
+questions:
+- id: news-dev-001
+  query: SCAN Health Plan star ratings lawsuit
+  judgments: []
+- id: news-dev-002
+  query: Humana quarterly dividend
+  judgments: []
+- id: news-dev-003
+  query: Anthem Medicare Advantage risk adjustment False Claims Act case
+  judgments: []
+- id: news-dev-004
+  query: CVS lawsuit over Medicare Advantage star ratings
+  judgments: []
+- id: news-dev-005
+  query: IDR entities denied recertification
+  judgments: []
+- id: news-dev-006
+  query: RPM third-party vendor payment delay
+  judgments: []
+- id: news-dev-007
+  query: QBP spending 2026
+  judgments: []
+- id: news-dev-008
+  query: special needs plan footprint changes for 2027
+  judgments: []
+- id: news-dev-009
+  query: what did CMS rename ICHRA to
+  judgments:
+  - story: 5e47c5d145546036
+    grade: 0
+    reason: About other CMS actions, not the ICHRA rename.
+  - story: 8174c828048cb2ba
+    grade: 0
+    reason: About other CMS actions, not the ICHRA rename.
+  - story: 8ba9e9813fac1042
+    grade: 0
+    reason: About other CMS actions, not the ICHRA rename.
+  - story: 8d7a229cd2fce739
+    grade: 0
+    reason: About other CMS actions, not the ICHRA rename.
+  - story: a9e9d4ff089c3ee8
+    grade: 0
+    reason: About other CMS actions, not the ICHRA rename.
+  - story: afd1f54c6d1db5bd
+    grade: 0
+    reason: About other CMS actions, not the ICHRA rename.
+  - story: bc338b6f2a562758
+    grade: 0
+    reason: About other CMS actions, not the ICHRA rename.
+  - story: c2e2a6fd6f7efce6
+    grade: 0
+    reason: About other CMS actions, not the ICHRA rename.
+- id: news-dev-010
+  query: BCBSMA quarterly financial results
+  judgments: []
+- id: news-dev-011
+  query: IBX Medicare Advantage coding settlement
+  judgments: []
+- id: news-dev-012
+  query: Medicare coverage of weight-loss drugs
+  judgments: []
+- id: news-dev-013
+  query: inaccurate provider directories in Medicare Advantage
+  judgments: []
+- id: news-dev-014
+  query: Humana sells stake in its senior primary care clinics
+  judgments: []
+- id: news-dev-015
+  query: Medicare Improvement Fund premium rebate
+  judgments: []
+- id: news-dev-017
+  query: which insurers gained or lost in the 2027 star ratings
+  judgments: []
+- id: news-dev-018
+  query: Medicare Advantage upcoding settlements
+  judgments: []
+- id: news-dev-019
+  query: which insurers have sued CMS over their 2027 star ratings
+  judgments:
+  - story: 9cb19516d97816c2
+    grade: 0
+    reason: Trade-group statement on the 2027 ratings; names no lawsuit.
+  - story: afd1f54c6d1db5bd
+    grade: 1
+    reason: A 2025 opinion in an earlier Alignment star-ratings suit against HHS; not the 2027 suit, but
+      owner-graded 1 as related background on insurers suing over star ratings.
+  - story: c2e2a6fd6f7efce6
+    grade: 0
+    reason: Clover's case is over its 2026 ratings, not a 2027 lawsuit.
+- id: news-dev-020
+  query: which big insurers are pulling back from Medicare Advantage for 2027 and cutting plans
+  judgments: []
+- id: news-dev-021
+  query: how much will standalone Part D premiums change in 2027
+  judgments: []
+- id: news-dev-022
+  query: what share of Medicare beneficiaries are enrolled in Medicare Advantage
+  judgments: []
+- id: news-dev-023
+  query: Medicare Advantage enrollment share projected for 2036
+  judgments: []
+- id: news-dev-024
+  query: how many Medicare beneficiaries will have their plans terminated at the end of 2026
+  judgments: []
+- id: news-dev-025
+  query: why is Providence Health Plan shutting down
+  judgments: []
+- id: news-dev-026
+  query: did the court let Aetna force Jefferson Health into arbitration over its level of severity policy
+  judgments:
+  - story: 17758c617822af1a
+    grade: 0
+    reason: CVS corporate news, not the Aetna and Jefferson arbitration ruling.
+  - story: 44122e0492346888
+    grade: 0
+    reason: CVS corporate news, not the Aetna and Jefferson arbitration ruling.
+  - story: 74dfea18093aa2d3
+    grade: 0
+    reason: CVS corporate news, not the Aetna and Jefferson arbitration ruling.
+  - story: ef998283aa146696
+    grade: 0
+    reason: CVS corporate news, not the Aetna and Jefferson arbitration ruling.
+- id: news-dev-027
+  query: did UnitedHealth's independent audit look at how it denies claims
+  judgments:
+  - story: 62e4cbb380bd1f5a
+    grade: 0
+    reason: A different UnitedHealthcare audit or dispute, not the FTI policy review.
+  - story: ad3134d12c23b0d8
+    grade: 0
+    reason: A different UnitedHealthcare audit or dispute, not the FTI policy review.
+- id: news-dev-028
+  query: Clover Health star ratings court win appealed
+  judgments: []
+- id: news-dev-029
+  query: what does the end of the Part D premium stabilization demonstration mean for Medicare Advantage
+  judgments: []
+- id: news-dev-030
+  query: 2028 Medicare Advantage advance notice payment increase
+  judgments: []
+- id: news-dev-031
+  query: Kaiser Permanente lawsuit over 2027 star ratings
+  judgments: []
+- id: news-dev-032
+  query: Humana merger with Cigna
+  judgments: []
