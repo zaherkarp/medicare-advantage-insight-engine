@@ -33,6 +33,10 @@ dev = [
     "jinja2>=3.1.0",
     "apscheduler>=3.10.0",
     "httpx>=0.27.0",
+    # Exact, and equal to the pin in ci.yml's lint job: ruff's formatting
+    # and rules change between releases, so a local `ruff format` must match
+    # the version CI checks with. Bump both together, in their own PR.
+    "ruff==0.17.7",
 ]
 
 [project.scripts]
