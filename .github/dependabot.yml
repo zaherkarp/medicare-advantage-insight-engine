@@ -1,0 +1,28 @@
+# Dependabot keeps constraints.txt current.
+#
+# constraints.txt pins every package `pip install ".[web,dev]"` resolves to,
+# and CI and the deploy install through it, so versions only move by PR.
+# Without this file nothing moves them, including security fixes. Dependabot
+# reads constraints.txt as a requirements file (it accepts any root .txt file
+# whose lines are all comments or pins) and opens PRs that bump its lines.
+# CI runs the full suite on each PR; the owner merges.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    # Minor and patch bumps arrive as one weekly PR so the set is tested
+    # together; a major version gets its own PR so it can be judged alone.
+    groups:
+      python-minor-and-patch:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    ignore:
+      # ruff is also pinned in ci.yml's lint job, which Dependabot cannot edit.
+      # A bump here alone would leave the two versions different, so ruff is
+      # bumped by hand in both places, in its own PR.
+      - dependency-name: ruff
