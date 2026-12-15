@@ -612,7 +612,11 @@ def test_status_flags_silent_source(sample_config, temp_db):
     resp = TestClient(app).get("/status")
     assert resp.status_code == 200
     assert "Silent sources" in resp.text
-    assert "403 Forbidden" in resp.text
+    assert "403 Forbidden" not in resp.text
+    assert "Last status" in resp.text and "<td>error</td>" in resp.text
+    assert "Last attempt" in resp.text
+    last_attempt = temp_db.get_source_fetch_health()["Test Feed"]["last_attempt_at"]
+    assert last_attempt in resp.text
 
 
 def test_status_no_silent_sources_by_default(client):
@@ -627,6 +631,8 @@ def test_sources_page_flags_silent_source(sample_config, temp_db):
     assert resp.status_code == 200
     assert "gone silent" in resp.text
     assert ">silent<" in resp.text
+    assert "403 Forbidden" not in resp.text
+    assert "never persisted an item in 30d" in resp.text
 
 
 def test_sources_page_no_silent_badge_by_default(client):

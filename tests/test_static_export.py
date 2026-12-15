@@ -5,6 +5,8 @@ import json
 import re
 from datetime import datetime, timedelta
 
+import pytest
+
 from ma_signal_monitor.digest import generate_digest
 from ma_signal_monitor.models import NormalizedItem, ScoredItem
 from ma_signal_monitor.payers import PAYER_GROUPS
@@ -86,6 +88,62 @@ def test_build_creates_expected_pages(tmp_path, sample_config, temp_db):
     assert (out / "states" / "TX.html").exists()
     assert (out / "briefing" / "2024-01-01.html").exists()
     assert counts["stories"] == 2
+
+
+@pytest.mark.parametrize(
+    ("previously_persisted", "last_status"),
+    [(False, "error"), (True, "empty"), (True, "ok"), (False, "unknown")],
+)
+def test_export_keeps_public_health_without_operational_errors(
+    tmp_path, sample_config, temp_db, previously_persisted, last_status
+):
+    """Neither visible cells nor tooltip attributes publish stored diagnostics."""
+    marker = "SYNTHETIC_FETCH_ERROR_CANARY_113"
+    error = f'{marker}: https://example.invalid/?token=fake <detail> "quoted"'
+    stored_status = marker if last_status == "unknown" else last_status
+    now = datetime.utcnow().replace(microsecond=0)
+    first_attempt = (now - timedelta(days=35)).isoformat()
+    last_attempt = (now - timedelta(days=30)).isoformat()
+    run_id = temp_db.start_run()
+    conn = temp_db._get_conn()
+    conn.executemany(
+        """INSERT INTO source_fetch_log
+           (run_id, source_name, fetched_at, status, n_items, n_persisted, error)
+           VALUES (?, 'Test Feed', ?, ?, 1, ?, ?)""",
+        [
+            (run_id, first_attempt, "ok", int(previously_persisted), error),
+            (run_id, last_attempt, stored_status, 0, error),
+        ],
+    )
+    conn.commit()
+    _seed(
+        temp_db,
+        "public-health",
+        "CMS public health signal",
+        category="policy_regulatory",
+    )
+
+    out, counts = _build(tmp_path, sample_config, temp_db)
+
+    for path in out.rglob("*"):
+        if path.is_file():
+            assert marker.encode() not in path.read_bytes(), path.relative_to(out)
+            assert path.suffix not in {".db", ".sqlite", ".sqlite3", ".log"}
+    status = (out / "status.html").read_text()
+    sources = (out / "sources.html").read_text()
+    assert "Test Feed" in status and "Test Feed" in sources
+    assert "<td>2</td>" in status
+    assert f"<td>{last_status}</td>" in status
+    assert "Last attempt" in status and last_attempt in status
+    assert ">silent<" in sources
+    reason = (
+        "last persisted an item 35d ago"
+        if previously_persisted
+        else "never persisted an item in 35d"
+    )
+    assert reason in sources
+    assert counts["stories"] == 1
+    assert temp_db.get_source_fetch_health()["Test Feed"]["last_error"] == error
 
 
 def test_export_omits_sub_floor_stories(tmp_path, sample_config, temp_db):
