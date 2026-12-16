@@ -66,13 +66,13 @@
         <code>sources.yaml</code> — this can be a real bug (e.g. a 403) or an
         external block outside this app's control; check "last status" below.</p>
       <table class="status-table yield-table">
-        <tr><th>Source</th><th>Attempts</th><th>Last status</th><th>Last error</th></tr>
+        <tr><th>Source</th><th>Attempts</th><th>Last status</th><th>Last attempt</th></tr>
         {% for s in silent_sources %}
           <tr class="flagged">
             <th>{{ s.source_name }}</th>
             <td>{{ s.attempts }}</td>
             <td>{{ s.last_status }}</td>
-            <td>{{ s.last_error or '—' }}</td>
+            <td>{{ s.last_attempt_at }}</td>
           </tr>
         {% endfor %}
       </table>
