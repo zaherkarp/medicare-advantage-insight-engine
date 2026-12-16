@@ -12,8 +12,8 @@ near-empty one. This script gives the workflow two checkpoints against that:
 
     archive_guard.py validate <db_path>
         Exit 0 and print the row count if `db_path` is a usable archive
-        (exists, non-empty, passes `PRAGMA integrity_check`, has the core
-        table). Exit 1 with a reason on stderr otherwise. Used right after
+        (exists, passes `PRAGMA integrity_check`, has at least one row in the
+        core table). Exit 1 with a reason on stderr otherwise. Used right after
         the restore, before the job trusts the file.
 
     archive_guard.py rowcount <db_path>
@@ -89,7 +89,7 @@ def _row_count(db_path: Path) -> int:
 
 
 def _validate(db_path: Path) -> tuple[bool, int, str]:
-    """Check that `db_path` is a usable SQLite archive with the core table.
+    """Check that `db_path` is a usable SQLite archive with a populated core table.
 
     Returns (ok, row_count, message). `row_count` is 0 when `ok` is False.
     """
@@ -112,6 +112,8 @@ def _validate(db_path: Path) -> tuple[bool, int, str]:
             if CORE_TABLE not in tables:
                 return False, 0, f"expected table '{CORE_TABLE}' is missing"
             count = conn.execute(f"SELECT COUNT(*) FROM {CORE_TABLE}").fetchone()[0]
+            if count == 0:
+                return False, 0, f"table '{CORE_TABLE}' contains no stories"
             return True, count, "ok"
         finally:
             conn.close()
