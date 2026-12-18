@@ -216,3 +216,20 @@ def test_report_renders_for_a_condition_subset_without_a0():
     text = E.report(res)
     assert "## Recall@10 (lenient) by question type" in text
     assert "| A0 |" not in text
+
+
+def test_evaluator_and_pool_refuse_an_unfrozen_question_file(tmp_path):
+    """--questions only accepts a frozen set: a draft file is refused before scoring."""
+    from ma_signal_monitor.research.news import evaluate as E
+    from ma_signal_monitor.research.news import pool as Pmod
+    from ma_signal_monitor.research.news.questions import QuestionSetError
+
+    draft = tmp_path / "draft.yaml"
+    draft.write_text(
+        "_meta: {status: 'draft, pending owner vetting'}\nquestions: []\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(QuestionSetError):
+        E.run(conditions=("B",), questions=draft)
+    with pytest.raises(QuestionSetError):
+        Pmod.build_pool(conditions=("B",), questions=draft)

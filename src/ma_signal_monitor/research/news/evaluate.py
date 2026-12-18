@@ -167,8 +167,12 @@ def _pool_provenance(path: Path, pool: dict) -> dict:
 def run(
     pool_paths: Path | list[Path] | tuple = (),
     conditions: tuple[str, ...] | list[str] = CONDITIONS,
+    questions: Path = QUESTIONS,
 ) -> dict:
     """Score ``conditions`` over the frozen questions.
+
+    ``questions`` is the frozen question file to score: the long development
+    set by default, or another frozen set such as ``questions-short.yaml``.
 
     ``pool_paths`` are frozen pool files whose positive judgments are added to
     the frozen units, in order. ``conditions`` defaults to every condition; a
@@ -177,7 +181,7 @@ def run(
     if isinstance(pool_paths, Path):
         pool_paths = [pool_paths]
     conditions = tuple(conditions)
-    data = Q.load_frozen(QUESTIONS)
+    data = Q.load_frozen(questions)
     pools = []
     for path in pool_paths:
         pool = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -223,6 +227,7 @@ def run(
             "git": _git_commit(),
             "snapshot_sha256": manifest["sha256"],
             "questions_sha256": data["_meta"]["content_sha256"],
+            "questions_path": _display_path(Path(questions)),
             "questions_scored": len(scored),
             "python": platform.python_version(),
             "sqlite": sqlite3.sqlite_version,
@@ -263,7 +268,8 @@ def report(res: dict) -> str:
         "",
         f"Run {p['run_at']} at commit `{p['git']['commit'][:12]}`"
         f"{' (dirty)' if p['git']['dirty'] else ''}; snapshot `{p['snapshot_sha256'][:12]}`, "
-        f"questions `{p['questions_sha256'][:12]}` ({p['questions_scored']} scored).",
+        f"questions `{p.get('questions_path', 'evals/news/questions.yaml')}` "
+        f"`{p['questions_sha256'][:12]}` ({p['questions_scored']} scored).",
         "",
     ]
     for pool in pools:
@@ -367,8 +373,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pool", type=Path, action="append", default=[])
     parser.add_argument("--conditions", default=",".join(CONDITIONS))
+    parser.add_argument("--questions", type=Path, default=QUESTIONS)
     args = parser.parse_args(argv)
-    res = run(args.pool, tuple(args.conditions.split(",")))
+    res = run(args.pool, tuple(args.conditions.split(",")), args.questions)
     if (args.out / "results.json").exists():
         raise SystemExit(f"{args.out}/results.json exists; a run is never overwritten")
     args.out.mkdir(parents=True, exist_ok=True)
