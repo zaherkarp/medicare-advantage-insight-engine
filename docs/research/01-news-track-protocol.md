@@ -224,6 +224,10 @@ Distractors are documentation only; scoring ignores them. Every item starts
 2. The owner vets every item against the stories themselves: accept, edit, or
    reject, recorded per item. Edits to grades or to the relevant set are kept
    as the label; the draft is not ground truth.
+   Vetting goes tier by tier, never as one "accept all" pass (owner decision,
+   2026-12-18): first the queries and expected answers alone, then the grade-2
+   stories, then the grade-1 stories. Pooled judgments are vetted the same way,
+   grade by grade. Each tier is settled before the next is shown.
 3. The owner adds queries of his own where he can, marked `query_source:
    owner`. There is no log of real site searches (the search runs in the
    reader's browser and GoatCounter records page views only), so owner-written
