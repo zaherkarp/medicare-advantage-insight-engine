@@ -159,7 +159,7 @@ def test_paired_bootstrap_is_deterministic_and_zero_for_equal_inputs():
 
 def test_committed_results_reproduce():
     committed = json.loads(RESULTS.read_text(encoding="utf-8"))
-    fresh = E.run()
+    fresh = E.run(conditions=committed["provenance"]["conditions"])
     assert (
         fresh["provenance"]["snapshot_sha256"]
         == committed["provenance"]["snapshot_sha256"]

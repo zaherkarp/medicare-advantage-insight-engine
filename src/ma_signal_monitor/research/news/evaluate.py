@@ -37,13 +37,14 @@ from ma_signal_monitor.research.news import metrics as M
 from ma_signal_monitor.research.news import pool as P
 from ma_signal_monitor.research.news import questions as Q
 from ma_signal_monitor.research.news import snapshot as S
+from ma_signal_monitor.research.news.aliases import AliasTable
 from ma_signal_monitor.research.news.retrievers import CONDITIONS, FtsIndex, build_a0
 
 ROOT = Path(__file__).resolve().parents[4]
 SNAPSHOT = ROOT / "evals" / "news" / "snapshot"
 QUESTIONS = ROOT / "evals" / "news" / "questions.yaml"
 KEEP = 20  # ranked ids stored per question and condition
-PAIRS = (("A0", "A1u"), ("A1u", "A1"), ("A1", "B"), ("A0", "B"))
+PAIRS = (("A0", "A1u"), ("A1u", "A1"), ("A1", "B"), ("A0", "B"), ("B", "C"))
 
 
 def _git_commit() -> dict:
@@ -151,29 +152,51 @@ def b_abstention(per_q: list[dict], index: FtsIndex, qs: dict) -> dict:
     }
 
 
-def run(pool_path: Path | None = None) -> dict:
+def _pool_provenance(path: Path, pool: dict) -> dict:
+    return {
+        "path": _display_path(path),
+        "file_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "content_sha256": pool["_meta"]["content_sha256"],
+        "depth": pool["_meta"]["depth"],
+        "units_added": sum(
+            1 for p in pool["questions"] for j in p["judgments"] if j["grade"] > 0
+        ),
+    }
+
+
+def run(
+    pool_paths: Path | list[Path] | tuple = (),
+    conditions: tuple[str, ...] | list[str] = CONDITIONS,
+) -> dict:
+    """Score ``conditions`` over the frozen questions.
+
+    ``pool_paths`` are frozen pool files whose positive judgments are added to
+    the frozen units, in order. ``conditions`` defaults to every condition; a
+    committed run reproduces by passing the conditions its provenance lists.
+    """
+    if isinstance(pool_paths, Path):
+        pool_paths = [pool_paths]
+    conditions = tuple(conditions)
     data = Q.load_frozen(QUESTIONS)
-    units = None
-    pool_prov = None
-    if pool_path is not None:
-        pool = yaml.safe_load(pool_path.read_text(encoding="utf-8"))
+    pools = []
+    for path in pool_paths:
+        pool = yaml.safe_load(path.read_text(encoding="utf-8"))
         if pool["_meta"]["questions_sha256"] != data["_meta"]["content_sha256"]:
             raise P.PoolError("pool was built from a different question set")
-        units = P.merged_units(data["questions"], pool)
-        pool_prov = {
-            "path": _display_path(pool_path),
-            "file_sha256": hashlib.sha256(pool_path.read_bytes()).hexdigest(),
-            "content_sha256": pool["_meta"]["content_sha256"],
-            "depth": pool["_meta"]["depth"],
-            "units_added": sum(
-                1 for p in pool["questions"] for j in p["judgments"] if j["grade"] > 0
-            ),
-        }
+        pools.append((path, pool))
+    units = P.merged_units(data["questions"], [p for _, p in pools]) if pools else None
+    pool_prov = [_pool_provenance(path, pool) for path, pool in pools]
     manifest = S.read_manifest(SNAPSHOT)
     raw = S.load_raw(SNAPSHOT, manifest)
     stories = S.load_corpus(SNAPSHOT)
-    index = FtsIndex(stories)
-    retr = {"A0": build_a0(raw), "A1u": index.a1u, "A1": index.a1, "B": index.b}
+    index = FtsIndex(stories, AliasTable.build(stories) if "C" in conditions else None)
+    retr = {
+        "A0": build_a0(raw),
+        "A1u": index.a1u,
+        "A1": index.a1,
+        "B": index.b,
+        "C": index.c,
+    }
     scored = [q for q in data["questions"] if q["vetting"] != "rejected"]
     per_q = []
     for q in scored:
@@ -189,7 +212,7 @@ def run(pool_path: Path | None = None) -> dict:
                         retr[c](q["query"]),
                         None if units is None else units[q["id"]],
                     )
-                    for c in CONDITIONS
+                    for c in conditions
                 },
             }
         )
@@ -203,17 +226,21 @@ def run(pool_path: Path | None = None) -> dict:
             "questions_scored": len(scored),
             "python": platform.python_version(),
             "sqlite": sqlite3.sqlite_version,
-            "conditions": list(CONDITIONS),
-            "judgments": "frozen question set only"
-            if pool_prov is None
-            else "frozen question set plus pooled judgments",
-            "pool": pool_prov,
+            "conditions": list(conditions),
+            "judgments": "frozen question set plus pooled judgments"
+            if pool_prov
+            else "frozen question set only",
+            "pools": pool_prov,
         },
-        "aggregate": {c: aggregate(per_q, c) for c in CONDITIONS},
+        "aggregate": {c: aggregate(per_q, c) for c in conditions},
         "by_type_recall@10_lenient": {
-            c: by_type(per_q, c, "recall@10_lenient") for c in CONDITIONS
+            c: by_type(per_q, c, "recall@10_lenient") for c in conditions
         },
-        "comparisons": {f"{a}->{b}": compare(per_q, a, b) for a, b in PAIRS},
+        "comparisons": {
+            f"{a}->{b}": compare(per_q, a, b)
+            for a, b in PAIRS
+            if a in conditions and b in conditions
+        },
         "b_abstention": b_abstention(per_q, index, qs),
         "questions": per_q,
     }
@@ -226,9 +253,10 @@ def _f(x) -> str:
 def report(res: dict) -> str:
     p = res["provenance"]
     agg = res["aggregate"]
-    pool = p.get("pool")
-    title = "# News track: first lexical results"
-    if pool:
+    conds = p["conditions"]
+    pools = p.get("pools") or []
+    title = "# News track: lexical results"
+    if pools:
         title += " (pooled judgments)"
     lines = [
         title,
@@ -238,7 +266,7 @@ def report(res: dict) -> str:
         f"questions `{p['questions_sha256'][:12]}` ({p['questions_scored']} scored).",
         "",
     ]
-    if pool:
+    for pool in pools:
         lines += [
             f"Judgments: the frozen set plus pool `{pool['path']}` (content "
             f"`{pool['content_sha256'][:12]}`, depth {pool['depth']}), which adds "
@@ -248,20 +276,17 @@ def report(res: dict) -> str:
     lines += [
         "## Aggregates (answerable questions)",
         "",
-        "| Metric | " + " | ".join(CONDITIONS) + " |",
-        "|---|" + "---|" * len(CONDITIONS),
+        "| Metric | " + " | ".join(conds) + " |",
+        "|---|" + "---|" * len(conds),
     ]
     metric_rows = [f"recall@{k}_{lvl}" for lvl in ("strict", "lenient") for k in M.KS]
     metric_rows += ["mrr_strict", "mrr_lenient", "ndcg@10"]
     for m in metric_rows:
-        lines.append(
-            f"| {m} | " + " | ".join(_f(agg[c].get(m)) for c in CONDITIONS) + " |"
-        )
+        lines.append(f"| {m} | " + " | ".join(_f(agg[c].get(m)) for c in conds) + " |")
     lines.append(
         "| empty result on answerable | "
         + " | ".join(
-            f"{agg[c]['empty_on_answerable']}/{agg[c]['answerable_n']}"
-            for c in CONDITIONS
+            f"{agg[c]['empty_on_answerable']}/{agg[c]['answerable_n']}" for c in conds
         )
         + " |"
     )
@@ -269,7 +294,7 @@ def report(res: dict) -> str:
         "| abstained on unanswerable | "
         + " | ".join(
             f"{agg[c]['abstained_on_unanswerable']}/{agg[c]['unanswerable_n']}"
-            for c in CONDITIONS
+            for c in conds
         )
         + " |"
     )
@@ -292,14 +317,15 @@ def report(res: dict) -> str:
         )
     lines += ["", "## Recall@10 (lenient) by question type", ""]
     types = sorted(next(iter(res["by_type_recall@10_lenient"].values())))
-    lines.append("| Type (n) | " + " | ".join(CONDITIONS) + " |")
-    lines.append("|---|" + "---|" * len(CONDITIONS))
+    lines.append("| Type (n) | " + " | ".join(conds) + " |")
+    lines.append("|---|" + "---|" * len(conds))
     for t in types:
-        n = res["by_type_recall@10_lenient"]["A0"][t]["n"]
+        # Counts are the same for every condition; read them from one that ran.
+        n = res["by_type_recall@10_lenient"][conds[0]][t]["n"]
         lines.append(
             f"| {t} ({n}) | "
             + " | ".join(
-                _f(res["by_type_recall@10_lenient"][c][t]["mean"]) for c in CONDITIONS
+                _f(res["by_type_recall@10_lenient"][c][t]["mean"]) for c in conds
             )
             + " |"
         )
@@ -313,12 +339,12 @@ def report(res: dict) -> str:
         "",
         "## Per question (strict MRR / lenient recall@10 / returned)",
         "",
-        "| Question | Type | " + " | ".join(CONDITIONS) + " |",
-        "|---|---|" + "---|" * len(CONDITIONS),
+        "| Question | Type | " + " | ".join(conds) + " |",
+        "|---|---|" + "---|" * len(conds),
     ]
     for r in res["questions"]:
         cells = []
-        for c in CONDITIONS:
+        for c in conds:
             x = r["conditions"][c]
             if r["answerable"]:
                 cells.append(
@@ -339,9 +365,10 @@ def report(res: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--pool", type=Path, default=None)
+    parser.add_argument("--pool", type=Path, action="append", default=[])
+    parser.add_argument("--conditions", default=",".join(CONDITIONS))
     args = parser.parse_args(argv)
-    res = run(args.pool)
+    res = run(args.pool, tuple(args.conditions.split(",")))
     if (args.out / "results.json").exists():
         raise SystemExit(f"{args.out}/results.json exists; a run is never overwritten")
     args.out.mkdir(parents=True, exist_ok=True)

@@ -13,6 +13,9 @@ A1u  SQLite FTS5 over the cleaned title and summary, matched with the
      joined by AND), returned in the same served order as A0. No ranking.
 A1   The same match as A1u, ordered by FTS5's ``bm25()`` rank.
 B    The same prefix terms joined by OR, ordered by ``bm25()``.
+C    B's query plus acronym and alias expansions appended as OR'd phrases
+     (``aliases.py``), ordered by ``bm25()``. B -> C changes only the added
+     phrases; a query with no expansion returns exactly B's ranking.
 
 A1u, A1 and B share one FTS5 index and one tokenizer (FTS5's default,
 ``unicode61``, as in production's ``stories_fts``), so A1u -> A1 changes only
@@ -28,10 +31,14 @@ import sqlite3
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from ma_signal_monitor.research.news.aliases import AliasTable, phrase
 from ma_signal_monitor.research.news.snapshot import Story, story_id
 from ma_signal_monitor.storage import StateStore
 
-CONDITIONS = ("A0", "A1u", "A1", "B")
+CONDITIONS = ("A0", "A1u", "A1", "B", "C")
+# The conditions of the first run and its pool, kept so committed results
+# and pools reproduce exactly after later conditions were added.
+BASE_CONDITIONS = ("A0", "A1u", "A1", "B")
 
 Retriever = Callable[[str], list[str]]
 
@@ -82,7 +89,8 @@ def or_query(query: str) -> str:
 class FtsIndex:
     """In-memory FTS5 index over cleaned stories; rowid is the served position."""
 
-    def __init__(self, stories: list[Story]):
+    def __init__(self, stories: list[Story], aliases: AliasTable | None = None):
+        self.aliases = aliases
         self._conn = sqlite3.connect(":memory:")
         self._conn.execute(
             "CREATE VIRTUAL TABLE docs USING fts5(item_id UNINDEXED, title, summary)"
@@ -110,6 +118,16 @@ class FtsIndex:
     def b(self, query: str) -> list[str]:
         return self._run(or_query(query), "rank, rowid")
 
+    def c_query(self, query: str) -> str:
+        """B's match expression with each expansion OR'd on as a phrase."""
+        if self.aliases is None:
+            raise ValueError("condition C needs an AliasTable")
+        parts = [or_query(query)] + [phrase(p) for p in self.aliases.expansions(query)]
+        return " OR ".join(p for p in parts if p)
+
+    def c(self, query: str) -> list[str]:
+        return self._run(self.c_query(query), "rank, rowid")
+
     def top_bm25(self, query: str) -> float | None:
         """B's best score (FTS5 ``rank``: more negative is better); None if no match."""
         match = or_query(query)
@@ -122,6 +140,12 @@ class FtsIndex:
 
 
 def build_all(raw_rows: list[dict], stories: list[Story]) -> dict[str, Retriever]:
-    """All four conditions over one snapshot, keyed by condition id."""
-    index = FtsIndex(stories)
-    return {"A0": build_a0(raw_rows), "A1u": index.a1u, "A1": index.a1, "B": index.b}
+    """Every condition over one snapshot, keyed by condition id."""
+    index = FtsIndex(stories, AliasTable.build(stories))
+    return {
+        "A0": build_a0(raw_rows),
+        "A1u": index.a1u,
+        "A1": index.a1,
+        "B": index.b,
+        "C": index.c,
+    }

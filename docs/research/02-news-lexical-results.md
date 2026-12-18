@@ -223,12 +223,54 @@ the stories B retrieved. The pool did not change any conclusion in §2.
 2. **Owner-written short queries**, to test A0 -> A1u and A1u -> A1 where
    they are not vacuous.
 3. **Acronym and alias expansion** as the next lexical condition (§3).
-   Embeddings only after that, and only for the drift questions.
+   Embeddings only after that, and only for the drift questions. Done as
+   condition C (§7): on this question set it is indistinguishable from B.
 4. **The production question.** The deployed site search is A0. On these
    queries an OR-ranked BM25 (B) is dramatically better. Shipping that is a
    production change with its own PR and its own owner decision, and it
    should wait at least for the pooled re-score. That re-score is now in
    §5 and does not change the case.
+
+## 7. Condition C: acronym and alias expansion
+
+Run `experiments/news/2026-12-06-lexical-c/`, scored against the frozen set
+plus both frozen pools. C is B's query with expansions from a table built only
+from public sources (the pinned CMS glossary, the payer groups in `payers.py`,
+and "Long Form (ABBR)" definitions found in the corpus), appended as OR'd
+phrases (protocol §4a).
+
+C's top 10 for each scored question was judged before scoring:
+`evals/news/pool-2026-11-30-c.yaml`, 17 stories that no earlier pool had
+seen. The owner accepted 16 drafted zeros and raised one, `afd1f5` for
+news-dev-019 (a 2025 opinion in an earlier Alignment star-ratings suit), to
+grade 1. The pool was then frozen. It is not blind: every story in it was
+returned by C, and the grades were drafted knowing that.
+
+**Result.** C matches B on every aggregate except recall@10 and @20, where it
+is marginally higher (lenient recall@10 0.653 against 0.650). MRR strict is
+0.826 for both. The paired B to C comparison finds no question where hit@10
+changes and an MRR difference of 0.000 [0.000, 0.000].
+
+**Where the difference comes from.** One question. On news-dev-019 lenient
+recall@10 goes from 0.231 to 0.308, entirely because C ranks `afd1f5` in its
+top 10 and B does not. That is the only unit the C pool added, and it is the
+one judgment the owner changed. So the single measured gain for C rests on a
+grade given after the story was known to come from C. It is real by the
+grading rules but should be read as one story on one question, not as
+evidence that expansion helps.
+
+**Why expansion barely matters here.** On the three acronym questions B
+fails (007 QBP, 010 BCBSMA, 011 IBX), the public table has no entry, so C's
+query is exactly B's. Closing those would need a curated table, which was
+ruled out to keep the expansions independent of the gold set. Where
+expansions do fire on other questions (CMS on 009, Aetna to CVS Health on
+026), they pull in on-topic but non-answering stories below B's existing hits,
+which is what the 17 zeros record. They do not displace B's top results.
+
+**What this does not show.** 28 answerable questions, most written as long
+natural-language queries, is a set where B already has the words it needs.
+Short acronym-only queries are the case expansion is for; they would need the
+owner-written short queries (§6 item 2) to test.
 
 ## Reproducing
 
@@ -236,12 +278,16 @@ the stories B retrieved. The pool did not change any conclusion in §2.
 python -m ma_signal_monitor.research.news.evaluate --out <dir>
 python -m ma_signal_monitor.research.news.evaluate --out <dir> \
     --pool evals/news/pool-2026-11-29.yaml
+python -m ma_signal_monitor.research.news.evaluate --out <dir> \
+    --pool evals/news/pool-2026-11-29.yaml \
+    --pool evals/news/pool-2026-11-30-c.yaml
 ```
 
 `tests/research/test_news_retrieval.py::test_committed_results_reproduce`
 re-runs the frozen evaluation and checks every number against the committed
 `results.json`; `test_news_pool.py::test_committed_pooled_results_reproduce`
-does the same for the pooled run. The A0 reproduction was also checked once against the
+does the same for the pooled run, and
+`test_committed_c_results_reproduce` for the C run. The A0 reproduction was also checked once against the
 deployed JavaScript filter, run in Node 22 over the same snapshot. On the
 32 question queries plus 8 edge cases it returned the same stories in the
 same order: 1,598 hits, no mismatches. CI has no Node, so that check is
