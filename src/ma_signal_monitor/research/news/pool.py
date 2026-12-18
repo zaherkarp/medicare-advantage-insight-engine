@@ -67,8 +67,10 @@ def build_pool(
     depth: int = DEPTH,
     conditions: tuple[str, ...] | list[str] = BASE_CONDITIONS,
     exclude: list[dict] | tuple = (),
+    questions: Path = QUESTIONS,
 ) -> dict:
-    data = Q.load_frozen(QUESTIONS)
+    # ``questions`` is the frozen set to pool for; its hash is recorded below.
+    data = Q.load_frozen(questions)
     manifest = S.read_manifest(SNAPSHOT)
     raw = S.load_raw(SNAPSHOT, manifest)
     stories = S.load_corpus(SNAPSHOT)
@@ -164,9 +166,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--depth", type=int, default=DEPTH)
     parser.add_argument("--conditions", default=",".join(BASE_CONDITIONS))
     parser.add_argument("--exclude", type=Path, action="append", default=[])
+    parser.add_argument("--questions", type=Path, default=QUESTIONS)
     args = parser.parse_args(argv)
     exclude = [yaml.safe_load(p.read_text(encoding="utf-8")) for p in args.exclude]
-    pool = build_pool(args.depth, tuple(args.conditions.split(",")), exclude)
+    pool = build_pool(
+        args.depth, tuple(args.conditions.split(",")), exclude, args.questions
+    )
     if args.out.exists():
         raise PoolError(f"{args.out} exists; a pool is never overwritten")
     args.out.write_text(
