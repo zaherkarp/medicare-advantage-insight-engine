@@ -1,8 +1,10 @@
 # News track: lexical results (pooled judgments)
 
-Run 2026-12-20T17:45:56+00:00 at commit `abf8d6e56455`; snapshot `fc5139d1c335`, questions `evals/news/questions-short.yaml` `368f93de88b9` (41 scored).
+Run 2026-12-20T17:51:28+00:00 at commit `52107ae537af`; snapshot `fc5139d1c335`, questions `evals/news/questions-short.yaml` `368f93de88b9` (41 scored).
 
 Judgments: the frozen set plus pool `evals/news/pool-2026-12-20-short.yaml` (content `c4e225639be9`, depth 10), which adds 21 units.
+
+Qualification: the grades in `evals/news/pool-2026-12-20-short.yaml` were accepted as drafted, not reviewed item by item by the owner. Results that depend on them are provisional.
 
 ## Aggregates (answerable questions)
 

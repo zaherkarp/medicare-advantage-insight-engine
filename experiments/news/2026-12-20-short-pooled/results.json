@@ -307,7 +307,7 @@
       "C"
     ],
     "git": {
-      "commit": "abf8d6e56455dfe987ec296f41a75f6abbe76cb5",
+      "commit": "52107ae537afbeef3deb9afac0d7c792e0bde9b7",
       "dirty": false
     },
     "judgments": "frozen question set plus pooled judgments",
@@ -317,14 +317,15 @@
         "depth": 10,
         "file_sha256": "d2ade985ffe7e91012c2de6ef148945b1a0e30ff21dd3220dd4e7e7bea888d6f",
         "path": "evals/news/pool-2026-12-20-short.yaml",
-        "units_added": 21
+        "units_added": 21,
+        "vetting": "accepted as drafted, not reviewed item by item (owner, 2026-12-20); the owner may revisit it later"
       }
     ],
     "python": "3.13.18",
     "questions_path": "evals/news/questions-short.yaml",
     "questions_scored": 41,
     "questions_sha256": "368f93de88b96aafdb11b1d607c29705e84b0f66861e953fe56d0a60824b53b8",
-    "run_at": "2026-12-20T17:45:56+00:00",
+    "run_at": "2026-12-20T17:51:28+00:00",
     "snapshot_sha256": "fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad",
     "sqlite": "3.53.1"
   },
