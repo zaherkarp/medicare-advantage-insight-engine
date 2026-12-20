@@ -1,7 +1,7 @@
-# News retrieval track: short acronym queries (DRAFT, pending owner vetting).
-# Separate from questions.yaml, which stays frozen.
+# News retrieval track: short acronym queries (FROZEN 2026-12-20).
+# Do not edit: any change breaks content_sha256 and load_frozen() refuses the file.
 _meta:
-  status: draft, pending owner vetting; not frozen
+  status: frozen 2026-12-20 after owner vetting tier by tier (41 accepted or edited, 2 rejected)
   snapshot: evals/news/snapshot
   snapshot_sha256: fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad
   protocol: docs/research/01-news-track-protocol.md
@@ -20,6 +20,12 @@ _meta:
     the anchor can be missed; pooling the conditions' top 10 after freezing is the backstop. DME and PPS share an
     anchor event (the CY 2027 home health rule), as do MA and PBM (the Oct. 2026 directory and PBM rule).
   scored_items: every item whose vetting is not rejected
+  vetting: 'Tier 1 queries (2026-12-18): 41 accepted, 025 and 042 rejected as duplicates. Tier 2 grade-2 stories
+    (2026-12-20): accepted, except two for 031 lowered to 1. Tier 3 grade-1 stories (2026-12-20): accepted.'
+  frozen_at: '2026-12-20'
+  content_sha256: 368f93de88b96aafdb11b1d607c29705e84b0f66861e953fe56d0a60824b53b8
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8; see
+    ma_signal_monitor.research.news.questions.questions_sha256
 questions:
 - id: news-short-001
   query: CMS work requirements delay
@@ -37,7 +43,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -57,7 +63,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -77,7 +83,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -97,7 +103,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -117,7 +123,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -144,11 +150,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-007
   query: SCAN lawsuit
   question_type: acronym_short
@@ -169,7 +176,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -189,7 +196,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -210,7 +217,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -234,11 +241,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-011
   query: CY 2027 physician fee schedule
   question_type: acronym_short
@@ -260,11 +268,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-012
   query: ACHP risk adjustment
   question_type: acronym_short
@@ -280,7 +289,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -302,11 +311,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-014
   query: OIG UnitedHealthcare Texas
   question_type: acronym_short
@@ -325,11 +335,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-015
   query: HCA insurer lawsuits
   question_type: acronym_short
@@ -356,11 +367,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-016
   query: ACCESS model expansion
   question_type: acronym_short
@@ -381,7 +393,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -401,7 +413,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -421,7 +433,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -443,7 +455,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -465,7 +477,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -488,11 +500,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-022
   query: OMB Review Choice Demonstration
   question_type: acronym_short
@@ -508,7 +521,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -527,7 +540,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -550,11 +563,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-025
   query: PBM transparency rule
   question_type: acronym_short
@@ -592,7 +606,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -617,11 +631,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-028
   query: AMA provider directory standard
   question_type: acronym_short
@@ -637,7 +652,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -657,7 +672,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -677,7 +692,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -705,12 +720,13 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: edited
   note: 'Tier 2 (owner, 2026-12-20): 75bb77 and c7ad23 lowered from 2 to 1; they report the home health final rule
     without its DME or enrollment policies.'
   vetting_tiers:
     query: accepted
     grade_2: edited
+    grade_1: accepted
 - id: news-short-032
   query: DOJ upcoding crackdown
   question_type: acronym_short
@@ -739,11 +755,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-033
   query: IRS UnitedHealth probe
   question_type: acronym_short
@@ -761,7 +778,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -781,7 +798,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -804,11 +821,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-036
   query: GE HealthCare orders
   question_type: acronym_short
@@ -826,11 +844,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-037
   query: HCSC Medicare Advantage footprint
   question_type: acronym_short
@@ -849,11 +868,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-038
   query: ICHRA CHOICE rebrand
   question_type: acronym_short
@@ -870,7 +890,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -889,7 +909,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -909,7 +929,7 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
@@ -936,11 +956,12 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted
 - id: news-short-042
   query: home health PPS 2027
   question_type: acronym_short
@@ -988,8 +1009,9 @@ questions:
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
-  vetting: pending
+  vetting: accepted
   note: ''
   vetting_tiers:
     query: accepted
     grade_2: accepted
+    grade_1: accepted

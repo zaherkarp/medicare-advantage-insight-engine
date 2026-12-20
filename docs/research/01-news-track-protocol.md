@@ -228,6 +228,12 @@ Distractors are documentation only; scoring ignores them. Every item starts
    2026-12-18): first the queries and expected answers alone, then the grade-2
    stories, then the grade-1 stories. Pooled judgments are vetted the same way,
    grade by grade. Each tier is settled before the next is shown.
+   When the owner has no time for item-level review, Claude's drafted grades
+   may be accepted as drafted (owner decision, 2026-12-20, starting with the
+   short-query pool). Such a file records `vetting: accepted as drafted, not
+   reviewed item by item`, every report scored on it says so, and the owner
+   may revisit it later; a revision is a new dated file, never an edit to the
+   frozen one.
 3. The owner adds queries of his own where he can, marked `query_source:
    owner`. There is no log of real site searches (the search runs in the
    reader's browser and GoatCounter records page views only), so owner-written
