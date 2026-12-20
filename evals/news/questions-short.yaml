@@ -41,6 +41,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-002
   query: Optum AI claims
   question_type: acronym_short
@@ -60,6 +61,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-003
   query: Aetna ACA exit
   question_type: acronym_short
@@ -79,6 +81,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-004
   query: BCBS Massachusetts Q3
   question_type: acronym_short
@@ -98,6 +101,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-005
   query: CVS GLP-1 net price
   question_type: acronym_short
@@ -117,6 +121,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-006
   query: MA provider directories rule
   question_type: acronym_short
@@ -143,6 +148,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-007
   query: SCAN lawsuit
   question_type: acronym_short
@@ -167,6 +173,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-008
   query: GLP-1 coverage ACHP
   question_type: acronym_short
@@ -186,6 +193,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-009
   query: Mount Carmel HHS
   question_type: acronym_short
@@ -206,6 +214,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-010
   query: AHA Jefferson Aetna
   question_type: acronym_short
@@ -229,6 +238,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-011
   query: CY 2027 physician fee schedule
   question_type: acronym_short
@@ -254,6 +264,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-012
   query: ACHP risk adjustment
   question_type: acronym_short
@@ -273,6 +284,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-013
   query: Centene CHOICE
   question_type: acronym_short
@@ -294,6 +306,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-014
   query: OIG UnitedHealthcare Texas
   question_type: acronym_short
@@ -316,6 +329,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-015
   query: HCA insurer lawsuits
   question_type: acronym_short
@@ -346,6 +360,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-016
   query: ACCESS model expansion
   question_type: acronym_short
@@ -370,6 +385,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-017
   query: Molina Florida CHIP
   question_type: acronym_short
@@ -389,6 +405,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-018
   query: FDA CMS AI states
   question_type: acronym_short
@@ -408,6 +425,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-019
   query: FTC Hims
   question_type: acronym_short
@@ -429,6 +447,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-020
   query: FY 2027 hospice wage index
   question_type: acronym_short
@@ -450,6 +469,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-021
   query: KFF drug plans counties
   question_type: acronym_short
@@ -472,6 +492,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-022
   query: OMB Review Choice Demonstration
   question_type: acronym_short
@@ -491,6 +512,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-023
   query: US News Medicare Advantage
   question_type: acronym_short
@@ -509,6 +531,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-024
   query: IBX Jefferson contract
   question_type: acronym_short
@@ -531,6 +554,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-025
   query: PBM transparency rule
   question_type: acronym_short
@@ -572,6 +596,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-027
   query: ACO Shared Savings proposals
   question_type: acronym_short
@@ -596,6 +621,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-028
   query: AMA provider directory standard
   question_type: acronym_short
@@ -615,6 +641,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-029
   query: UnitedHealthcare ASC study
   question_type: acronym_short
@@ -634,6 +661,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-030
   query: CCF provider tax comments
   question_type: acronym_short
@@ -653,6 +681,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-031
   query: DME enrollment final rule
   question_type: acronym_short
@@ -664,20 +693,24 @@ questions:
   relevant:
   - stories:
     - 60df9a2796a37e00
-    - 75bb77fdb2055da7
-    - c7ad2379dc4fc884
     - d57385aca021d0bc
     grade: 2
   - stories:
     - 7c68b068482bff7a
     grade: 1
+  - stories:
+    - 75bb77fdb2055da7
+    - c7ad2379dc4fc884
+    grade: 1
   distractors: []
   failure_mode_targeted: Short query led by an acronym.
   query_source: drafted
   vetting: pending
-  note: ''
+  note: 'Tier 2 (owner, 2026-12-20): 75bb77 and c7ad23 lowered from 2 to 1; they report the home health final rule
+    without its DME or enrollment policies.'
   vetting_tiers:
     query: accepted
+    grade_2: edited
 - id: news-short-032
   query: DOJ upcoding crackdown
   question_type: acronym_short
@@ -710,6 +743,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-033
   query: IRS UnitedHealth probe
   question_type: acronym_short
@@ -731,6 +765,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-034
   query: NCQA ratings ACHP
   question_type: acronym_short
@@ -750,6 +785,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-035
   query: rural EMS Missouri
   question_type: acronym_short
@@ -772,6 +808,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-036
   query: GE HealthCare orders
   question_type: acronym_short
@@ -793,6 +830,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-037
   query: HCSC Medicare Advantage footprint
   question_type: acronym_short
@@ -815,6 +853,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-038
   query: ICHRA CHOICE rebrand
   question_type: acronym_short
@@ -835,6 +874,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-039
   query: IDR payer costs
   question_type: acronym_short
@@ -853,6 +893,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-040
   query: IRF team meeting enforcement
   question_type: acronym_short
@@ -872,6 +913,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-041
   query: 2027 OPPS proposed rule
   question_type: acronym_short
@@ -898,6 +940,7 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
 - id: news-short-042
   query: home health PPS 2027
   question_type: acronym_short
@@ -949,3 +992,4 @@ questions:
   note: ''
   vetting_tiers:
     query: accepted
+    grade_2: accepted
