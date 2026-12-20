@@ -233,3 +233,35 @@ def test_evaluator_and_pool_refuse_an_unfrozen_question_file(tmp_path):
         E.run(conditions=("B",), questions=draft)
     with pytest.raises(QuestionSetError):
         Pmod.build_pool(conditions=("B",), questions=draft)
+
+
+@pytest.mark.parametrize(
+    "run_dir", ["2026-12-20-short-frozen", "2026-12-20-short-pooled"]
+)
+def test_committed_short_runs_reproduce(run_dir):
+    """The committed short-query runs re-score to the same numbers from what they recorded."""
+    import json
+
+    from ma_signal_monitor.research.news import evaluate as E
+
+    committed = json.loads(
+        (ROOT / "experiments" / "news" / run_dir / "results.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    prov = committed["provenance"]
+    fresh = E.run(
+        [ROOT / p["path"] for p in prov["pools"]],
+        conditions=tuple(prov["conditions"]),
+        questions=ROOT / prov["questions_path"],
+    )
+    for key in (
+        "snapshot_sha256",
+        "questions_sha256",
+        "questions_path",
+        "pools",
+        "conditions",
+    ):
+        assert fresh["provenance"][key] == prov[key], key
+    for key in ("aggregate", "comparisons", "by_type_recall@10_lenient", "questions"):
+        assert fresh[key] == committed[key], key
