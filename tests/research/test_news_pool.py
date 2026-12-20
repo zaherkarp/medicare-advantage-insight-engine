@@ -265,3 +265,21 @@ def test_committed_short_runs_reproduce(run_dir):
         assert fresh["provenance"][key] == prov[key], key
     for key in ("aggregate", "comparisons", "by_type_recall@10_lenient", "questions"):
         assert fresh[key] == committed[key], key
+
+
+def test_report_discloses_a_pool_accepted_as_drafted():
+    """Protocol section 5: a pool accepted as drafted is named in the report."""
+    from ma_signal_monitor.research.news import evaluate as E
+
+    short_pool = ROOT / "evals" / "news" / "pool-2026-12-20-short.yaml"
+    res = E.run(
+        [short_pool],
+        conditions=("A0", "B"),
+        questions=ROOT / "evals" / "news" / "questions-short.yaml",
+    )
+    assert "accepted as drafted" in res["provenance"]["pools"][0]["vetting"]
+    assert "Qualification:" in E.report(res)
+    # Negative control: the same run with the vetting status removed renders
+    # no qualification, so the line is driven by the pool, not hard-coded.
+    del res["provenance"]["pools"][0]["vetting"]
+    assert "Qualification:" not in E.report(res)

@@ -153,7 +153,10 @@ def b_abstention(per_q: list[dict], index: FtsIndex, qs: dict) -> dict:
 
 
 def _pool_provenance(path: Path, pool: dict) -> dict:
-    return {
+    # A pool may carry a vetting status (protocol section 5). It is recorded
+    # only when present so runs on older pools, which have none, still
+    # reproduce their committed provenance byte for byte.
+    prov = {
         "path": _display_path(path),
         "file_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "content_sha256": pool["_meta"]["content_sha256"],
@@ -162,6 +165,9 @@ def _pool_provenance(path: Path, pool: dict) -> dict:
             1 for p in pool["questions"] for j in p["judgments"] if j["grade"] > 0
         ),
     }
+    if pool["_meta"].get("vetting"):
+        prov["vetting"] = pool["_meta"]["vetting"]
+    return prov
 
 
 def run(
@@ -279,6 +285,16 @@ def report(res: dict) -> str:
             f"{pool['units_added']} units.",
             "",
         ]
+        # Protocol section 5: every report scored on a pool whose grades were
+        # accepted as drafted must say so, so a reader of this file alone
+        # cannot mistake them for owner-reviewed labels.
+        if "accepted as drafted" in pool.get("vetting", ""):
+            lines += [
+                f"Qualification: the grades in `{pool['path']}` were accepted as "
+                "drafted, not reviewed item by item by the owner. Results that "
+                "depend on them are provisional.",
+                "",
+            ]
     lines += [
         "## Aggregates (answerable questions)",
         "",
