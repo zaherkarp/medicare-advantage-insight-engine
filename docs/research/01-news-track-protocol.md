@@ -224,6 +224,15 @@ Distractors are documentation only; scoring ignores them. Every item starts
 2. The owner vets every item against the stories themselves: accept, edit, or
    reject, recorded per item. Edits to grades or to the relevant set are kept
    as the label; the draft is not ground truth.
+   Vet the queries and expected answers first, then grade-2 stories, then
+   grade-1 stories. Settle one tier before showing the next. Apply the same
+   sequence to pooled judgments.
+   If there is no item-level pool review, preserve the drafted grades as
+   provisional. Only use them for exploratory scoring with explicit owner
+   approval for that pool. Label the pool and every report scored on it
+   `accepted as drafted, not reviewed item by item`; do not treat that as
+   owner-validated ground truth or evidence for production adoption. Record
+   any later review in a new dated file rather than editing the frozen pool.
 3. The owner adds queries of his own where he can, marked `query_source:
    owner`. There is no log of real site searches (the search runs in the
    reader's browser and GoatCounter records page views only), so owner-written
