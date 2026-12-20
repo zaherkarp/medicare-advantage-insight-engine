@@ -268,7 +268,7 @@ def test_committed_short_runs_reproduce(run_dir):
 
 
 def test_report_discloses_a_pool_accepted_as_drafted():
-    """Protocol section 5: a pool accepted as drafted is named in the report."""
+    """A pool whose vetting note says accepted as drafted is named in the report."""
     from ma_signal_monitor.research.news import evaluate as E
 
     short_pool = ROOT / "evals" / "news" / "pool-2026-12-20-short.yaml"

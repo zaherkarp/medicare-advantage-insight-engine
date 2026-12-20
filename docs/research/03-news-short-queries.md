@@ -24,7 +24,7 @@ The selection rule was fixed before drafting and is recorded in the file's
   not already another acronym's anchor. Its event defines the question.
 - **Query:** the acronym plus up to three words naming that event.
 
-The owner vetted the set tier by tier (protocol §5): the queries first (41
+The owner vetted the set tier by tier (recorded in `vetting_tiers` in `evals/news/questions-short.yaml`): the queries first (41
 accepted, 025 and 042 rejected as duplicates of another item's event), then
 the grade-2 stories (two for 031 lowered to grade 1), then the grade-1 stories.
 
