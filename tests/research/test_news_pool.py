@@ -216,3 +216,70 @@ def test_report_renders_for_a_condition_subset_without_a0():
     text = E.report(res)
     assert "## Recall@10 (lenient) by question type" in text
     assert "| A0 |" not in text
+
+
+def test_evaluator_and_pool_refuse_an_unfrozen_question_file(tmp_path):
+    """--questions only accepts a frozen set: a draft file is refused before scoring."""
+    from ma_signal_monitor.research.news import evaluate as E
+    from ma_signal_monitor.research.news import pool as Pmod
+    from ma_signal_monitor.research.news.questions import QuestionSetError
+
+    draft = tmp_path / "draft.yaml"
+    draft.write_text(
+        "_meta: {status: 'draft, pending owner vetting'}\nquestions: []\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(QuestionSetError):
+        E.run(conditions=("B",), questions=draft)
+    with pytest.raises(QuestionSetError):
+        Pmod.build_pool(conditions=("B",), questions=draft)
+
+
+@pytest.mark.parametrize(
+    "run_dir", ["2026-12-20-short-frozen", "2026-12-20-short-pooled"]
+)
+def test_committed_short_runs_reproduce(run_dir):
+    """The committed short-query runs re-score to the same numbers from what they recorded."""
+    import json
+
+    from ma_signal_monitor.research.news import evaluate as E
+
+    committed = json.loads(
+        (ROOT / "experiments" / "news" / run_dir / "results.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    prov = committed["provenance"]
+    fresh = E.run(
+        [ROOT / p["path"] for p in prov["pools"]],
+        conditions=tuple(prov["conditions"]),
+        questions=ROOT / prov["questions_path"],
+    )
+    for key in (
+        "snapshot_sha256",
+        "questions_sha256",
+        "questions_path",
+        "pools",
+        "conditions",
+    ):
+        assert fresh["provenance"][key] == prov[key], key
+    for key in ("aggregate", "comparisons", "by_type_recall@10_lenient", "questions"):
+        assert fresh[key] == committed[key], key
+
+
+def test_report_discloses_a_pool_accepted_as_drafted():
+    """A pool whose vetting note says accepted as drafted is named in the report."""
+    from ma_signal_monitor.research.news import evaluate as E
+
+    short_pool = ROOT / "evals" / "news" / "pool-2026-12-20-short.yaml"
+    res = E.run(
+        [short_pool],
+        conditions=("A0", "B"),
+        questions=ROOT / "evals" / "news" / "questions-short.yaml",
+    )
+    assert "accepted as drafted" in res["provenance"]["pools"][0]["vetting"]
+    assert "Qualification:" in E.report(res)
+    # Negative control: the same run with the vetting status removed renders
+    # no qualification, so the line is driven by the pool, not hard-coded.
+    del res["provenance"]["pools"][0]["vetting"]
+    assert "Qualification:" not in E.report(res)

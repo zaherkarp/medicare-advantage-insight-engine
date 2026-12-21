@@ -153,7 +153,10 @@ def b_abstention(per_q: list[dict], index: FtsIndex, qs: dict) -> dict:
 
 
 def _pool_provenance(path: Path, pool: dict) -> dict:
-    return {
+    # A pool may carry a vetting status in `_meta.vetting`. It is recorded
+    # only when present so runs on older pools, which have none, still
+    # reproduce their committed provenance byte for byte.
+    prov = {
         "path": _display_path(path),
         "file_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "content_sha256": pool["_meta"]["content_sha256"],
@@ -162,13 +165,20 @@ def _pool_provenance(path: Path, pool: dict) -> dict:
             1 for p in pool["questions"] for j in p["judgments"] if j["grade"] > 0
         ),
     }
+    if pool["_meta"].get("vetting"):
+        prov["vetting"] = pool["_meta"]["vetting"]
+    return prov
 
 
 def run(
     pool_paths: Path | list[Path] | tuple = (),
     conditions: tuple[str, ...] | list[str] = CONDITIONS,
+    questions: Path = QUESTIONS,
 ) -> dict:
     """Score ``conditions`` over the frozen questions.
+
+    ``questions`` is the frozen question file to score: the long development
+    set by default, or another frozen set such as ``questions-short.yaml``.
 
     ``pool_paths`` are frozen pool files whose positive judgments are added to
     the frozen units, in order. ``conditions`` defaults to every condition; a
@@ -177,7 +187,7 @@ def run(
     if isinstance(pool_paths, Path):
         pool_paths = [pool_paths]
     conditions = tuple(conditions)
-    data = Q.load_frozen(QUESTIONS)
+    data = Q.load_frozen(questions)
     pools = []
     for path in pool_paths:
         pool = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -223,6 +233,7 @@ def run(
             "git": _git_commit(),
             "snapshot_sha256": manifest["sha256"],
             "questions_sha256": data["_meta"]["content_sha256"],
+            "questions_path": _display_path(Path(questions)),
             "questions_scored": len(scored),
             "python": platform.python_version(),
             "sqlite": sqlite3.sqlite_version,
@@ -263,7 +274,8 @@ def report(res: dict) -> str:
         "",
         f"Run {p['run_at']} at commit `{p['git']['commit'][:12]}`"
         f"{' (dirty)' if p['git']['dirty'] else ''}; snapshot `{p['snapshot_sha256'][:12]}`, "
-        f"questions `{p['questions_sha256'][:12]}` ({p['questions_scored']} scored).",
+        f"questions `{p.get('questions_path', 'evals/news/questions.yaml')}` "
+        f"`{p['questions_sha256'][:12]}` ({p['questions_scored']} scored).",
         "",
     ]
     for pool in pools:
@@ -273,6 +285,16 @@ def report(res: dict) -> str:
             f"{pool['units_added']} units.",
             "",
         ]
+        # A pool whose `_meta.vetting` says its grades were accepted as drafted
+        # is disclosed here, so a reader of this report alone cannot mistake
+        # them for owner-reviewed labels.
+        if "accepted as drafted" in pool.get("vetting", ""):
+            lines += [
+                f"Qualification: the grades in `{pool['path']}` were accepted as "
+                "drafted, not reviewed item by item by the owner. Results that "
+                "depend on them are provisional.",
+                "",
+            ]
     lines += [
         "## Aggregates (answerable questions)",
         "",
@@ -367,8 +389,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pool", type=Path, action="append", default=[])
     parser.add_argument("--conditions", default=",".join(CONDITIONS))
+    parser.add_argument("--questions", type=Path, default=QUESTIONS)
     args = parser.parse_args(argv)
-    res = run(args.pool, tuple(args.conditions.split(",")))
+    res = run(args.pool, tuple(args.conditions.split(",")), args.questions)
     if (args.out / "results.json").exists():
         raise SystemExit(f"{args.out}/results.json exists; a run is never overwritten")
     args.out.mkdir(parents=True, exist_ok=True)

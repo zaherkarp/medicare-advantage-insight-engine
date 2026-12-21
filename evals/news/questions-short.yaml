@@ -1,0 +1,1017 @@
+# News retrieval track: short acronym queries (FROZEN 2026-12-20).
+# Do not edit: any change breaks content_sha256 and load_frozen() refuses the file.
+_meta:
+  status: frozen 2026-12-20 after owner vetting tier by tier (41 accepted or edited, 2 rejected)
+  snapshot: evals/news/snapshot
+  snapshot_sha256: fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad
+  protocol: docs/research/01-news-track-protocol.md
+  split: development
+  grades:
+    2: directly answers
+    1: related, partially answers
+  selection_rule: 'Acronyms: tokens of 2-6 capitals in at least 3 snapshot titles, minus OF, AND, HEALTH, HUMAN,
+    PUBLIC (words in all-caps titles), STAT (publication), CEO, CFO, COO, CIO (job titles), LLC, INC (legal suffixes),
+    II (numeral): 43 acronyms. Anchor: the most recent story whose title contains the acronym and is not already
+    another acronym''s anchor. Query: the acronym plus up to three words naming the anchor''s event. Fixed before
+    drafting; the alias table was not consulted.'
+  how_drafted: Relevant stories found by reading titles and summaries of candidates from word overlap with the anchor
+    and from regex scans for the acronym and its long form. Stories reporting the same fact form one unit.
+  known_limits: Candidate lists came from scans, so a relevant story sharing neither words nor the acronym with
+    the anchor can be missed; pooling the conditions' top 10 after freezing is the backstop. DME and PPS share an
+    anchor event (the CY 2027 home health rule), as do MA and PBM (the Oct. 2026 directory and PBM rule).
+  scored_items: every item whose vetting is not rejected
+  vetting: 'Tier 1 queries (2026-12-18): 41 accepted, 025 and 042 rejected as duplicates. Tier 2 grade-2 stories
+    (2026-12-20): accepted, except two for 031 lowered to 1. Tier 3 grade-1 stories (2026-12-20): accepted.'
+  frozen_at: '2026-12-20'
+  content_sha256: 368f93de88b96aafdb11b1d607c29705e84b0f66861e953fe56d0a60824b53b8
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8; see
+    ma_signal_monitor.research.news.questions.questions_sha256
+questions:
+- id: news-short-001
+  query: CMS work requirements delay
+  question_type: acronym_short
+  acronym: CMS
+  anchor: f794a7cab55eaa17
+  answerable: true
+  expected_answer: CMS gave states an optional hold-harmless period through June 30, 2027 before enforcing Medicaid
+    community engagement (work) requirements that start Jan. 1.
+  relevant:
+  - stories:
+    - f794a7cab55eaa17
+    - b962802b04e767d3
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-002
+  query: Optum AI claims
+  question_type: acronym_short
+  acronym: AI
+  anchor: 781de1b3b6ca9b55
+  answerable: true
+  expected_answer: Optum's AI unit is partnering with Alameda Alliance for Health to automate claims adjudication
+    with agentic AI.
+  relevant:
+  - stories:
+    - 781de1b3b6ca9b55
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-003
+  query: Aetna ACA exit
+  question_type: acronym_short
+  acronym: ACA
+  anchor: b6d6686b447ae708
+  answerable: true
+  expected_answer: Aetna left the ACA exchanges at the start of 2026; its CFO reflected on the exit nearly a year
+    later.
+  relevant:
+  - stories:
+    - b6d6686b447ae708
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-004
+  query: BCBS Massachusetts Q3
+  question_type: acronym_short
+  acronym: BCBS
+  anchor: 65235029884f94ca
+  answerable: true
+  expected_answer: Blue Cross Blue Shield of Massachusetts posted a $43.5M operating loss and $2.2M net income in
+    Q3 2026.
+  relevant:
+  - stories:
+    - 65235029884f94ca
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-005
+  query: CVS GLP-1 net price
+  question_type: acronym_short
+  acronym: CVS
+  anchor: ed0feb2154651210
+  answerable: true
+  expected_answer: A CVS Health white paper estimates GLP-1 drug costs balance out against medical savings at about
+    $350 per month net over three years.
+  relevant:
+  - stories:
+    - ed0feb2154651210
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-006
+  query: MA provider directories rule
+  question_type: acronym_short
+  acronym: MA
+  anchor: 712e6be549be50bb
+  answerable: true
+  expected_answer: CMS proposed a rule (Oct. 16, 2026) to improve MA provider directory accuracy, including public
+    directory scores, plus PBM transparency requirements; most takes effect in 2028.
+  relevant:
+  - stories:
+    - 712e6be549be50bb
+    - c57d86ae3bd3c6a9
+    - 6a6a5dc80c8a870d
+    - 60b2af54c16f37b9
+    - 814a07ff0e94b39d
+    grade: 2
+  - stories:
+    - b841ca97a3e96296
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-007
+  query: SCAN lawsuit
+  question_type: acronym_short
+  acronym: SCAN
+  anchor: 093202a2854fb393
+  answerable: true
+  expected_answer: 'SCAN Health Plan has sued HHS over its Star Ratings: SCAN I in July 2026 and SCAN II in October
+    2026, with docket entries into November.'
+  relevant:
+  - stories:
+    - 1c7db6e71960adb3
+    grade: 2
+  - stories:
+    - 20f7b3ff0c1d1278
+    - fdabada91e738c32
+    - 093202a2854fb393
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-008
+  query: GLP-1 coverage ACHP
+  question_type: acronym_short
+  acronym: GLP
+  anchor: 61819c32c861fcf2
+  answerable: true
+  expected_answer: ACHP urged CMS to partner with plans on Medicare GLP-1 obesity coverage, fix Bridge model data
+    gaps and require comprehensive obesity care.
+  relevant:
+  - stories:
+    - 61819c32c861fcf2
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-009
+  query: Mount Carmel HHS
+  question_type: acronym_short
+  acronym: HHS
+  anchor: 536ea430b33e71d2
+  answerable: true
+  expected_answer: Mount Carmel Health Plan sued HHS (S.D. Ohio, filed late October 2026), one of the 2027 Star
+    Ratings suits.
+  relevant:
+  - stories:
+    - 536ea430b33e71d2
+    - 15704bed1be9a1ae
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-010
+  query: AHA Jefferson Aetna
+  question_type: acronym_short
+  acronym: AHA
+  anchor: e91f421faff147eb
+  answerable: true
+  expected_answer: On Nov. 4, 2026 the court denied Aetna's bid to force Jefferson Health into private arbitration
+    over its level-of-severity policy, a result the AHA had argued for as amicus.
+  relevant:
+  - stories:
+    - e91f421faff147eb
+    - 476401f9471bfdb3
+    grade: 2
+  - stories:
+    - 8fad3d4674fc9f54
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-011
+  query: CY 2027 physician fee schedule
+  question_type: acronym_short
+  acronym: CY
+  anchor: 53aa7573b89d98fc
+  answerable: true
+  expected_answer: CMS issued the CY 2027 physician fee schedule final rule on Nov. 4, 2026, with steeper pay cuts,
+    Shared Savings changes and a delayed restriction on third-party RPM vendors.
+  relevant:
+  - stories:
+    - 53aa7573b89d98fc
+    - 70c81f0725d45e3c
+    - e801eadd06949cf4
+    - cf25e461ef51e59b
+    grade: 2
+  - stories:
+    - 67ea6c74954530a4
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-012
+  query: ACHP risk adjustment
+  question_type: acronym_short
+  acronym: ACHP
+  anchor: 5e713b888483c008
+  answerable: true
+  expected_answer: ACHP's recommendations to CMS on an inferred risk adjustment model (the summary covers state
+    directed payments and risk-based capital).
+  relevant:
+  - stories:
+    - 5e713b888483c008
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-013
+  query: Centene CHOICE
+  question_type: acronym_short
+  acronym: CHOICE
+  anchor: 085292b9d7d05c36
+  answerable: true
+  expected_answer: Centene is moving its own Ohio and Oklahoma employees to CHOICE arrangements (formerly ICHRAs).
+  relevant:
+  - stories:
+    - 085292b9d7d05c36
+    grade: 2
+  - stories:
+    - e0dcd1963b220973
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-014
+  query: OIG UnitedHealthcare Texas
+  question_type: acronym_short
+  acronym: OIG
+  anchor: 62e4cbb380bd1f5a
+  answerable: true
+  expected_answer: An HHS OIG audit found UnitedHealthcare's Texas MA business received about $24.4M in overpayments
+    in 2020-2021 from unsupported diagnoses.
+  relevant:
+  - stories:
+    - 62e4cbb380bd1f5a
+    grade: 2
+  - stories:
+    - df8e34eb892de228
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-015
+  query: HCA insurer lawsuits
+  question_type: acronym_short
+  acronym: HCA
+  anchor: c85b33a247f41576
+  answerable: true
+  expected_answer: 'HCA-affiliated hospitals have sued several insurers over denials and reimbursement: Independence
+    Blue Cross (Texas hospitals), Anthem BCBS, and a Cigna network exit.'
+  relevant:
+  - stories:
+    - c85b33a247f41576
+    grade: 2
+  - stories:
+    - 9beff9bde3de0dd6
+    - 617cbcbd3686a722
+    - f52fc76a63288408
+    grade: 2
+  - stories:
+    - 92c961f17d9bb5b7
+    grade: 2
+  - stories:
+    - b8b19eaf2ab839b0
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-016
+  query: ACCESS model expansion
+  question_type: acronym_short
+  acronym: ACCESS
+  anchor: f73be873e93dc52e
+  answerable: true
+  expected_answer: CMS is adding chronic conditions (including COPD, substance use disorder and heart failure) to
+    the ACCESS model starting in 2027.
+  relevant:
+  - stories:
+    - f73be873e93dc52e
+    - 86e584dcd5420b10
+    - 57dd9049ad854ba5
+    - e18eb1a05749b943
+    - 5d6e97988208b865
+    - 56509469c884f212
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-017
+  query: Molina Florida CHIP
+  question_type: acronym_short
+  acronym: CHIP
+  anchor: 44d0e0876936d316
+  answerable: true
+  expected_answer: Molina took over a $6B specialized Florida Medicaid and CHIP contract from Centene's Sunshine
+    Health on Oct. 1, 2026.
+  relevant:
+  - stories:
+    - 44d0e0876936d316
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-018
+  query: FDA CMS AI states
+  question_type: acronym_short
+  acronym: FDA
+  anchor: 138940a068c093c9
+  answerable: true
+  expected_answer: FDA and CMS are looking to work with states on regulating clinical AI as more states test it.
+  relevant:
+  - stories:
+    - 138940a068c093c9
+    - 77ee89c1f365b2ed
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-019
+  query: FTC Hims
+  question_type: acronym_short
+  acronym: FTC
+  anchor: 81e7afa99962b5d0
+  answerable: true
+  expected_answer: The FTC sued Hims & Hers in July 2026, alleging it shared customers' health data with platforms
+    like Meta and Snap and misled consumers on billing.
+  relevant:
+  - stories:
+    - 81e7afa99962b5d0
+    - f7d188190d50077e
+    - 479654ded982bb93
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-020
+  query: FY 2027 hospice wage index
+  question_type: acronym_short
+  acronym: FY
+  anchor: 467444cfe66c17af
+  answerable: true
+  expected_answer: The FY 2027 hospice wage index and payment rate final rule (Aug. 3, 2026), with a Sept. 30 correction
+    notice.
+  relevant:
+  - stories:
+    - 467444cfe66c17af
+    - de4f97e7ae5fde0f
+    - 9001143fad2f571c
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-021
+  query: KFF drug plans counties
+  question_type: acronym_short
+  acronym: KFF
+  anchor: d04480b910735879
+  answerable: true
+  expected_answer: KFF found no MA prescription drug plans available for general enrollment in 193 counties across
+    16 states for 2027.
+  relevant:
+  - stories:
+    - d04480b910735879
+    grade: 2
+  - stories:
+    - ef4a929b661783f5
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-022
+  query: OMB Review Choice Demonstration
+  question_type: acronym_short
+  acronym: OMB
+  anchor: bb984a99d20c090b
+  answerable: true
+  expected_answer: CMS asked OMB for emergency clearance of an information collection revision for the Review Choice
+    Demonstration for Home Health Services.
+  relevant:
+  - stories:
+    - bb984a99d20c090b
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-023
+  query: US News Medicare Advantage
+  question_type: acronym_short
+  acronym: US
+  anchor: 63129ca5f6e1807f
+  answerable: true
+  expected_answer: Kaiser Permanente led the 2027 U.S. News & World Report best overall Medicare Advantage companies.
+  relevant:
+  - stories:
+    - 63129ca5f6e1807f
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-024
+  query: IBX Jefferson contract
+  question_type: acronym_short
+  acronym: IBX
+  anchor: ef6a2a4eb0b31e1c
+  answerable: true
+  expected_answer: Pennsylvania officials could intervene in Jefferson Health's contract talks with Independence
+    Blue Cross and Highmark ahead of Dec. 31 deadlines.
+  relevant:
+  - stories:
+    - ef6a2a4eb0b31e1c
+    grade: 2
+  - stories:
+    - 1fb297071df20406
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-025
+  query: PBM transparency rule
+  question_type: acronym_short
+  acronym: PBM
+  anchor: 6a6a5dc80c8a870d
+  answerable: true
+  expected_answer: 'The same Oct. 2026 CMS proposed rule: PBM transparency requirements alongside MA provider directory
+    accuracy.'
+  relevant:
+  - stories:
+    - 6a6a5dc80c8a870d
+    - 712e6be549be50bb
+    - c57d86ae3bd3c6a9
+    - 60b2af54c16f37b9
+    - 814a07ff0e94b39d
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: rejected
+  note: 'Rejected at tier 1 (owner, 2026-12-18): duplicates the event of news-short-006.'
+  vetting_tiers:
+    query: rejected
+- id: news-short-026
+  query: RCM staffing AI
+  question_type: acronym_short
+  acronym: RCM
+  anchor: 3375e248b88d1271
+  answerable: true
+  expected_answer: Hospitals short of revenue cycle staff are turning to outside vendors and AI tools.
+  relevant:
+  - stories:
+    - 3375e248b88d1271
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-027
+  query: ACO Shared Savings proposals
+  question_type: acronym_short
+  acronym: ACO
+  anchor: 8ba9e9813fac1042
+  answerable: true
+  expected_answer: CMS's CY 2027 proposals for the Medicare Shared Savings Program aim to draw more physicians into
+    ACOs.
+  relevant:
+  - stories:
+    - 8ba9e9813fac1042
+    grade: 2
+  - stories:
+    - 08e2d1eec408bf1f
+    - df75d988819e5370
+    - 4cabf6c0231a4278
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-028
+  query: AMA provider directory standard
+  question_type: acronym_short
+  acronym: AMA
+  anchor: a123d21f636b181e
+  answerable: true
+  expected_answer: DataSpring (CAQH) assembled insurers and the AMA to launch a standard for measuring provider
+    directory accuracy.
+  relevant:
+  - stories:
+    - a123d21f636b181e
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-029
+  query: UnitedHealthcare ASC study
+  question_type: acronym_short
+  acronym: ASC
+  anchor: bccde776fb8d80e0
+  answerable: true
+  expected_answer: A study found UnitedHealthcare's acquisition of about 300 ASCs was not associated with reduced
+    volume or worse patient outcomes.
+  relevant:
+  - stories:
+    - bccde776fb8d80e0
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-030
+  query: CCF provider tax comments
+  question_type: acronym_short
+  acronym: CCF
+  anchor: 85e091ef0f353bf1
+  answerable: true
+  expected_answer: Georgetown's Center for Children and Families submitted comments on CMS's proposed Medicaid provider
+    tax rule.
+  relevant:
+  - stories:
+    - 85e091ef0f353bf1
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-031
+  query: DME enrollment final rule
+  question_type: acronym_short
+  acronym: DME
+  anchor: 60df9a2796a37e00
+  answerable: true
+  expected_answer: The CY 2027 home health final rule also finalized Medicare provider enrollment and DME/DMEPOS
+    policies.
+  relevant:
+  - stories:
+    - 60df9a2796a37e00
+    - d57385aca021d0bc
+    grade: 2
+  - stories:
+    - 7c68b068482bff7a
+    grade: 1
+  - stories:
+    - 75bb77fdb2055da7
+    - c7ad2379dc4fc884
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: edited
+  note: 'Tier 2 (owner, 2026-12-20): 75bb77 and c7ad23 lowered from 2 to 1; they report the home health final rule
+    without its DME or enrollment policies.'
+  vetting_tiers:
+    query: accepted
+    grade_2: edited
+    grade_1: accepted
+- id: news-short-032
+  query: DOJ upcoding crackdown
+  question_type: acronym_short
+  acronym: DOJ
+  anchor: b3288b673b2eabb3
+  answerable: true
+  expected_answer: The Justice Department is intensifying scrutiny of MA risk adjustment, with two recent settlements
+    totaling nearly $1.1B.
+  relevant:
+  - stories:
+    - b3288b673b2eabb3
+    grade: 2
+  - stories:
+    - d2937bef93fcae77
+    - 85295aa9bc7fbbfd
+    grade: 1
+  - stories:
+    - 212aa58185dd94fc
+    grade: 1
+  - stories:
+    - b3bc8e90605b9cfb
+    grade: 1
+  - stories:
+    - e17fcd0de7ee18e6
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-033
+  query: IRS UnitedHealth probe
+  question_type: acronym_short
+  acronym: IRS
+  anchor: c607924720187942
+  answerable: true
+  expected_answer: The IRS is probing UnitedHealth and has proposed raising its tax bill; UnitedHealth disputes
+    it.
+  relevant:
+  - stories:
+    - c607924720187942
+    - b4cb8a583f5b3f5e
+    - 5896c8b5b7fd6180
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-034
+  query: NCQA ratings ACHP
+  question_type: acronym_short
+  acronym: NCQA
+  anchor: cfff4c98dca6b71c
+  answerable: true
+  expected_answer: ACHP member plans averaged 4.23 stars in 2027 MA Star Ratings vs 3.96 for others and earned 13
+    of 18 five-star NCQA ratings.
+  relevant:
+  - stories:
+    - cfff4c98dca6b71c
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-035
+  query: rural EMS Missouri
+  question_type: acronym_short
+  acronym: EMS
+  anchor: ad48df57b9ddf498
+  answerable: true
+  expected_answer: The administration announced more than $45M for rural Missouri hospitals, psychiatric consultations,
+    maternal care and EMS training.
+  relevant:
+  - stories:
+    - ad48df57b9ddf498
+    grade: 2
+  - stories:
+    - 4656eb5756f220cf
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-036
+  query: GE HealthCare orders
+  question_type: acronym_short
+  acronym: GE
+  anchor: aba2be542bd87b4c
+  answerable: true
+  expected_answer: GE HealthCare posted record order growth while reviewing whether to keep its patient care business.
+  relevant:
+  - stories:
+    - aba2be542bd87b4c
+    grade: 2
+  - stories:
+    - fb5770ec02abcca8
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-037
+  query: HCSC Medicare Advantage footprint
+  question_type: acronym_short
+  acronym: HCSC
+  anchor: ae7e2c58433a5fe9
+  answerable: true
+  expected_answer: HCSC has cut its MA footprint in half less than two years after buying Cigna's Medicare business
+    for $3.3B.
+  relevant:
+  - stories:
+    - ae7e2c58433a5fe9
+    grade: 2
+  - stories:
+    - ffe98415e03daa28
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-038
+  query: ICHRA CHOICE rebrand
+  question_type: acronym_short
+  acronym: ICHRA
+  anchor: 208a6e7579702b99
+  answerable: true
+  expected_answer: CMS rebranded ICHRAs as CHOICE arrangements (Custom Health Option and Individual Care Expense)
+    in September 2026.
+  relevant:
+  - stories:
+    - 208a6e7579702b99
+    - 8cd1dc4e87a9be74
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-039
+  query: IDR payer costs
+  question_type: acronym_short
+  acronym: IDR
+  anchor: 98361d3819638365
+  answerable: true
+  expected_answer: Payers are containing No Surprises Act costs by keeping claims out of independent dispute resolution.
+  relevant:
+  - stories:
+    - 98361d3819638365
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-040
+  query: IRF team meeting enforcement
+  question_type: acronym_short
+  acronym: IRF
+  anchor: 2dbb5f0d155fbb9b
+  answerable: true
+  expected_answer: CMS will exercise enforcement discretion on the initial interdisciplinary team meeting requirement
+    for IRF admissions.
+  relevant:
+  - stories:
+    - 2dbb5f0d155fbb9b
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-short-041
+  query: 2027 OPPS proposed rule
+  question_type: acronym_short
+  acronym: OPPS
+  anchor: 66fa20d3d7fba53e
+  answerable: true
+  expected_answer: The CY 2027 OPPS proposed rule advances 340B payment reform, site-neutral payment and program
+    integrity changes.
+  relevant:
+  - stories:
+    - 66fa20d3d7fba53e
+    - 8f6a1ac7bd7db488
+    grade: 2
+  - stories:
+    - 2382c940962447b0
+    - aff0addc22228580
+    - 5e5ca0e074541d77
+    - c0ea4989d1cfdc6b
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-short-042
+  query: home health PPS 2027
+  question_type: acronym_short
+  acronym: PPS
+  anchor: 7c68b068482bff7a
+  answerable: true
+  expected_answer: The CY 2027 home health PPS proposed rule (July 2026); the final rule raised payments 2.4%.
+  relevant:
+  - stories:
+    - 7c68b068482bff7a
+    grade: 2
+  - stories:
+    - 60df9a2796a37e00
+    - 75bb77fdb2055da7
+    - f62219c2f472d28e
+    - d57385aca021d0bc
+    - c7ad2379dc4fc884
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: rejected
+  note: 'Rejected at tier 1 (owner, 2026-12-18): duplicates the event of news-short-031.'
+  vetting_tiers:
+    query: rejected
+- id: news-short-043
+  query: RHTP funds states
+  question_type: acronym_short
+  acronym: RHTP
+  anchor: 784d8f699a8d0b7c
+  answerable: true
+  expected_answer: CMS has been releasing Rural Health Transformation Program funds to states, including second-year
+    allocations announced Nov. 9, 2026.
+  relevant:
+  - stories:
+    - 784d8f699a8d0b7c
+    - 487b2dee8258301c
+    - 6a79dde51057d5e3
+    - 37a3213de71f3d47
+    grade: 2
+  - stories:
+    - ed65704df9b605da
+    - 5a4df1a7ee8c4a1e
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym.
+  query_source: drafted
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
