@@ -78,6 +78,9 @@ def build_pool(
         stories,
         AliasTable.build(stories) if "C" in conditions else None,
         AliasTable.build(stories, glossary=None) if "D" in conditions else None,
+        AliasTable.build(stories, glossary=None, payer_aliases=False)
+        if "E" in conditions
+        else None,
     )
     retr = {
         "A0": build_a0(raw),
@@ -86,6 +89,7 @@ def build_pool(
         "B": index.b,
         "C": index.c,
         "D": index.d,
+        "E": index.e,
     }
     earlier = pooled_stories(list(exclude))
     pooled = []

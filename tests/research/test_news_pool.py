@@ -306,3 +306,17 @@ def test_condition_d_uses_corpus_definitions_only():
     # The corpus's own definition survives in D.
     assert "Affordable Care Act" in d_table.expansions("ACA subsidies")
     assert "Amputee Coalition of America" not in d_table.expansions("ACA subsidies")
+
+
+def test_condition_e_drops_payer_aliases():
+    """E keeps corpus definitions but no payer alias groups; D is the control."""
+    from ma_signal_monitor.research.news import evaluate as E
+    from ma_signal_monitor.research.news import snapshot as S
+    from ma_signal_monitor.research.news.aliases import AliasTable
+
+    stories = S.load_corpus(E.SNAPSHOT)
+    d_table = AliasTable.build(stories, glossary=None)
+    e_table = AliasTable.build(stories, glossary=None, payer_aliases=False)
+    assert "WellCare" in d_table.expansions("Centene CHOICE")
+    assert "WellCare" not in e_table.expansions("Centene CHOICE")
+    assert "Affordable Care Act" in e_table.expansions("ACA subsidies")

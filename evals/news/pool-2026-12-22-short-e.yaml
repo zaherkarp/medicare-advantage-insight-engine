@@ -1,0 +1,161 @@
+# News retrieval track: pooled judgments for condition E on the short acronym queries (FROZEN 2026-12-22).
+# Owner accepted every grade. Do not edit: a revision is a new dated file.
+_meta:
+  status: frozen 2026-12-22; owner accepted every grade (2026-12-22)
+  depth: 10
+  conditions:
+  - E
+  snapshot_sha256: fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad
+  questions_sha256: 368f93de88b96aafdb11b1d607c29705e84b0f66861e953fe56d0a60824b53b8
+  grades:
+    2: directly answers
+    1: related, partially answers
+    0: not relevant
+  blind: 'not blind: every story here was returned by E; stories sorted by id'
+  excludes:
+  - c4e225639be9a85321c6021470597d03faaa7f6cb3314722e64c9125665b3a56
+  - c6eeeceaff17097ec70910dc5a2f8ddfdc1593b00a4e424c5a237601bccbcea2
+  unit_rule: each newly judged story with grade 1 or 2 is its own unit
+  how_judged: Drafted by Claude from title and summary with the question and expected answer in view;
+    all four are grade 0. The owner accepted each grade.
+  vetting: owner accepted all four grades (2026-12-22)
+  frozen_at: '2026-12-22'
+  content_sha256: b043d6821530ba176ecfe91ef4fef7b442b20e3fbd71d8d821f9217418ec3d49
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8;
+    see ma_signal_monitor.research.news.questions.questions_sha256
+questions:
+- id: news-short-001
+  query: CMS work requirements delay
+  judgments: []
+- id: news-short-002
+  query: Optum AI claims
+  judgments: []
+- id: news-short-003
+  query: Aetna ACA exit
+  judgments:
+  - story: 086a386653b59b5b
+    grade: 0
+    reason: ACA subsidy verification proposal; not Aetna's exit
+  - story: 13368ac0fa6c0482
+    grade: 0
+    reason: ACA broker moratorium suit; not Aetna's exit
+  - story: 3bc39d63a1222aba
+    grade: 0
+    reason: Centene and Oscar 2027 ACA plans; Aetna not mentioned
+- id: news-short-004
+  query: BCBS Massachusetts Q3
+  judgments: []
+- id: news-short-005
+  query: CVS GLP-1 net price
+  judgments: []
+- id: news-short-006
+  query: MA provider directories rule
+  judgments: []
+- id: news-short-007
+  query: SCAN lawsuit
+  judgments: []
+- id: news-short-008
+  query: GLP-1 coverage ACHP
+  judgments: []
+- id: news-short-009
+  query: Mount Carmel HHS
+  judgments: []
+- id: news-short-010
+  query: AHA Jefferson Aetna
+  judgments: []
+- id: news-short-011
+  query: CY 2027 physician fee schedule
+  judgments: []
+- id: news-short-012
+  query: ACHP risk adjustment
+  judgments: []
+- id: news-short-013
+  query: Centene CHOICE
+  judgments: []
+- id: news-short-014
+  query: OIG UnitedHealthcare Texas
+  judgments: []
+- id: news-short-015
+  query: HCA insurer lawsuits
+  judgments: []
+- id: news-short-016
+  query: ACCESS model expansion
+  judgments: []
+- id: news-short-017
+  query: Molina Florida CHIP
+  judgments: []
+- id: news-short-018
+  query: FDA CMS AI states
+  judgments: []
+- id: news-short-019
+  query: FTC Hims
+  judgments: []
+- id: news-short-020
+  query: FY 2027 hospice wage index
+  judgments: []
+- id: news-short-021
+  query: KFF drug plans counties
+  judgments: []
+- id: news-short-022
+  query: OMB Review Choice Demonstration
+  judgments: []
+- id: news-short-023
+  query: US News Medicare Advantage
+  judgments: []
+- id: news-short-024
+  query: IBX Jefferson contract
+  judgments: []
+- id: news-short-026
+  query: RCM staffing AI
+  judgments: []
+- id: news-short-027
+  query: ACO Shared Savings proposals
+  judgments: []
+- id: news-short-028
+  query: AMA provider directory standard
+  judgments: []
+- id: news-short-029
+  query: UnitedHealthcare ASC study
+  judgments:
+  - story: c0ea4989d1cfdc6b
+    grade: 0
+    reason: OPPS/ASC rule comment notice; not the UnitedHealthcare study
+- id: news-short-030
+  query: CCF provider tax comments
+  judgments: []
+- id: news-short-031
+  query: DME enrollment final rule
+  judgments: []
+- id: news-short-032
+  query: DOJ upcoding crackdown
+  judgments: []
+- id: news-short-033
+  query: IRS UnitedHealth probe
+  judgments: []
+- id: news-short-034
+  query: NCQA ratings ACHP
+  judgments: []
+- id: news-short-035
+  query: rural EMS Missouri
+  judgments: []
+- id: news-short-036
+  query: GE HealthCare orders
+  judgments: []
+- id: news-short-037
+  query: HCSC Medicare Advantage footprint
+  judgments: []
+- id: news-short-038
+  query: ICHRA CHOICE rebrand
+  judgments: []
+- id: news-short-039
+  query: IDR payer costs
+  judgments: []
+- id: news-short-040
+  query: IRF team meeting enforcement
+  judgments: []
+- id: news-short-041
+  query: 2027 OPPS proposed rule
+  judgments: []
+- id: news-short-043
+  query: RHTP funds states
+  judgments: []

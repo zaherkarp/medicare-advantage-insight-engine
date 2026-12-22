@@ -52,6 +52,8 @@ PAIRS = (
     ("B", "C"),
     ("B", "D"),
     ("C", "D"),
+    ("B", "E"),
+    ("D", "E"),
 )
 
 
@@ -211,6 +213,9 @@ def run(
         stories,
         AliasTable.build(stories) if "C" in conditions else None,
         AliasTable.build(stories, glossary=None) if "D" in conditions else None,
+        AliasTable.build(stories, glossary=None, payer_aliases=False)
+        if "E" in conditions
+        else None,
     )
     retr = {
         "A0": build_a0(raw),
@@ -219,6 +224,7 @@ def run(
         "B": index.b,
         "C": index.c,
         "D": index.d,
+        "E": index.e,
     }
     scored = [q for q in data["questions"] if q["vetting"] != "rejected"]
     per_q = []
