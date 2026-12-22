@@ -242,6 +242,8 @@ def test_evaluator_and_pool_refuse_an_unfrozen_question_file(tmp_path):
         "2026-12-20-short-pooled",
         "2026-12-22-short-d",
         "2026-12-22-lexical-d",
+        "2026-12-22-short-e",
+        "2026-12-22-lexical-e",
     ],
 )
 def test_committed_short_runs_reproduce(run_dir):

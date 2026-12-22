@@ -1,4 +1,4 @@
-# News track: condition D, corpus-only expansion
+# News track: conditions D and E, stricter acronym expansion
 
 Runs `experiments/news/2026-12-22-lexical-d/` (long development set, both
 earlier pools) and `experiments/news/2026-12-22-short-d/` (short acronym set,
@@ -81,9 +81,53 @@ seeing this result would be tuning.
 
 Dropping the glossary removes the wrong-sense failures. It does not make
 expansion beat no expansion on these sets. B remains the best condition on
-both sets. Payer-alias expansion is now the main source of harm, and testing
-that would be a separate condition (D without payer aliases), which is not run
-here.
+both sets. Payer-alias expansion is now the main source of harm, which
+condition E tests below.
+
+## Condition E: corpus definitions only
+
+E is D with the payer alias groups removed as well, so the table holds only
+definitions the corpus states itself. D -> E changes only the payer groups.
+The owner asked for it on 2026-12-22, after seeing D's results, so it carries
+the same optimism caveat as D.
+
+Runs: `experiments/news/2026-12-22-lexical-e/` and
+`experiments/news/2026-12-22-short-e/`. On the long set E returned no
+unjudged story. On the short set it returned four, for news-short-003 and
+news-short-029, and the owner accepted Claude's grade of 0 for each
+(`evals/news/pool-2026-12-22-short-e.yaml`).
+
+Long set: E ties B, C and D (MRR strict 0.826, nDCG@10 0.678).
+
+Short set:
+
+| Metric | B | C | D | E |
+|---|---|---|---|---|
+| MRR strict | 0.943 | 0.911 | 0.923 | 0.939 |
+| nDCG@10 | 0.910 | 0.890 | 0.903 | 0.921 |
+| recall@10 lenient | 0.958 | 0.962 | 0.975 | 0.975 |
+
+The paired differences, with 95% CIs:
+- D -> E: MRR +0.016 [0.000, 0.045], nDCG@10 +0.018 [0.000, 0.042].
+- B -> E: MRR -0.004 [-0.049, 0.037], nDCG@10 +0.011 [-0.006, 0.034].
+
+Dropping the payer aliases restores 002, 013 and 014 to B's ranking. E is
+then within noise of B on MRR and slightly, not significantly, above it on
+nDCG@10. The ranking gains come from four corpus-defined acronyms:
+- RHTP, Rural Health Transformation Program: 043, nDCG@10 0.64 -> 0.85.
+- OMB, Office of Management and Budget: 022, MRR 0.50 -> 1.00.
+- OPPS: 041, a small gain.
+
+The one clear loss is 011, where "Calendar Year" pulls rank 1 down to rank 3.
+Expanding ACO and DME costs a little nDCG on 027 and 031.
+
+**Reading.** With both the glossary and the payer aliases removed, expansion
+stops hurting on average and helps on queries whose acronym names a specific
+program. It still does not beat B by a margin these 41 questions can detect.
+The remaining harm is generic expansions such as "Calendar Year". Two
+conditions were chosen after seeing earlier results on the same questions,
+which makes E's estimate the most optimistic of the set. A held-out set is the
+honest next test before any production change.
 
 ## Reproduce
 
@@ -93,8 +137,11 @@ python -m ma_signal_monitor.research.news.evaluate --out <dir> \
 python -m ma_signal_monitor.research.news.evaluate --out <dir> \
     --questions evals/news/questions-short.yaml \
     --pool evals/news/pool-2026-12-20-short.yaml \
-    --pool evals/news/pool-2026-12-22-short-d.yaml
+    --pool evals/news/pool-2026-12-22-short-d.yaml \
+    --pool evals/news/pool-2026-12-22-short-e.yaml
 ```
 
+The first command scores the long set and the second the short set. The
+committed D runs drop the last `--pool` and pass `--conditions` without E.
 `tests/research/test_news_pool.py::test_committed_short_runs_reproduce`
-re-scores both committed runs.
+re-scores all four committed runs from their recorded provenance.
