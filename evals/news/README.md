@@ -36,6 +36,7 @@ python -m ma_signal_monitor.research.news.snapshot fetch --dir evals/news/<new-d
 | `pool-2026-11-30-c.yaml` | Pooled judgments for condition C: its top 10 for each scored question, minus every story judged above. Not blind to condition, since every story came from C. Frozen 2026-12-06 after owner vetting. |
 | `questions-short.yaml` | 43 short acronym queries chosen by a fixed rule (see its `_meta`), vetted by the owner tier by tier; 41 scored, 2 rejected. Frozen 2026-12-20. |
 | `pool-2026-12-20-short.yaml` | Every condition's top 10 for the short queries, minus stories already judged. Graded by Claude and accepted as drafted, not reviewed item by item. Frozen 2026-12-20. |
+| `pool-2026-12-22-short-d.yaml` | Condition D's top 10 for the short queries, minus stories already judged: five stories, all for news-short-009, all grade 0. Owner accepted each grade. Frozen 2026-12-22. |
 
 Scores against `questions.yaml` alone and scores with the pool added are
 reported as separate runs under `experiments/news/`. The pool never edits the

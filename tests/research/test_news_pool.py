@@ -236,7 +236,13 @@ def test_evaluator_and_pool_refuse_an_unfrozen_question_file(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "run_dir", ["2026-12-20-short-frozen", "2026-12-20-short-pooled"]
+    "run_dir",
+    [
+        "2026-12-20-short-frozen",
+        "2026-12-20-short-pooled",
+        "2026-12-22-short-d",
+        "2026-12-22-lexical-d",
+    ],
 )
 def test_committed_short_runs_reproduce(run_dir):
     """The committed short-query runs re-score to the same numbers from what they recorded."""
