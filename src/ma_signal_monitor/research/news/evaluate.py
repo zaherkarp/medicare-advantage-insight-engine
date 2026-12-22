@@ -44,7 +44,15 @@ ROOT = Path(__file__).resolve().parents[4]
 SNAPSHOT = ROOT / "evals" / "news" / "snapshot"
 QUESTIONS = ROOT / "evals" / "news" / "questions.yaml"
 KEEP = 20  # ranked ids stored per question and condition
-PAIRS = (("A0", "A1u"), ("A1u", "A1"), ("A1", "B"), ("A0", "B"), ("B", "C"))
+PAIRS = (
+    ("A0", "A1u"),
+    ("A1u", "A1"),
+    ("A1", "B"),
+    ("A0", "B"),
+    ("B", "C"),
+    ("B", "D"),
+    ("C", "D"),
+)
 
 
 def _git_commit() -> dict:
@@ -199,13 +207,18 @@ def run(
     manifest = S.read_manifest(SNAPSHOT)
     raw = S.load_raw(SNAPSHOT, manifest)
     stories = S.load_corpus(SNAPSHOT)
-    index = FtsIndex(stories, AliasTable.build(stories) if "C" in conditions else None)
+    index = FtsIndex(
+        stories,
+        AliasTable.build(stories) if "C" in conditions else None,
+        AliasTable.build(stories, glossary=None) if "D" in conditions else None,
+    )
     retr = {
         "A0": build_a0(raw),
         "A1u": index.a1u,
         "A1": index.a1,
         "B": index.b,
         "C": index.c,
+        "D": index.d,
     }
     scored = [q for q in data["questions"] if q["vetting"] != "rejected"]
     per_q = []

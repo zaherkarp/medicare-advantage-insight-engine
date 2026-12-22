@@ -283,3 +283,20 @@ def test_report_discloses_a_pool_accepted_as_drafted():
     # no qualification, so the line is driven by the pool, not hard-coded.
     del res["provenance"]["pools"][0]["vetting"]
     assert "Qualification:" not in E.report(res)
+
+
+def test_condition_d_uses_corpus_definitions_only():
+    """D drops the CMS glossary: no CMS-internal senses, corpus senses kept."""
+    from ma_signal_monitor.research.news import evaluate as E
+    from ma_signal_monitor.research.news import snapshot as S
+    from ma_signal_monitor.research.news.aliases import AliasTable
+
+    stories = S.load_corpus(E.SNAPSHOT)
+    c_table = AliasTable.build(stories)
+    d_table = AliasTable.build(stories, glossary=None)
+    # Negative control: C does carry the glossary's wrong sense for AI.
+    assert "Audit Intermediary" in c_table.expansions("AI prior authorization")
+    assert "Audit Intermediary" not in d_table.expansions("AI prior authorization")
+    # The corpus's own definition survives in D.
+    assert "Affordable Care Act" in d_table.expansions("ACA subsidies")
+    assert "Amputee Coalition of America" not in d_table.expansions("ACA subsidies")

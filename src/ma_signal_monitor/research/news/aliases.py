@@ -175,8 +175,14 @@ class AliasTable:
     groups: list[tuple[str, ...]] = field(default_factory=list)
 
     @classmethod
-    def build(cls, stories: list[Story], glossary: Path = GLOSSARY) -> AliasTable:
-        acronyms = load_glossary(glossary)
+    def build(
+        cls, stories: list[Story], glossary: Path | None = GLOSSARY
+    ) -> AliasTable:
+        # ``glossary=None`` builds condition D's table: corpus-stated
+        # definitions and payer aliases only. The CMS glossary is dropped
+        # because its senses are CMS-internal (AI = Audit Intermediary,
+        # MA = Major Action) and were the main source of C's wrong expansions.
+        acronyms = load_glossary(glossary) if glossary is not None else {}
         for abbr, forms in corpus_definitions(stories).items():
             acronyms.setdefault(abbr, set()).update(forms)
         groups = [g.aliases for g in PAYER_GROUPS if len(g.aliases) > 1]

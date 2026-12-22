@@ -74,13 +74,18 @@ def build_pool(
     manifest = S.read_manifest(SNAPSHOT)
     raw = S.load_raw(SNAPSHOT, manifest)
     stories = S.load_corpus(SNAPSHOT)
-    index = FtsIndex(stories, AliasTable.build(stories) if "C" in conditions else None)
+    index = FtsIndex(
+        stories,
+        AliasTable.build(stories) if "C" in conditions else None,
+        AliasTable.build(stories, glossary=None) if "D" in conditions else None,
+    )
     retr = {
         "A0": build_a0(raw),
         "A1u": index.a1u,
         "A1": index.a1,
         "B": index.b,
         "C": index.c,
+        "D": index.d,
     }
     earlier = pooled_stories(list(exclude))
     pooled = []
