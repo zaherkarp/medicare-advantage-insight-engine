@@ -1,6 +1,9 @@
 """Capture a private local SQLite snapshot, including committed WAL contents.
 
 Creates a new owner-only directory containing state.db and metadata.json.
+Its existing parent must be owned by the caller with no group/other access.
+Publication requires Linux renameat2(RENAME_NOREPLACE); no replacing fallback
+is used. Failed attempts may retain private staging or completed directories.
 Metadata describes one pinned read transaction and the verified destination;
 it contains no source path, story text, or operational error strings. The
 supplied run ID is recorded provenance, not authentication. This command does
@@ -9,7 +12,8 @@ Requires SQLite 3.44+ and the sibling offline verifier's schema definitions.
 """
 
 import argparse
-from contextlib import closing
+from contextlib import ExitStack, closing, contextmanager
+import ctypes
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -17,7 +21,6 @@ import math
 import os
 from pathlib import Path
 import re
-import shutil
 import sqlite3
 import stat
 import sys
@@ -104,19 +107,77 @@ def _backup(source, destination, timeout_seconds):
 
 def _digest(path: Path, max_db_bytes: int) -> tuple[int, str]:
     with path.open("rb") as handle:
-        size = os.fstat(handle.fileno()).st_size
-        if not 0 < size <= max_db_bytes:
-            raise CaptureError("snapshot size outside permitted range")
-        digest = hashlib.sha256()
-        read = 0
-        while chunk := handle.read(1024 * 1024):
-            read += len(chunk)
-            if read > max_db_bytes:
-                raise CaptureError("snapshot exceeded size limit")
-            digest.update(chunk)
-        if read != size:
-            raise CaptureError("snapshot size changed during readback")
-        return size, digest.hexdigest()
+        return _digest_handle(handle, max_db_bytes)
+
+
+def _digest_handle(handle, max_db_bytes: int) -> tuple[int, str]:
+    size = os.fstat(handle.fileno()).st_size
+    if not 0 < size <= max_db_bytes:
+        raise CaptureError("snapshot size outside permitted range")
+    digest = hashlib.sha256()
+    read = 0
+    while chunk := handle.read(1024 * 1024):
+        read += len(chunk)
+        if read > max_db_bytes:
+            raise CaptureError("snapshot exceeded size limit")
+        digest.update(chunk)
+    if read != size:
+        raise CaptureError("snapshot size changed during readback")
+    return size, digest.hexdigest()
+
+
+@contextmanager
+def _read_regular(directory_fd: int, name: str):
+    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=directory_fd)
+    with os.fdopen(fd, "rb") as handle:
+        if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+            raise CaptureError("published entry is not a regular file")
+        yield handle
+
+
+def _published_readback(directory_fd: int, report: dict, max_db_bytes: int) -> None:
+    # SQL inspection happened before publication. Descriptor-based readback
+    # proves that these are those same validated bytes without reopening an
+    # output pathname that another process could have replaced.
+    with _read_regular(directory_fd, "metadata.json") as handle:
+        if json.load(handle) != report:
+            raise CaptureError("published metadata readback mismatch")
+    with _read_regular(directory_fd, "state.db") as handle:
+        if _digest_handle(handle, max_db_bytes) != (
+            report["database_bytes"],
+            report["database_sha256"],
+        ):
+            raise CaptureError("published snapshot digest readback mismatch")
+
+
+def _publish(parent_fd: int, stage_name: str, output_name: str) -> None:
+    # Unlike rename(), RENAME_NOREPLACE also preserves an existing empty
+    # directory. Both names remain relative to the originally opened parent.
+    rename = getattr(ctypes.CDLL(None, use_errno=True), "renameat2", None)
+    if rename is None:
+        raise CaptureError("atomic no-replace directory publication is unavailable")
+    rename.argtypes = [
+        ctypes.c_int,
+        ctypes.c_char_p,
+        ctypes.c_int,
+        ctypes.c_char_p,
+        ctypes.c_uint,
+    ]
+    rename.restype = ctypes.c_int
+    if rename(
+        parent_fd, os.fsencode(stage_name), parent_fd, os.fsencode(output_name), 1
+    ):
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error))
+
+
+def _same_directory(parent_fd: int, name: str, directory_fd: int) -> bool:
+    named = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+    held = os.fstat(directory_fd)
+    return stat.S_ISDIR(named.st_mode) and (named.st_dev, named.st_ino) == (
+        held.st_dev,
+        held.st_ino,
+    )
 
 
 def _write_metadata(path: Path, report: dict) -> None:
@@ -157,10 +218,10 @@ def capture_snapshot(
 ) -> dict:
     """Create a new local bundle; failures never replace an existing output.
 
-    metadata.json is the completion record, written after backup and checked
-    with the database before publication. A process killed during publication
-    may leave an incomplete private directory; never treat its mere presence
-    as successful capture, and never overwrite it on a retry.
+    The parent is a trusted, owner-only directory, resolved once. A complete
+    staging directory is published atomically without replacement. Failure
+    retains private directories rather than deleting a pathname whose owner
+    may have changed; never infer success from presence or overwrite on retry.
     """
     if not re.fullmatch(r"[1-9][0-9]*", source_run_id):
         raise CaptureError("source run ID must be a positive integer")
@@ -168,6 +229,8 @@ def capture_snapshot(
         raise CaptureError("size limit and backup timeout must be positive")
     if sqlite3.sqlite_version_info < MIN_FTS_INTEGRITY_SQLITE:
         raise CaptureError("SQLite 3.44+ required for FTS5 integrity verification")
+    if sys.platform != "linux":
+        raise CaptureError("Linux atomic directory publication is required")
     source = source.resolve(strict=True)
     source_stat = source.stat()
     if not stat.S_ISREG(source_stat.st_mode) or source_stat.st_size == 0:
@@ -176,10 +239,23 @@ def capture_snapshot(
     if os.path.lexists(output):
         raise CaptureError("refusing to replace an existing output")
 
-    with tempfile.TemporaryDirectory(
-        prefix=".archive-capture-", dir=output.parent
-    ) as work:
-        stage = Path(work)
+    parent = output.parent.resolve(strict=True)
+    with ExitStack() as handles:
+        parent_fd = os.open(parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        handles.callback(os.close, parent_fd)
+        parent_stat = os.fstat(parent_fd)
+        if (
+            parent_stat.st_uid != os.geteuid()
+            or stat.S_IMODE(parent_stat.st_mode) & 0o077
+        ):
+            raise CaptureError(
+                "destination parent must be owned by the caller and private"
+            )
+        # No automatic pathname cleanup: a reused staging name must not cause
+        # deletion of somebody else's directory. Failures leave private data.
+        stage = Path(tempfile.mkdtemp(prefix=".archive-capture-", dir=parent))
+        stage_fd = os.open(stage, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        handles.callback(os.close, stage_fd)
         db = stage / "state.db"
         fd = os.open(db, os.O_RDWR | os.O_CREAT | os.O_EXCL, 0o600)
         os.close(fd)
@@ -218,21 +294,16 @@ def capture_snapshot(
         _write_metadata(stage / "metadata.json", report)
         _readback(stage, report, observed, max_db_bytes)
 
-        # mkdir is an atomic no-clobber reservation, including dangling links.
-        # Only remove directories created by this call if publication fails.
-        output.mkdir(mode=0o700)
-        try:
-            os.link(db, output / "state.db")
-            os.link(stage / "metadata.json", output / "metadata.json")
-            _readback(output, report, observed, max_db_bytes)
-            directory_fd = os.open(output, os.O_RDONLY | os.O_DIRECTORY)
-            try:
-                os.fsync(directory_fd)
-            finally:
-                os.close(directory_fd)
-        except BaseException:
-            shutil.rmtree(output)
-            raise
+        if not _same_directory(parent_fd, stage.name, stage_fd):
+            raise CaptureError("staging directory identity changed")
+        _publish(parent_fd, stage.name, output.name)
+        if not _same_directory(parent_fd, output.name, stage_fd):
+            raise CaptureError("published directory identity changed")
+        _published_readback(stage_fd, report, max_db_bytes)
+        os.fsync(stage_fd)
+        os.fsync(parent_fd)
+        if not _same_directory(parent_fd, output.name, stage_fd):
+            raise CaptureError("published directory identity changed")
         return report
 
 
@@ -251,7 +322,7 @@ def main(argv: list[str] | None = None) -> int:
     except (ValueError, OSError, sqlite3.Error, RuntimeError):
         # Raw exception strings can contain private paths or stored values.
         print(
-            "Snapshot capture failed; no completed output was published.",
+            "Snapshot capture failed; inspect retained private output before retrying.",
             file=sys.stderr,
         )
         return 1

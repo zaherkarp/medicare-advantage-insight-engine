@@ -261,7 +261,10 @@ def test_backup_interruption_leaves_no_output(tmp_path, archive, capture, monkey
     with pytest.raises(OSError):
         capture.capture_snapshot(source, **_options(tmp_path))
     assert not (tmp_path / "snapshot").exists()
-    assert not list(tmp_path.glob(".archive-capture-*"))
+    stages = list(tmp_path.glob(".archive-capture-*"))
+    assert len(stages) == 1
+    assert stat.S_IMODE(stages[0].stat().st_mode) == 0o700
+    assert not (stages[0] / "metadata.json").exists()
 
 
 def test_incomplete_backup_is_rejected(tmp_path, archive, capture, monkeypatch):
@@ -303,8 +306,9 @@ def test_failed_digest_readback_is_rejected(tmp_path, archive, capture, monkeypa
     assert not (tmp_path / "snapshot").exists()
 
 
+@pytest.mark.parametrize("populated", [False, True])
 def test_publication_race_preserves_existing_output(
-    tmp_path, archive, capture, monkeypatch
+    tmp_path, archive, capture, monkeypatch, populated
 ):
     source, _ = archive
     backup = capture._backup
@@ -313,28 +317,33 @@ def test_publication_race_preserves_existing_output(
     def race(*args):
         backup(*args)
         output.mkdir()
-        (output / "sentinel").write_text("keep")
+        if populated:
+            (output / "sentinel").write_text("keep")
 
     monkeypatch.setattr(capture, "_backup", race)
     with pytest.raises(FileExistsError):
         capture.capture_snapshot(source, **_options(tmp_path))
-    assert [p.name for p in output.iterdir()] == ["sentinel"]
-    assert (output / "sentinel").read_text() == "keep"
+    assert [p.name for p in output.iterdir()] == (["sentinel"] if populated else [])
+    if populated:
+        assert (output / "sentinel").read_text() == "keep"
 
 
-def test_partial_publication_is_removed(tmp_path, archive, capture, monkeypatch):
+def test_failed_publication_retains_private_staging(
+    tmp_path, archive, capture, monkeypatch
+):
     source, _ = archive
-    link = capture.os.link
 
-    def fail_metadata_link(src, dst):
-        if Path(dst).name == "metadata.json":
-            raise OSError("synthetic publication failure")
-        link(src, dst)
+    def fail_publish(*args):
+        raise OSError("synthetic publication failure")
 
-    monkeypatch.setattr(capture.os, "link", fail_metadata_link)
+    monkeypatch.setattr(capture, "_publish", fail_publish)
     with pytest.raises(OSError):
         capture.capture_snapshot(source, **_options(tmp_path))
     assert not (tmp_path / "snapshot").exists()
+    stages = list(tmp_path.glob(".archive-capture-*"))
+    assert len(stages) == 1
+    assert stat.S_IMODE(stages[0].stat().st_mode) == 0o700
+    assert _count(stages[0] / "state.db") == 1
 
 
 @pytest.mark.parametrize(
@@ -363,3 +372,135 @@ def test_old_sqlite_is_not_silently_accepted(tmp_path, archive, capture, monkeyp
     with pytest.raises(ValueError):
         capture.capture_snapshot(source, **_options(tmp_path))
     assert not (tmp_path / "snapshot").exists()
+
+
+@pytest.mark.parametrize("retarget_parent", [False, True])
+def test_publication_substitution_never_deletes_replacement(
+    tmp_path, archive, capture, monkeypatch, retarget_parent
+):
+    source, _ = archive
+    first = tmp_path / "first-parent"
+    second = tmp_path / "second-parent"
+    first.mkdir(mode=0o700)
+    second.mkdir(mode=0o700)
+    alias = tmp_path / "parent-alias"
+    alias.symlink_to(first, target_is_directory=True)
+    output = alias / "snapshot"
+    owned = first / ("snapshot" if retarget_parent else "moved-capture")
+    replacement = (second if retarget_parent else first) / "snapshot"
+    fsync = capture.os.fsync
+    substituted = False
+
+    def substitute_then_fail(fd):
+        nonlocal substituted
+        if (
+            not substituted
+            and stat.S_ISDIR(capture.os.fstat(fd).st_mode)
+            and output.exists()
+        ):
+            substituted = True
+            if retarget_parent:
+                alias.unlink()
+                alias.symlink_to(second, target_is_directory=True)
+            else:
+                output.rename(owned)
+            replacement.mkdir(mode=0o700)
+            (replacement / "sentinel").write_text("keep replacement")
+            raise OSError("synthetic failure after directory substitution")
+        return fsync(fd)
+
+    monkeypatch.setattr(capture.os, "fsync", substitute_then_fail)
+    with pytest.raises(OSError):
+        capture.capture_snapshot(source, **_options(tmp_path, output=output))
+    assert substituted
+    assert owned.is_dir()
+    assert (replacement / "sentinel").read_text() == "keep replacement"
+    assert {p.name for p in replacement.iterdir()} == {"sentinel"}
+
+
+def test_substitution_without_io_failure_cannot_report_success(
+    tmp_path, archive, capture, monkeypatch
+):
+    source, _ = archive
+    output = tmp_path / "snapshot"
+    moved = tmp_path / "moved-capture"
+    fsync = capture.os.fsync
+    substituted = False
+
+    def substitute(fd):
+        nonlocal substituted
+        if (
+            not substituted
+            and stat.S_ISDIR(capture.os.fstat(fd).st_mode)
+            and output.exists()
+        ):
+            substituted = True
+            output.rename(moved)
+            output.mkdir(mode=0o700)
+            (output / "sentinel").write_text("keep replacement")
+        return fsync(fd)
+
+    monkeypatch.setattr(capture.os, "fsync", substitute)
+    with pytest.raises(ValueError):
+        capture.capture_snapshot(source, **_options(tmp_path))
+    assert (output / "sentinel").read_text() == "keep replacement"
+    assert {p.name for p in output.iterdir()} == {"sentinel"}
+    assert _count(moved / "state.db") == 1
+
+
+def test_failed_capture_preserves_a_second_completed_capture(
+    tmp_path, archive, capture, monkeypatch
+):
+    source, _ = archive
+    output = tmp_path / "snapshot"
+    moved = tmp_path / "first-capture"
+    fsync = capture.os.fsync
+    replaced = False
+    second_report = None
+
+    def finish_competing_capture(fd):
+        nonlocal replaced, second_report
+        if (
+            not replaced
+            and stat.S_ISDIR(capture.os.fstat(fd).st_mode)
+            and output.exists()
+        ):
+            replaced = True
+            output.rename(moved)
+            second_report = capture.capture_snapshot(
+                source, **_options(tmp_path, source_run_id="67890")
+            )
+            raise OSError("first capture fails after a second capture completes")
+        return fsync(fd)
+
+    monkeypatch.setattr(capture.os, "fsync", finish_competing_capture)
+    with pytest.raises(OSError):
+        capture.capture_snapshot(source, **_options(tmp_path))
+    assert json.loads((output / "metadata.json").read_text()) == second_report
+    assert second_report["source_run_id_supplied"] == "67890"
+    assert _count(output / "state.db") == _count(moved / "state.db") == 1
+
+
+@pytest.mark.parametrize("mode", [0o755, 0o770])
+def test_destination_parent_must_already_be_private(tmp_path, archive, capture, mode):
+    source, _ = archive
+    parent = tmp_path / "shared-parent"
+    parent.mkdir(mode=mode)
+    parent.chmod(mode)
+    with pytest.raises(ValueError, match="parent.*private"):
+        capture.capture_snapshot(
+            source, **_options(tmp_path, output=parent / "snapshot")
+        )
+    assert stat.S_IMODE(parent.stat().st_mode) == mode
+    assert not list(parent.iterdir())
+
+
+def test_unsupported_atomic_publication_has_no_replacing_fallback(
+    tmp_path, archive, capture, monkeypatch
+):
+    source, _ = archive
+    monkeypatch.setattr(capture.ctypes, "CDLL", lambda *args, **kwargs: object())
+    with pytest.raises(ValueError, match="publication is unavailable"):
+        capture.capture_snapshot(source, **_options(tmp_path))
+    assert not (tmp_path / "snapshot").exists()
+    assert len(list(tmp_path.glob(".archive-capture-*"))) == 1
