@@ -37,7 +37,7 @@ The queries were vetted tier by tier. A query can have up to 26 grade-2 units,
 so recall@10 is capped. These are reported with precision@10, nDCG@10 and
 recall@50.
 
-**Same-event pooled stories.** A pooled positive that reports an event already in a unit carries `same_event_as` and joins that unit, so the event counts once. In the pattern pool, two OPPS final-rule reports and one home-health final-rule report join their existing units (found in review before merge).
+**Same-event pooled stories.** A pooled positive that reports an event already in a unit carries `same_event_as` and joins that unit, so the event counts once. Eight pooled stories join units this way: in the pattern pool, two OPPS final-rule reports and one home-health report; in the held-out pool, five (the RAPID pathway notice, the broker ruling, NABIP's suit, the second freeze report and the second CHOICE rebrand report). Found in review before merge.
 
 **Pools.** Every condition's top 10 for both sets, minus stories already
 judged, gave 354 stories for the held-out set and 50 for the pattern queries.
@@ -49,34 +49,35 @@ grade-0 stories were not reviewed item by item.
 | Metric | A0 | B | C | D | E |
 |---|---|---|---|---|---|
 | MRR strict | 0.892 | 0.920 | 0.920 | 0.920 | 0.920 |
-| nDCG@10 | 0.819 | 0.937 | 0.938 | 0.941 | 0.938 |
-| recall@10 lenient | 0.757 | 0.959 | 0.959 | 0.973 | 0.959 |
+| nDCG@10 | 0.831 | 0.947 | 0.943 | 0.945 | 0.942 |
+| recall@10 lenient | 0.771 | 0.973 | 0.959 | 0.973 | 0.959 |
 
-The paired nDCG@10 differences, with 95% CIs, are near zero:
-- B -> C: +0.001 [-0.012, 0.017]
-- B -> D: +0.004 [-0.005, 0.018]
-- B -> E: 0.000 [-0.012, 0.016]
+The paired nDCG@10 differences, with 95% CIs, are near zero and, if anything,
+slightly negative:
+- B -> C: -0.004 [-0.012, 0.002]
+- B -> D: -0.001 [-0.004, 0.001]
+- B -> E: -0.004 [-0.012, 0.000]
 
 MRR strict is identical for B through E on every question.
 
-A0 -> B is the one clear step: nDCG@10 +0.118 [0.049, 0.201].
+A0 -> B is the one clear step: nDCG@10 +0.116 [0.048, 0.198].
 
-Seven questions change nDCG@10 across B to E, and the changes cancel:
-- **Helped:** RAPID (012) rises from 0.61 to 0.85 under every expansion condition.
+Six questions change nDCG@10 across B to E, and the changes cancel:
+- **Helped:** ACA (019) rises from 0.86 to 0.88 under every expansion condition; CMS moratoria (017) rises to 0.95 under C only.
 - **Mixed:** VA (015) drops to 0.76 under C and E but holds at 0.88 under D.
-- **Hurt slightly:** ACA (019), CHIP (033) and IBX (040).
+- **Hurt slightly:** CHIP (033), LTCH (036, under C only) and IBX (040).
 
 By family, MRR strict and nDCG@10 for B and E:
 
 | Family (n) | B | E |
 |---|---|---|
-| enforcement and litigation (7) | 0.929 / 0.971 | 0.929 / 0.965 |
+| enforcement and litigation (7) | 0.929 / 0.966 | 0.929 / 0.967 |
 | market (8) | 0.875 / 0.938 | 0.875 / 0.921 |
 | policy and research (10) | 0.905 / 0.900 | 0.905 / 0.900 |
-| regulation (12) | 0.958 / 0.948 | 0.958 / 0.964 |
+| regulation (12) | 0.958 / 0.980 | 0.958 / 0.977 |
 
 The family groups hold 7 to 12 questions, so these are descriptive only.
-Expansion leans slightly positive on regulation questions and slightly
+Expansion is flat on regulation, enforcement and policy questions and slightly
 negative on market questions, which name payers and providers. A0 is weakest
 on enforcement and litigation, with MRR 0.714.
 
