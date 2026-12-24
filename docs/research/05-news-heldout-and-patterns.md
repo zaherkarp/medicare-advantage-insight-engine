@@ -37,6 +37,8 @@ The queries were vetted tier by tier. A query can have up to 26 grade-2 units,
 so recall@10 is capped. These are reported with precision@10, nDCG@10 and
 recall@50.
 
+**Same-event pooled stories.** A pooled positive that reports an event already in a unit carries `same_event_as` and joins that unit, so the event counts once. In the pattern pool, two OPPS final-rule reports and one home-health final-rule report join their existing units (found in review before merge).
+
 **Pools.** Every condition's top 10 for both sets, minus stories already
 judged, gave 354 stories for the held-out set and 50 for the pattern queries.
 The owner vetted the positives tier by tier: 8 grade 2 and 14 grade 1. The
@@ -87,11 +89,11 @@ the condition to beat.
 
 | Metric | A0 | B | C | D | E |
 |---|---|---|---|---|---|
-| precision@10 lenient | 0.300 | 0.450 | 0.463 | 0.463 | 0.463 |
-| nDCG@10 | 0.364 | 0.461 | 0.488 | 0.489 | 0.489 |
-| recall@50 lenient | 0.231 | 0.658 | 0.683 | 0.679 | 0.679 |
+| precision@10 lenient | 0.263 | 0.450 | 0.463 | 0.463 | 0.463 |
+| nDCG@10 | 0.341 | 0.475 | 0.503 | 0.504 | 0.504 |
+| recall@50 lenient | 0.228 | 0.658 | 0.683 | 0.679 | 0.679 |
 
-The changes from B are small. B -> E nDCG@10 is +0.028 [0.000, 0.076] on 8
+The changes from B are small. B -> E nDCG@10 is +0.029 [0.000, 0.077] on 8
 queries, almost all of it from "PBM reform". There, expanding PBM lifts
 recall@50 from 0.75 to 0.92.
 
