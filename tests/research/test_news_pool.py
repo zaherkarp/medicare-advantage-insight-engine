@@ -236,7 +236,15 @@ def test_evaluator_and_pool_refuse_an_unfrozen_question_file(tmp_path):
 
 
 @pytest.mark.parametrize(
-    "run_dir", ["2026-12-20-short-frozen", "2026-12-20-short-pooled"]
+    "run_dir",
+    [
+        "2026-12-20-short-frozen",
+        "2026-12-20-short-pooled",
+        "2026-12-22-short-d",
+        "2026-12-22-lexical-d",
+        "2026-12-22-short-e",
+        "2026-12-22-lexical-e",
+    ],
 )
 def test_committed_short_runs_reproduce(run_dir):
     """The committed short-query runs re-score to the same numbers from what they recorded."""
@@ -283,3 +291,34 @@ def test_report_discloses_a_pool_accepted_as_drafted():
     # no qualification, so the line is driven by the pool, not hard-coded.
     del res["provenance"]["pools"][0]["vetting"]
     assert "Qualification:" not in E.report(res)
+
+
+def test_condition_d_uses_corpus_definitions_only():
+    """D drops the CMS glossary: no CMS-internal senses, corpus senses kept."""
+    from ma_signal_monitor.research.news import evaluate as E
+    from ma_signal_monitor.research.news import snapshot as S
+    from ma_signal_monitor.research.news.aliases import AliasTable
+
+    stories = S.load_corpus(E.SNAPSHOT)
+    c_table = AliasTable.build(stories)
+    d_table = AliasTable.build(stories, glossary=None)
+    # Negative control: C does carry the glossary's wrong sense for AI.
+    assert "Audit Intermediary" in c_table.expansions("AI prior authorization")
+    assert "Audit Intermediary" not in d_table.expansions("AI prior authorization")
+    # The corpus's own definition survives in D.
+    assert "Affordable Care Act" in d_table.expansions("ACA subsidies")
+    assert "Amputee Coalition of America" not in d_table.expansions("ACA subsidies")
+
+
+def test_condition_e_drops_payer_aliases():
+    """E keeps corpus definitions but no payer alias groups; D is the control."""
+    from ma_signal_monitor.research.news import evaluate as E
+    from ma_signal_monitor.research.news import snapshot as S
+    from ma_signal_monitor.research.news.aliases import AliasTable
+
+    stories = S.load_corpus(E.SNAPSHOT)
+    d_table = AliasTable.build(stories, glossary=None)
+    e_table = AliasTable.build(stories, glossary=None, payer_aliases=False)
+    assert "WellCare" in d_table.expansions("Centene CHOICE")
+    assert "WellCare" not in e_table.expansions("Centene CHOICE")
+    assert "Affordable Care Act" in e_table.expansions("ACA subsidies")
