@@ -111,7 +111,11 @@ def _mean(values: list) -> float | None:
 def aggregate(per_q: list[dict], cond: str) -> dict:
     ans = [r["conditions"][cond] for r in per_q if r["answerable"]]
     unans = [r["conditions"][cond] for r in per_q if not r["answerable"]]
-    keys = [k for k in ans[0] if k.startswith(("recall", "mrr", "ndcg"))] if ans else []
+    keys = (
+        [k for k in ans[0] if k.startswith(("recall", "mrr", "ndcg", "precision"))]
+        if ans
+        else []
+    )
     agg = {k: _mean([a[k] for a in ans]) for k in keys}
     agg["answerable_n"] = len(ans)
     agg["empty_on_answerable"] = sum(1 for a in ans if a["returned"] == 0)
