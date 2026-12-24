@@ -19,14 +19,17 @@ _meta:
     0: not relevant
   blind: no condition recorded; stories sorted by id
   excludes: []
-  unit_rule: each newly judged story with grade 1 or 2 is its own unit
+  unit_rule: each newly judged story with grade 1 or 2 is its own unit, unless same_event_as names a story
+    in an existing unit reporting the same event, which it joins
   how_judged: Drafted by Claude from title and summary with the question in view; positives shown to the
     owner as tier 2 (grade 2) and tier 3 (grade 1) and accepted; all other pooled stories graded 0.
   vetting: owner accepted tier 2 and tier 3 (2026-12-24); grade-0 stories were not reviewed item by item
   frozen_at: '2026-12-24'
-  content_sha256: 7c552e333c058e9a5ffa7ac15893162ddc82149d268ed0221589606ffa4e283d
+  content_sha256: cf49cb7055bd045c07e79ee1709082b4c4e054604d9413393fc1ae64d6885921
   content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8;
     see ma_signal_monitor.research.news.questions.questions_sha256
+  revised: '2026-12-24, before merge: same_event_as added so same-event stories join existing units (review
+    on PR 128); grades unchanged'
 questions:
 - id: news-heldout-001
   query: Louisiana AG Fauci
@@ -331,6 +334,7 @@ questions:
   - story: 07eb65d5df1b3f2f
     grade: 2
     reason: owner-accepted draft
+    same_event_as: 6a575e4062b08041
   - story: 34e5e65ba473cccd
     grade: 0
     reason: not an answer to this query
@@ -562,6 +566,7 @@ questions:
   - story: 1bd1ea5494e05273
     grade: 1
     reason: owner-accepted draft
+    same_event_as: 13368ac0fa6c0482
   - story: 29769af9cab03fb7
     grade: 1
     reason: owner-accepted draft
@@ -574,9 +579,11 @@ questions:
   - story: 624c34e29f7b919d
     grade: 2
     reason: owner-accepted draft
+    same_event_as: 926677ab295a3d22
   - story: cc0be0d6bd086d0b
     grade: 1
     reason: owner-accepted draft
+    same_event_as: 3f3a5ff34ff37228
 - id: news-heldout-020
   query: BCBS adult daycares New York
   judgments:
@@ -919,6 +926,7 @@ questions:
   - story: 8cd1dc4e87a9be74
     grade: 1
     reason: owner-accepted draft
+    same_event_as: 208a6e7579702b99
   - story: b2ba93db2021bdea
     grade: 1
     reason: owner-accepted draft
