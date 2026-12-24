@@ -1,6 +1,6 @@
 # News track: lexical results
 
-Run 2026-12-24T04:11:32+00:00 at commit `47bba79898b6`; snapshot `fc5139d1c335`, questions `evals/news/questions-pattern.yaml` `1f3ccd8cca46` (8 scored).
+Run 2026-12-24T04:15:39+00:00 at commit `b3e993b8f356`; snapshot `fc5139d1c335`, questions `evals/news/questions-pattern.yaml` `1f3ccd8cca46` (8 scored).
 
 ## Aggregates (answerable questions)
 
@@ -19,6 +19,7 @@ Run 2026-12-24T04:11:32+00:00 at commit `47bba79898b6`; snapshot `fc5139d1c335`,
 | ndcg@10 | 0.337 | 0.302 | 0.298 | 0.413 | 0.441 | 0.442 | 0.442 |
 | recall@50_strict | 0.266 | 0.215 | 0.215 | 0.665 | 0.695 | 0.685 | 0.685 |
 | recall@50_lenient | 0.230 | 0.130 | 0.130 | 0.631 | 0.656 | 0.652 | 0.652 |
+| precision@10_lenient | 0.263 | 0.200 | 0.200 | 0.362 | 0.375 | 0.375 | 0.375 |
 | empty result on answerable | 2/8 | 2/8 | 2/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | abstained on unanswerable | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 |
 
