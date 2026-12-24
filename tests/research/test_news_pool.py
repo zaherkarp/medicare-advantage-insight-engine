@@ -351,3 +351,22 @@ def test_heldout_and_pattern_sets_are_frozen_and_scored_by_family():
     fam = res["by_family"]["B"]
     assert sum(v["n"] for v in fam.values()) == 37
     assert "pattern family" in E.report(res)
+
+
+def test_same_event_as_joins_an_existing_unit():
+    # A pooled story that reports an event already in a unit joins that unit
+    # (so the event still counts once); a target that is not one unit of the
+    # same grade is refused rather than silently becoming a new unit.
+    q = {"id": "q1", "relevant": [{"stories": ["a"], "grade": 2}], "distractors": []}
+
+    def pool(j):
+        qs = [{"id": "q1", "judgments": [j]}]
+        return {
+            "_meta": {"status": "frozen", "content_sha256": questions_sha256(qs)},
+            "questions": qs,
+        }
+
+    out = P.merged_units([q], pool({"story": "b", "grade": 2, "same_event_as": "a"}))
+    assert out["q1"] == [{"stories": ["a", "b"], "grade": 2}]
+    with pytest.raises(P.PoolError):
+        P.merged_units([q], pool({"story": "b", "grade": 1, "same_event_as": "a"}))
