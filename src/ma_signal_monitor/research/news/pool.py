@@ -137,7 +137,8 @@ def merged_units(
 ) -> dict[str, list[dict]]:
     """Relevant units per question: the frozen units plus pooled grade 1 and 2.
 
-    ``pools`` is one frozen pool or a list of them. A story judged in more
+    ``pools`` is one frozen pool or a list of them. A positive judgment with
+    ``same_event_as`` is merged into the unit holding that story. A story judged in more
     than one pool, or already in the frozen set, is refused rather than
     counted twice.
     """
@@ -164,7 +165,22 @@ def merged_units(
                         raise PoolError(f"{q['id']}: {j['story']} is judged twice")
                     seen.add(j["story"])
                     if j["grade"] > 0:
-                        units.append({"stories": [j["story"]], "grade": j["grade"]})
+                        # ``same_event_as`` names a story already in a unit
+                        # (frozen or pooled) that reports the same event; the
+                        # pooled story joins that unit instead of becoming a
+                        # new one, so an event still counts once. The grades
+                        # must match: a join never changes a unit's grade.
+                        target = j.get("same_event_as")
+                        if target:
+                            hit = [u for u in units if target in u["stories"]]
+                            if len(hit) != 1 or hit[0]["grade"] != j["grade"]:
+                                raise PoolError(
+                                    f"{q['id']}: {j['story']} joins {target}, "
+                                    "which is not one unit of the same grade"
+                                )
+                            hit[0]["stories"] = [*hit[0]["stories"], j["story"]]
+                        else:
+                            units.append({"stories": [j["story"]], "grade": j["grade"]})
         out[q["id"]] = units
     return out
 

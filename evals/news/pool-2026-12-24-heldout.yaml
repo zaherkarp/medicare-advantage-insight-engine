@@ -1,0 +1,1211 @@
+# News retrieval track: pooled judgments for the heldout set, all conditions' top 10 (FROZEN 2026-12-24).
+# Do not edit: a revision is a new dated file.
+_meta:
+  status: frozen 2026-12-24 after owner vetting tier by tier
+  depth: 10
+  conditions:
+  - A0
+  - A1u
+  - A1
+  - B
+  - C
+  - D
+  - E
+  snapshot_sha256: fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad
+  questions_sha256: ddb17dee259d1672a62c1bae03f038fc11369320934acd0b88526b956039df29
+  grades:
+    2: directly answers
+    1: related, partially answers
+    0: not relevant
+  blind: no condition recorded; stories sorted by id
+  excludes: []
+  unit_rule: each newly judged story with grade 1 or 2 is its own unit, unless same_event_as names a story
+    in an existing unit reporting the same event, which it joins
+  how_judged: Drafted by Claude from title and summary with the question in view; positives shown to the
+    owner as tier 2 (grade 2) and tier 3 (grade 1) and accepted; all other pooled stories graded 0.
+  vetting: owner accepted tier 2 and tier 3 (2026-12-24); grade-0 stories were not reviewed item by item
+  frozen_at: '2026-12-24'
+  content_sha256: cf49cb7055bd045c07e79ee1709082b4c4e054604d9413393fc1ae64d6885921
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8;
+    see ma_signal_monitor.research.news.questions.questions_sha256
+  revised: '2026-12-24, before merge: same_event_as added so same-event stories join existing units (review
+    on PR 128); grades unchanged'
+questions:
+- id: news-heldout-001
+  query: Louisiana AG Fauci
+  judgments:
+  - story: 01d31dab50ca2754
+    grade: 0
+    reason: not an answer to this query
+  - story: 336c2a91e5e56402
+    grade: 0
+    reason: not an answer to this query
+  - story: 38e0f5b3adb7ab8b
+    grade: 0
+    reason: not an answer to this query
+  - story: 489e39555c8ef780
+    grade: 0
+    reason: not an answer to this query
+  - story: 526436a3785e5371
+    grade: 0
+    reason: not an answer to this query
+  - story: 6f316bdf5b67de06
+    grade: 0
+    reason: not an answer to this query
+  - story: 8bd65f9899a16c8d
+    grade: 0
+    reason: not an answer to this query
+  - story: a40da60be8b3ce21
+    grade: 0
+    reason: not an answer to this query
+  - story: f7af19bea3d48636
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-002
+  query: Aetna BJC agreement
+  judgments:
+  - story: 10c56817cd0cd929
+    grade: 0
+    reason: not an answer to this query
+  - story: 621e6a0ab4f646cc
+    grade: 0
+    reason: not an answer to this query
+  - story: ad84dfd885a42434
+    grade: 0
+    reason: not an answer to this query
+  - story: b24dc4581bb42c79
+    grade: 0
+    reason: not an answer to this query
+  - story: c6965e25a961e246
+    grade: 0
+    reason: not an answer to this query
+  - story: cea27c0b29c29efd
+    grade: 0
+    reason: not an answer to this query
+  - story: d54406bd7538ac55
+    grade: 0
+    reason: not an answer to this query
+  - story: daf995ac7fd2cc44
+    grade: 0
+    reason: not an answer to this query
+  - story: ef998283aa146696
+    grade: 0
+    reason: not an answer to this query
+  - story: f29378450d4b8d5f
+    grade: 0
+    reason: not an answer to this query
+  - story: f7af19bea3d48636
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-003
+  query: BMA accurate data campaign
+  judgments:
+  - story: 21e334eacd6e700a
+    grade: 0
+    reason: not an answer to this query
+  - story: 5a29ec6515102c1a
+    grade: 0
+    reason: not an answer to this query
+  - story: 60b2af54c16f37b9
+    grade: 0
+    reason: not an answer to this query
+  - story: 72c317a4bf61b09a
+    grade: 0
+    reason: not an answer to this query
+  - story: 9a8907e9d0f87177
+    grade: 0
+    reason: not an answer to this query
+  - story: 9cb19516d97816c2
+    grade: 0
+    reason: not an answer to this query
+  - story: efab1cf5dd014768
+    grade: 0
+    reason: not an answer to this query
+  - story: f9b56cf0f34e1826
+    grade: 0
+    reason: not an answer to this query
+  - story: fb280e660ee7e921
+    grade: 0
+    reason: not an answer to this query
+  - story: ff90ab5bd8501ecd
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-004
+  query: CBO Part D projections
+  judgments:
+  - story: 233768ddb38a8e5e
+    grade: 0
+    reason: not an answer to this query
+  - story: 2a66abdffac35f97
+    grade: 0
+    reason: not an answer to this query
+  - story: 2c4821fe51ae120b
+    grade: 0
+    reason: not an answer to this query
+  - story: 4a71ee6205d11c41
+    grade: 0
+    reason: not an answer to this query
+  - story: 5e5ca0e074541d77
+    grade: 0
+    reason: not an answer to this query
+  - story: 91e6f96f74483472
+    grade: 0
+    reason: not an answer to this query
+  - story: d7ae77b0691db966
+    grade: 0
+    reason: not an answer to this query
+  - story: d8e7c52708bedb90
+    grade: 0
+    reason: not an answer to this query
+  - story: eff7311838328257
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-005
+  query: CHI St. Vincent Arkansas
+  judgments:
+  - story: 16c8453990b8c4e2
+    grade: 0
+    reason: not an answer to this query
+  - story: 43b18070de9371cf
+    grade: 0
+    reason: not an answer to this query
+  - story: a19c4c47a94f3f0a
+    grade: 0
+    reason: not an answer to this query
+  - story: bd929b48194ac890
+    grade: 0
+    reason: not an answer to this query
+  - story: c2edbce61c16db81
+    grade: 0
+    reason: not an answer to this query
+  - story: dfa92c1710a6bed2
+    grade: 0
+    reason: not an answer to this query
+  - story: ecb3add73d54d451
+    grade: 0
+    reason: not an answer to this query
+  - story: f65557b9205345aa
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-006
+  query: CLIA virtual access rule
+  judgments:
+  - story: 276b7c28632029e7
+    grade: 0
+    reason: not an answer to this query
+  - story: 57d3ea12e127b7c0
+    grade: 0
+    reason: not an answer to this query
+  - story: 783c6c7920ce89c6
+    grade: 0
+    reason: not an answer to this query
+  - story: 7d8e07a440d4f9d5
+    grade: 0
+    reason: not an answer to this query
+  - story: 90ca9fcfab351282
+    grade: 0
+    reason: not an answer to this query
+  - story: c7ad2379dc4fc884
+    grade: 0
+    reason: not an answer to this query
+  - story: d61d15bfb9a0cfa7
+    grade: 0
+    reason: not an answer to this query
+  - story: d74f58613010f981
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-007
+  query: GOP MedPAC overpayments bill
+  judgments:
+  - story: 05fe18fb8f9462c2
+    grade: 0
+    reason: not an answer to this query
+  - story: 5442f69ec7d5ee0e
+    grade: 0
+    reason: not an answer to this query
+  - story: 62e4cbb380bd1f5a
+    grade: 0
+    reason: not an answer to this query
+  - story: b45f8acb9b56d37b
+    grade: 0
+    reason: not an answer to this query
+  - story: df8e34eb892de228
+    grade: 0
+    reason: not an answer to this query
+  - story: f70f33d59d8e1fc8
+    grade: 0
+    reason: not an answer to this query
+  - story: f97e10cc02fbbabb
+    grade: 0
+    reason: not an answer to this query
+  - story: f9e6b35241a029c7
+    grade: 0
+    reason: not an answer to this query
+  - story: fb280e660ee7e921
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-008
+  query: HRSA 340B rebates
+  judgments:
+  - story: 031c763f8748bda9
+    grade: 0
+    reason: not an answer to this query
+  - story: 2382c940962447b0
+    grade: 0
+    reason: not an answer to this query
+  - story: 63abe5ce513f9153
+    grade: 0
+    reason: not an answer to this query
+  - story: 66fa20d3d7fba53e
+    grade: 0
+    reason: not an answer to this query
+  - story: 6fb19470c8b55784
+    grade: 0
+    reason: not an answer to this query
+  - story: a1c3b79c6e41b4a2
+    grade: 0
+    reason: not an answer to this query
+  - story: ae9b2cff755e55d0
+    grade: 0
+    reason: not an answer to this query
+  - story: ba51f7bae9fb7c97
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-009
+  query: IRA negotiation draft guidance
+  judgments:
+  - story: 2f4ba37ccdbe09a2
+    grade: 0
+    reason: not an answer to this query
+  - story: 4b62aebc300f3b8d
+    grade: 0
+    reason: not an answer to this query
+  - story: 66317a770bc9a641
+    grade: 0
+    reason: not an answer to this query
+  - story: a73a63a0278c677c
+    grade: 0
+    reason: not an answer to this query
+  - story: cc937ff7ce861ac3
+    grade: 0
+    reason: not an answer to this query
+  - story: d253efb508fef82b
+    grade: 0
+    reason: not an answer to this query
+  - story: d524152281da9060
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-010
+  query: breast MRI insurance
+  judgments:
+  - story: 148603f27e9ac2a9
+    grade: 0
+    reason: not an answer to this query
+  - story: 41f36c1b0078d1fb
+    grade: 0
+    reason: not an answer to this query
+  - story: 784d8f699a8d0b7c
+    grade: 0
+    reason: not an answer to this query
+  - story: 81fba6c2b9dc22e6
+    grade: 0
+    reason: not an answer to this query
+  - story: 8f5e115224821775
+    grade: 0
+    reason: not an answer to this query
+  - story: 971fd3c7185eb745
+    grade: 0
+    reason: not an answer to this query
+  - story: b7c703222ad18b62
+    grade: 0
+    reason: not an answer to this query
+  - story: e93250e39f2cb058
+    grade: 0
+    reason: not an answer to this query
+  - story: f4b41760dd51d326
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-012
+  query: RAPID breakthrough devices
+  judgments:
+  - story: 0404ab4fbae0c1b6
+    grade: 0
+    reason: not an answer to this query
+  - story: 07eb65d5df1b3f2f
+    grade: 2
+    reason: owner-accepted draft
+    same_event_as: 6a575e4062b08041
+  - story: 34e5e65ba473cccd
+    grade: 0
+    reason: not an answer to this query
+  - story: 86e584dcd5420b10
+    grade: 0
+    reason: not an answer to this query
+  - story: 96f73468de1cdbfb
+    grade: 0
+    reason: not an answer to this query
+  - story: ad48df57b9ddf498
+    grade: 0
+    reason: not an answer to this query
+  - story: dd5d8b57129b4bdb
+    grade: 0
+    reason: not an answer to this query
+  - story: de3c7d868e1abed1
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-013
+  query: RFI PBM compensation
+  judgments:
+  - story: 259b592ef93038bc
+    grade: 0
+    reason: not an answer to this query
+  - story: 3ab4acbd04802e77
+    grade: 0
+    reason: not an answer to this query
+  - story: 60b2af54c16f37b9
+    grade: 0
+    reason: not an answer to this query
+  - story: 6a6a5dc80c8a870d
+    grade: 0
+    reason: not an answer to this query
+  - story: 70464a9a81513438
+    grade: 0
+    reason: not an answer to this query
+  - story: 80cc36473e6289a9
+    grade: 0
+    reason: not an answer to this query
+  - story: 814a07ff0e94b39d
+    grade: 0
+    reason: not an answer to this query
+  - story: 95b90caa9136dc74
+    grade: 0
+    reason: not an answer to this query
+  - story: a40f020eefc85a5b
+    grade: 0
+    reason: not an answer to this query
+  - story: bfcfd934b9a90a5d
+    grade: 0
+    reason: not an answer to this query
+  - story: c57d86ae3bd3c6a9
+    grade: 0
+    reason: not an answer to this query
+  - story: caea5a6dd2502488
+    grade: 0
+    reason: not an answer to this query
+  - story: cedb81c43d62df17
+    grade: 0
+    reason: not an answer to this query
+  - story: d1535d1fd249f5a8
+    grade: 0
+    reason: not an answer to this query
+  - story: f97e10cc02fbbabb
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-014
+  query: SBA fraud enforcement act
+  judgments:
+  - story: 0cf99de627859582
+    grade: 0
+    reason: not an answer to this query
+  - story: 261682671e1887a4
+    grade: 0
+    reason: not an answer to this query
+  - story: 2ecbfd751cf64f8a
+    grade: 0
+    reason: not an answer to this query
+  - story: 4d0bc390358e9675
+    grade: 0
+    reason: not an answer to this query
+  - story: 60c47e30d19c007f
+    grade: 0
+    reason: not an answer to this query
+  - story: 8bfaf005c9becdaa
+    grade: 0
+    reason: not an answer to this query
+  - story: b227d715a45db110
+    grade: 0
+    reason: not an answer to this query
+  - story: d3b5c86c20b84028
+    grade: 0
+    reason: not an answer to this query
+  - story: fb5db13891a983cf
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-015
+  query: VA dental contract Optum
+  judgments:
+  - story: 001315d58d5ea456
+    grade: 0
+    reason: not an answer to this query
+  - story: 07cb07704050152b
+    grade: 0
+    reason: not an answer to this query
+  - story: 0bd543434f43008d
+    grade: 0
+    reason: not an answer to this query
+  - story: 4645b7d779f1de9f
+    grade: 0
+    reason: not an answer to this query
+  - story: 51f81f02f48e4990
+    grade: 0
+    reason: not an answer to this query
+  - story: 5ccca5ac918ee292
+    grade: 0
+    reason: not an answer to this query
+  - story: 6bac61adfc366d90
+    grade: 0
+    reason: not an answer to this query
+  - story: 6e0e3f51b639e53a
+    grade: 0
+    reason: not an answer to this query
+  - story: 805be6e4399e7d8e
+    grade: 0
+    reason: not an answer to this query
+  - story: 9c2256d8e43fa64d
+    grade: 0
+    reason: not an answer to this query
+  - story: 9cedcddb1a04f91e
+    grade: 0
+    reason: not an answer to this query
+  - story: ab361ea024a4a0e4
+    grade: 0
+    reason: not an answer to this query
+  - story: dd98cca299c4c125
+    grade: 0
+    reason: not an answer to this query
+  - story: de7d861c8238687e
+    grade: 0
+    reason: not an answer to this query
+  - story: e52365349ea0d549
+    grade: 0
+    reason: not an answer to this query
+  - story: e828765eba0d5fa9
+    grade: 0
+    reason: not an answer to this query
+  - story: efe9efab6e22a916
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-017
+  query: CMS enrollment moratoria extension
+  judgments:
+  - story: 5e47c5d145546036
+    grade: 0
+    reason: not an answer to this query
+  - story: 8174c828048cb2ba
+    grade: 1
+    reason: owner-accepted draft
+  - story: 8d7a229cd2fce739
+    grade: 0
+    reason: not an answer to this query
+  - story: a9e9d4ff089c3ee8
+    grade: 0
+    reason: not an answer to this query
+  - story: c2e2a6fd6f7efce6
+    grade: 0
+    reason: not an answer to this query
+  - story: d57385aca021d0bc
+    grade: 0
+    reason: not an answer to this query
+  - story: dfa92c1710a6bed2
+    grade: 0
+    reason: not an answer to this query
+  - story: ec0f1342b2de97f2
+    grade: 0
+    reason: not an answer to this query
+  - story: ec8b53ccad5e007f
+    grade: 0
+    reason: not an answer to this query
+  - story: fac37979561a0d2d
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-018
+  query: AI health plan shopping
+  judgments:
+  - story: 0e8e359ed4121d68
+    grade: 0
+    reason: not an answer to this query
+  - story: 98a0cce88959bd93
+    grade: 0
+    reason: not an answer to this query
+  - story: 9fdbd061dea6e2fd
+    grade: 0
+    reason: not an answer to this query
+  - story: ad1476691f255264
+    grade: 0
+    reason: not an answer to this query
+  - story: ae075be823dd3e0b
+    grade: 0
+    reason: not an answer to this query
+  - story: b2dbe08ef5b494ea
+    grade: 0
+    reason: not an answer to this query
+  - story: b93fd833945fcc31
+    grade: 0
+    reason: not an answer to this query
+  - story: f108b1ded4ffbb3e
+    grade: 0
+    reason: not an answer to this query
+  - story: f2259870c8cb35ff
+    grade: 0
+    reason: not an answer to this query
+  - story: fd7262dc4a4a6e49
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-019
+  query: ACA broker moratorium ruling
+  judgments:
+  - story: 0213ee119344af7b
+    grade: 0
+    reason: not an answer to this query
+  - story: 0960f4a2734af69e
+    grade: 0
+    reason: not an answer to this query
+  - story: 110850375c62fd12
+    grade: 0
+    reason: not an answer to this query
+  - story: 1bd1ea5494e05273
+    grade: 1
+    reason: owner-accepted draft
+    same_event_as: 13368ac0fa6c0482
+  - story: 29769af9cab03fb7
+    grade: 1
+    reason: owner-accepted draft
+  - story: 39da0370129b9fe6
+    grade: 0
+    reason: not an answer to this query
+  - story: 3f3a5ff34ff37228
+    grade: 1
+    reason: owner-accepted draft
+  - story: 624c34e29f7b919d
+    grade: 2
+    reason: owner-accepted draft
+    same_event_as: 926677ab295a3d22
+  - story: cc0be0d6bd086d0b
+    grade: 1
+    reason: owner-accepted draft
+    same_event_as: 3f3a5ff34ff37228
+- id: news-heldout-020
+  query: BCBS adult daycares New York
+  judgments:
+  - story: 15b26232b94d5df0
+    grade: 0
+    reason: not an answer to this query
+  - story: 24f585c4b49a5283
+    grade: 0
+    reason: not an answer to this query
+  - story: 32708b72b1256559
+    grade: 0
+    reason: not an answer to this query
+  - story: 3562349cb02453f1
+    grade: 0
+    reason: not an answer to this query
+  - story: 38a4c9cebda85278
+    grade: 0
+    reason: not an answer to this query
+  - story: 448d2aede510714a
+    grade: 0
+    reason: not an answer to this query
+  - story: 508a713f5fd46e0f
+    grade: 0
+    reason: not an answer to this query
+  - story: 541f754d6280717b
+    grade: 0
+    reason: not an answer to this query
+  - story: 6caa3c37b4a540a7
+    grade: 0
+    reason: not an answer to this query
+  - story: 8177cfdfe6a49c74
+    grade: 0
+    reason: not an answer to this query
+  - story: acea4736e83934e2
+    grade: 0
+    reason: not an answer to this query
+  - story: b99346eda08bf450
+    grade: 0
+    reason: not an answer to this query
+  - story: d5cbaf94c7a19bf6
+    grade: 0
+    reason: not an answer to this query
+  - story: f65557b9205345aa
+    grade: 0
+    reason: not an answer to this query
+  - story: f74b27b75008e4f9
+    grade: 0
+    reason: not an answer to this query
+  - story: fd7262dc4a4a6e49
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-021
+  query: CVS breakup Ohio
+  judgments:
+  - story: 218871e6c299a15f
+    grade: 0
+    reason: not an answer to this query
+  - story: 6129cd8882a403e6
+    grade: 0
+    reason: not an answer to this query
+  - story: 971fd3c7185eb745
+    grade: 0
+    reason: not an answer to this query
+  - story: ac363bb4eb02cac8
+    grade: 0
+    reason: not an answer to this query
+  - story: b2ba93db2021bdea
+    grade: 0
+    reason: not an answer to this query
+  - story: e5fed4bb3f3aa448
+    grade: 0
+    reason: not an answer to this query
+  - story: ff0d7ebef89cffca
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-022
+  query: MA voter campaign
+  judgments:
+  - story: 1a3e29c152cfe6db
+    grade: 0
+    reason: not an answer to this query
+  - story: 4ac3ad84d6db2a0e
+    grade: 0
+    reason: not an answer to this query
+  - story: 5442f69ec7d5ee0e
+    grade: 0
+    reason: not an answer to this query
+  - story: 5edc15eef43393ce
+    grade: 0
+    reason: not an answer to this query
+  - story: 72c317a4bf61b09a
+    grade: 0
+    reason: not an answer to this query
+  - story: 7b7270c3bf2a7b9c
+    grade: 0
+    reason: not an answer to this query
+  - story: b45f8acb9b56d37b
+    grade: 0
+    reason: not an answer to this query
+  - story: f97e10cc02fbbabb
+    grade: 0
+    reason: not an answer to this query
+  - story: ff90ab5bd8501ecd
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-023
+  query: SCAN chief clinical officer
+  judgments:
+  - story: 09b10b341f3b6a0b
+    grade: 0
+    reason: not an answer to this query
+  - story: 17758c617822af1a
+    grade: 0
+    reason: not an answer to this query
+  - story: 23c18f8035b28de0
+    grade: 0
+    reason: not an answer to this query
+  - story: 739d6f67c8a9236e
+    grade: 0
+    reason: not an answer to this query
+  - story: 88a5a2c5cd00ec42
+    grade: 0
+    reason: not an answer to this query
+  - story: a030719acdd18288
+    grade: 0
+    reason: not an answer to this query
+  - story: a1981604dd148980
+    grade: 0
+    reason: not an answer to this query
+  - story: d0ac6e829cfb44ab
+    grade: 0
+    reason: not an answer to this query
+  - story: f960877fad09eba6
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-024
+  query: GLP-1 spending BCBS Massachusetts
+  judgments:
+  - story: 0150968906568e6e
+    grade: 0
+    reason: not an answer to this query
+  - story: 1e14291417a03bd9
+    grade: 0
+    reason: not an answer to this query
+  - story: 24f585c4b49a5283
+    grade: 0
+    reason: not an answer to this query
+  - story: 5071c7408150d04e
+    grade: 0
+    reason: not an answer to this query
+  - story: 65235029884f94ca
+    grade: 0
+    reason: not an answer to this query
+  - story: 7aa1c21018f6bf79
+    grade: 0
+    reason: not an answer to this query
+  - story: 8d7a229cd2fce739
+    grade: 0
+    reason: not an answer to this query
+  - story: a8082b1a08c141cf
+    grade: 0
+    reason: not an answer to this query
+  - story: b0dbbdcce3e6a281
+    grade: 0
+    reason: not an answer to this query
+  - story: ed0feb2154651210
+    grade: 0
+    reason: not an answer to this query
+  - story: f4bd2276aa7aca59
+    grade: 0
+    reason: not an answer to this query
+  - story: fd7262dc4a4a6e49
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-025
+  query: HHS MA audits hearing
+  judgments:
+  - story: 0f8a398c5cb75ad3
+    grade: 0
+    reason: not an answer to this query
+  - story: 0fca17afcb5b2197
+    grade: 0
+    reason: not an answer to this query
+  - story: 130a03153158645e
+    grade: 0
+    reason: not an answer to this query
+  - story: 14c723b192273710
+    grade: 0
+    reason: not an answer to this query
+  - story: 15704bed1be9a1ae
+    grade: 0
+    reason: not an answer to this query
+  - story: 16e80dbc6af56fda
+    grade: 0
+    reason: not an answer to this query
+  - story: 1c7db6e71960adb3
+    grade: 0
+    reason: not an answer to this query
+  - story: 20f7b3ff0c1d1278
+    grade: 0
+    reason: not an answer to this query
+  - story: 21fa24089d9bef67
+    grade: 0
+    reason: not an answer to this query
+  - story: 2c25301223705be6
+    grade: 0
+    reason: not an answer to this query
+  - story: 3ab4acbd04802e77
+    grade: 0
+    reason: not an answer to this query
+  - story: 536ea430b33e71d2
+    grade: 0
+    reason: not an answer to this query
+  - story: 6535fffed23526aa
+    grade: 0
+    reason: not an answer to this query
+  - story: 796c1d37c2045c92
+    grade: 0
+    reason: not an answer to this query
+  - story: b8c3b177b50a8574
+    grade: 0
+    reason: not an answer to this query
+  - story: dc65cc82b31e7b6b
+    grade: 0
+    reason: not an answer to this query
+  - story: df8e34eb892de228
+    grade: 0
+    reason: not an answer to this query
+  - story: f7dd364de135f1be
+    grade: 0
+    reason: not an answer to this query
+  - story: fb5db13891a983cf
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-026
+  query: AHA lab fee schedule comments
+  judgments:
+  - story: 08e2d1eec408bf1f
+    grade: 0
+    reason: not an answer to this query
+  - story: 67ea6c74954530a4
+    grade: 0
+    reason: not an answer to this query
+  - story: 84d346b8f2c5c761
+    grade: 0
+    reason: not an answer to this query
+  - story: a27b4751b1374007
+    grade: 0
+    reason: not an answer to this query
+  - story: a95857100576eb53
+    grade: 0
+    reason: not an answer to this query
+  - story: e801eadd06949cf4
+    grade: 0
+    reason: not an answer to this query
+  - story: f9e6b35241a029c7
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-027
+  query: CY 2027 ESRD final rule
+  judgments:
+  - story: 08e2d1eec408bf1f
+    grade: 0
+    reason: not an answer to this query
+  - story: 21c889a2dc9f173d
+    grade: 0
+    reason: not an answer to this query
+  - story: 60df9a2796a37e00
+    grade: 0
+    reason: not an answer to this query
+  - story: 67ea6c74954530a4
+    grade: 0
+    reason: not an answer to this query
+  - story: 70c81f0725d45e3c
+    grade: 0
+    reason: not an answer to this query
+  - story: 75bb77fdb2055da7
+    grade: 0
+    reason: not an answer to this query
+  - story: 8f6a1ac7bd7db488
+    grade: 0
+    reason: not an answer to this query
+  - story: c6a9a100fb2fed14
+    grade: 0
+    reason: not an answer to this query
+  - story: c7ad2379dc4fc884
+    grade: 0
+    reason: not an answer to this query
+  - story: d57385aca021d0bc
+    grade: 0
+    reason: not an answer to this query
+  - story: e801eadd06949cf4
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-028
+  query: ACHP legislative champions
+  judgments:
+  - story: 0f8a398c5cb75ad3
+    grade: 0
+    reason: not an answer to this query
+  - story: 1a9cdfe70a64c9bb
+    grade: 0
+    reason: not an answer to this query
+  - story: 5e713b888483c008
+    grade: 0
+    reason: not an answer to this query
+  - story: 61819c32c861fcf2
+    grade: 0
+    reason: not an answer to this query
+  - story: 6842c3c2087bd700
+    grade: 0
+    reason: not an answer to this query
+  - story: 8ddbf057e32bf8cb
+    grade: 0
+    reason: not an answer to this query
+  - story: cfff4c98dca6b71c
+    grade: 0
+    reason: not an answer to this query
+  - story: dccd18edb829f9ec
+    grade: 0
+    reason: not an answer to this query
+  - story: ec1f39e8adcfa714
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-029
+  query: Oz CHOICE small businesses
+  judgments:
+  - story: 0345b54b8d72befc
+    grade: 1
+    reason: owner-accepted draft
+  - story: 208a6e7579702b99
+    grade: 1
+    reason: owner-accepted draft
+  - story: 233478f4ceef653c
+    grade: 0
+    reason: not an answer to this query
+  - story: 3bb7676c620ff311
+    grade: 0
+    reason: not an answer to this query
+  - story: 8cd1dc4e87a9be74
+    grade: 1
+    reason: owner-accepted draft
+    same_event_as: 208a6e7579702b99
+  - story: b2ba93db2021bdea
+    grade: 1
+    reason: owner-accepted draft
+  - story: c0a0816e5263bfad
+    grade: 0
+    reason: not an answer to this query
+  - story: e5fed4bb3f3aa448
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-030
+  query: OIG Tennessee Medicaid overpayments
+  judgments:
+  - story: 027fa3015a3af4aa
+    grade: 0
+    reason: not an answer to this query
+  - story: 05fe18fb8f9462c2
+    grade: 0
+    reason: not an answer to this query
+  - story: 62e4cbb380bd1f5a
+    grade: 0
+    reason: not an answer to this query
+  - story: 8588acf13b08c791
+    grade: 0
+    reason: not an answer to this query
+  - story: 8bfaf005c9becdaa
+    grade: 0
+    reason: not an answer to this query
+  - story: 93bd066e2d550823
+    grade: 0
+    reason: not an answer to this query
+  - story: d00b9519ed625877
+    grade: 0
+    reason: not an answer to this query
+  - story: df8e34eb892de228
+    grade: 0
+    reason: not an answer to this query
+  - story: e1055117bffbf895
+    grade: 0
+    reason: not an answer to this query
+  - story: efab1cf5dd014768
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-031
+  query: HCA Mission noncompliance
+  judgments:
+  - story: 5783b35a9370ac52
+    grade: 0
+    reason: not an answer to this query
+  - story: 617cbcbd3686a722
+    grade: 0
+    reason: not an answer to this query
+  - story: 81138fa34b26eb4c
+    grade: 0
+    reason: not an answer to this query
+  - story: 92c961f17d9bb5b7
+    grade: 0
+    reason: not an answer to this query
+  - story: b8b19eaf2ab839b0
+    grade: 0
+    reason: not an answer to this query
+  - story: c85b33a247f41576
+    grade: 0
+    reason: not an answer to this query
+  - story: e6053da7e33385ea
+    grade: 0
+    reason: not an answer to this query
+  - story: f52fc76a63288408
+    grade: 0
+    reason: not an answer to this query
+  - story: fa2f16e34a2e377a
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-032
+  query: ACCESS launch event
+  judgments:
+  - story: 1e14291417a03bd9
+    grade: 0
+    reason: not an answer to this query
+  - story: 386eb9a50c6eb451
+    grade: 0
+    reason: not an answer to this query
+  - story: 60491237289d1c0b
+    grade: 0
+    reason: not an answer to this query
+  - story: 9792c75d8edc9f31
+    grade: 0
+    reason: not an answer to this query
+  - story: a9e9df74731309e9
+    grade: 0
+    reason: not an answer to this query
+  - story: bd19017507b77228
+    grade: 0
+    reason: not an answer to this query
+  - story: ca2c3bb254591300
+    grade: 0
+    reason: not an answer to this query
+  - story: e8e385347d667002
+    grade: 0
+    reason: not an answer to this query
+  - story: e8ecc338d2629395
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-033
+  query: CHIP gender-affirming care rule
+  judgments:
+  - story: c2edbce61c16db81
+    grade: 0
+    reason: not an answer to this query
+  - story: e91f421faff147eb
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-034
+  query: FDA DeepHealth ultrasound
+  judgments:
+  - story: 138940a068c093c9
+    grade: 0
+    reason: not an answer to this query
+  - story: 2a42e7316dd11ece
+    grade: 0
+    reason: not an answer to this query
+  - story: 396b279e3a9c48b9
+    grade: 0
+    reason: not an answer to this query
+  - story: 41c24ac4154d0a15
+    grade: 0
+    reason: not an answer to this query
+  - story: 4bb775615eb75206
+    grade: 0
+    reason: not an answer to this query
+  - story: 6a575e4062b08041
+    grade: 0
+    reason: not an answer to this query
+  - story: 77ee89c1f365b2ed
+    grade: 0
+    reason: not an answer to this query
+  - story: 7a98a8acb0d985c5
+    grade: 0
+    reason: not an answer to this query
+  - story: ab3a88124ddb3c01
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-035
+  query: FTC CVS insulin settlement
+  judgments:
+  - story: 15b9cca4b62b15e9
+    grade: 0
+    reason: not an answer to this query
+  - story: 479654ded982bb93
+    grade: 0
+    reason: not an answer to this query
+  - story: 81e7afa99962b5d0
+    grade: 0
+    reason: not an answer to this query
+  - story: 8ef6e6b854323150
+    grade: 0
+    reason: not an answer to this query
+  - story: 94a708988d75ecbb
+    grade: 0
+    reason: not an answer to this query
+  - story: a0afbc4cd61183e1
+    grade: 0
+    reason: not an answer to this query
+  - story: c5b815969d58f8c3
+    grade: 0
+    reason: not an answer to this query
+  - story: f7d188190d50077e
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-036
+  query: FY 2027 LTCH final rule
+  judgments:
+  - story: 3af8a3f337152294
+    grade: 1
+    reason: owner-accepted draft
+  - story: 467444cfe66c17af
+    grade: 0
+    reason: not an answer to this query
+  - story: 6c71e91135fd8f8f
+    grade: 0
+    reason: not an answer to this query
+  - story: 9001143fad2f571c
+    grade: 0
+    reason: not an answer to this query
+  - story: b965f129c2e02780
+    grade: 0
+    reason: not an answer to this query
+  - story: c05765eb0c5c93f3
+    grade: 0
+    reason: not an answer to this query
+  - story: de4f97e7ae5fde0f
+    grade: 0
+    reason: not an answer to this query
+  - story: e184d362287bea91
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-037
+  query: KFF dual-eligible
+  judgments:
+  - story: 17b1de5c19f9ceda
+    grade: 0
+    reason: not an answer to this query
+  - story: 2365347fce00cb7d
+    grade: 0
+    reason: not an answer to this query
+  - story: 2de4b866af30c3dd
+    grade: 0
+    reason: not an answer to this query
+  - story: 30534328d248fba7
+    grade: 0
+    reason: not an answer to this query
+  - story: 71b90eb4013e4a4e
+    grade: 0
+    reason: not an answer to this query
+  - story: 91e6f96f74483472
+    grade: 0
+    reason: not an answer to this query
+  - story: c3e0c17420656a0e
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-039
+  query: Clover board US senator
+  judgments:
+  - story: 0f95abb2acfd4d87
+    grade: 0
+    reason: not an answer to this query
+  - story: 24b054078ac94a73
+    grade: 0
+    reason: not an answer to this query
+  - story: 5998a011c7d11ab0
+    grade: 0
+    reason: not an answer to this query
+  - story: 6ab1e4917f589c52
+    grade: 0
+    reason: not an answer to this query
+  - story: 80dc796ac6b703e4
+    grade: 0
+    reason: not an answer to this query
+  - story: adcbff87b17ef076
+    grade: 0
+    reason: not an answer to this query
+  - story: c2e2a6fd6f7efce6
+    grade: 0
+    reason: not an answer to this query
+  - story: cf4daa4b21c0689e
+    grade: 0
+    reason: not an answer to this query
+  - story: d5387d1c74e2e07b
+    grade: 0
+    reason: not an answer to this query
+- id: news-heldout-040
+  query: IBX ASC ownership
+  judgments:
+  - story: 17b1de5c19f9ceda
+    grade: 0
+    reason: not an answer to this query
+  - story: 8d22e08dd73f10f0
+    grade: 0
+    reason: not an answer to this query
+  - story: 8f6a1ac7bd7db488
+    grade: 0
+    reason: not an answer to this query
+  - story: c0ea4989d1cfdc6b
+    grade: 0
+    reason: not an answer to this query
+  - story: c6965e25a961e246
+    grade: 0
+    reason: not an answer to this query
+  - story: c6a9a100fb2fed14
+    grade: 0
+    reason: not an answer to this query
+  - story: d54406bd7538ac55
+    grade: 0
+    reason: not an answer to this query
+  - story: daf995ac7fd2cc44
+    grade: 0
+    reason: not an answer to this query
+  - story: e64207ea65fe2131
+    grade: 0
+    reason: not an answer to this query
+  - story: ef6a2a4eb0b31e1c
+    grade: 0
+    reason: not an answer to this query

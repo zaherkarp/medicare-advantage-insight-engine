@@ -1,0 +1,661 @@
+# News retrieval track: pattern queries (FROZEN 2026-12-24).
+# Do not edit: a revision is a new dated file.
+_meta:
+  status: frozen 2026-12-24 after owner vetting tier by tier (8 accepted)
+  snapshot: evals/news/snapshot
+  snapshot_sha256: fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad
+  protocol: docs/research/01-news-track-protocol.md
+  split: heldout
+  grades:
+    2: an instance of the pattern
+    1: related to the pattern, partially answers
+  purpose: 'Pattern queries (owner, 2026-12-23): a broad query such as ''lawsuit against CMS'' where every story
+    of that kind is relevant. Tests recall of a class of events rather than finding one event. Written after conditions
+    D and E were fixed.'
+  how_drafted: Queries and one-line relevance definitions drafted by Claude and accepted by the owner. Candidates
+    from regex scans of title and summary for each pattern's terms; stories reporting the same event form one unit.
+    No retrieval condition was run before freezing.
+  scoring_note: Most queries have more relevant units than a top 10 can hold, so recall@10 is capped. Report precision@10,
+    nDCG@10 and recall@50 for these, separately from the event queries.
+  known_limits: 'Regex scans miss stories that use none of the scanned terms; pooling after freezing is the backstop.
+    Patterns overlap: the Star Ratings units are also lawsuit-against-CMS units.'
+  vetting: 'Tier 1 (2026-12-23), tier 2 and tier 3 (2026-12-24): all accepted.'
+  scored_items: every item whose vetting is not rejected
+  frozen_at: '2026-12-24'
+  content_sha256: 1f3ccd8cca46fe2dc117d2117926e32e2ca87f6e4a02b58bd712065ea97c5680
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8; see
+    ma_signal_monitor.research.news.questions.questions_sha256
+questions:
+- id: news-pattern-001
+  query: lawsuit against CMS
+  question_type: pattern
+  answerable: true
+  relevance_definition: A lawsuit naming CMS or HHS as a defendant (filing, report or ruling).
+  expected_answer: Every story matching the relevance definition; see relevant.
+  relevant:
+  - stories:
+    - 438394178acdadf8
+    grade: 2
+  - stories:
+    - bade9f3326c0b12e
+    grade: 2
+  - stories:
+    - ca0b9982f18368e1
+    - d7a763302ceeb8ea
+    - 1e94c9e86e314b6f
+    grade: 2
+  - stories:
+    - a8e4f47e1255a1d0
+    - e1dea8763ee0a56b
+    - ca44d8685f7a7f4f
+    grade: 2
+  - stories:
+    - 266a5081d7ebc25b
+    grade: 2
+  - stories:
+    - e9de69afb5a76b9a
+    - cc173fc05ec472ad
+    grade: 2
+  - stories:
+    - 093202a2854fb393
+    - fdabada91e738c32
+    - 20f7b3ff0c1d1278
+    - 1c7db6e71960adb3
+    grade: 2
+  - stories:
+    - 15704bed1be9a1ae
+    grade: 2
+  - stories:
+    - 6535fffed23526aa
+    - 766d0564842a5b6c
+    - f4221b16253acad7
+    grade: 2
+  - stories:
+    - aa647a8610e3cca0
+    - 54d7a8dce440c68f
+    grade: 2
+  - stories:
+    - b99346eda08bf450
+    - 796c1d37c2045c92
+    grade: 2
+  - stories:
+    - f7dd364de135f1be
+    - 130a03153158645e
+    - 80dc796ac6b703e4
+    - 5998a011c7d11ab0
+    grade: 2
+  - stories:
+    - 675aa70f0385d799
+    - afd1f54c6d1db5bd
+    grade: 2
+  - stories:
+    - eb41a832ac81fd7c
+    - 003336909245ae53
+    grade: 2
+  - stories:
+    - 14c723b192273710
+    grade: 2
+  - stories:
+    - 6d06cfe84188d0f8
+    - 5e47c5d145546036
+    - 5c32598b8b595f93
+    grade: 2
+  - stories:
+    - 0150968906568e6e
+    - 8d7a229cd2fce739
+    grade: 2
+  - stories:
+    - 33b9894097366fd5
+    grade: 2
+  - stories:
+    - feb9ae90e1e3041a
+    grade: 2
+  - stories:
+    - e4ac122c11e73998
+    grade: 2
+  - stories:
+    - bac6adbd73c5fb46
+    grade: 2
+  - stories:
+    - 2d9cdaa22ba67bee
+    grade: 2
+  - stories:
+    - 90a5001aafed1f13
+    grade: 2
+  - stories:
+    - 1bd1ea5494e05273
+    - 13368ac0fa6c0482
+    - 926677ab295a3d22
+    grade: 2
+  - stories:
+    - ce86d6712e3f094c
+    grade: 2
+  - stories:
+    - 7d30e7eee1dbe0d8
+    grade: 2
+  - stories:
+    - 87433e8dccf2d717
+    grade: 1
+  - stories:
+    - 827041b75a7fc9f6
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Broad query whose answer is a class of events, not one event.
+  query_source: drafted
+  vetting: accepted
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+  note: ''
+- id: news-pattern-002
+  query: Star Ratings lawsuit
+  question_type: pattern
+  answerable: true
+  relevance_definition: A plan's lawsuit over its Medicare Advantage Star Ratings, or a ruling or appeal in one.
+  expected_answer: Every story matching the relevance definition; see relevant.
+  relevant:
+  - stories:
+    - 438394178acdadf8
+    grade: 2
+  - stories:
+    - bade9f3326c0b12e
+    grade: 2
+  - stories:
+    - ca0b9982f18368e1
+    - d7a763302ceeb8ea
+    - 1e94c9e86e314b6f
+    grade: 2
+  - stories:
+    - a8e4f47e1255a1d0
+    - e1dea8763ee0a56b
+    - ca44d8685f7a7f4f
+    grade: 2
+  - stories:
+    - 266a5081d7ebc25b
+    grade: 2
+  - stories:
+    - e9de69afb5a76b9a
+    - cc173fc05ec472ad
+    grade: 2
+  - stories:
+    - 093202a2854fb393
+    - fdabada91e738c32
+    - 20f7b3ff0c1d1278
+    - 1c7db6e71960adb3
+    grade: 2
+  - stories:
+    - 15704bed1be9a1ae
+    grade: 2
+  - stories:
+    - 6535fffed23526aa
+    - 766d0564842a5b6c
+    - f4221b16253acad7
+    grade: 2
+  - stories:
+    - aa647a8610e3cca0
+    - 54d7a8dce440c68f
+    grade: 2
+  - stories:
+    - b99346eda08bf450
+    - 796c1d37c2045c92
+    grade: 2
+  - stories:
+    - f7dd364de135f1be
+    - 130a03153158645e
+    - 80dc796ac6b703e4
+    - 5998a011c7d11ab0
+    grade: 2
+  - stories:
+    - 675aa70f0385d799
+    - afd1f54c6d1db5bd
+    grade: 2
+  - stories:
+    - eb41a832ac81fd7c
+    - 003336909245ae53
+    grade: 2
+  - stories:
+    - 14c723b192273710
+    grade: 2
+  - stories:
+    - 6d06cfe84188d0f8
+    - 5e47c5d145546036
+    - 5c32598b8b595f93
+    grade: 2
+  - stories:
+    - 0150968906568e6e
+    - 8d7a229cd2fce739
+    grade: 2
+  - stories:
+    - 33b9894097366fd5
+    grade: 2
+  - stories:
+    - feb9ae90e1e3041a
+    grade: 2
+  - stories:
+    - e4ac122c11e73998
+    grade: 2
+  - stories:
+    - 87433e8dccf2d717
+    grade: 1
+  - stories:
+    - 827041b75a7fc9f6
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Broad query whose answer is a class of events, not one event.
+  query_source: drafted
+  vetting: accepted
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+  note: ''
+- id: news-pattern-003
+  query: insurer hospital contract dispute
+  question_type: pattern
+  answerable: true
+  relevance_definition: A payer-provider network dispute, deadline, termination or resulting agreement.
+  expected_answer: Every story matching the relevance definition; see relevant.
+  relevant:
+  - stories:
+    - ef6a2a4eb0b31e1c
+    grade: 2
+  - stories:
+    - 621e6a0ab4f646cc
+    grade: 2
+  - stories:
+    - 23364a7291725f1b
+    grade: 2
+  - stories:
+    - 4fd627778a65fa49
+    - 44cdbd84afc30a15
+    grade: 2
+  - stories:
+    - f7af19bea3d48636
+    grade: 2
+  - stories:
+    - 53a71b7b444dc304
+    - 85a175a5e73119b5
+    grade: 2
+  - stories:
+    - 7f244a05792ac634
+    grade: 2
+  - stories:
+    - 1756c59ba6a5312d
+    grade: 2
+  - stories:
+    - a981c5eb8edde2e6
+    grade: 2
+  - stories:
+    - afdc1fe52602718f
+    grade: 2
+  - stories:
+    - 2c2869c9697ed9ff
+    grade: 1
+  - stories:
+    - 46237c9499989c7b
+    grade: 1
+  - stories:
+    - e91f421faff147eb
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Broad query whose answer is a class of events, not one event.
+  query_source: drafted
+  vetting: accepted
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+  note: ''
+- id: news-pattern-004
+  query: Medicare Advantage upcoding enforcement
+  question_type: pattern
+  answerable: true
+  relevance_definition: DOJ, OIG or whistleblower action on MA risk adjustment or diagnosis coding.
+  expected_answer: Every story matching the relevance definition; see relevant.
+  relevant:
+  - stories:
+    - e17fcd0de7ee18e6
+    grade: 2
+  - stories:
+    - 62e4cbb380bd1f5a
+    grade: 2
+  - stories:
+    - df8e34eb892de228
+    grade: 2
+  - stories:
+    - b3288b673b2eabb3
+    grade: 2
+  - stories:
+    - fddbb82df43581cc
+    - d2937bef93fcae77
+    grade: 2
+  - stories:
+    - b3bc8e90605b9cfb
+    - 1c664363b638cea0
+    grade: 2
+  - stories:
+    - bd208f0ed957a2d4
+    grade: 2
+  - stories:
+    - 05fe18fb8f9462c2
+    grade: 2
+  - stories:
+    - e34fb100a4dca234
+    grade: 2
+  - stories:
+    - 6cf4ba3573768448
+    grade: 2
+  - stories:
+    - bac6adbd73c5fb46
+    grade: 1
+  - stories:
+    - e96712493522f957
+    grade: 1
+  - stories:
+    - 9e355f8c745ae80d
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Broad query whose answer is a class of events, not one event.
+  query_source: drafted
+  vetting: accepted
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+  note: ''
+- id: news-pattern-005
+  query: PBM reform
+  question_type: pattern
+  answerable: true
+  relevance_definition: A rule, bill, investigation or enforcement action aimed at pharmacy benefit managers.
+  expected_answer: Every story matching the relevance definition; see relevant.
+  relevant:
+  - stories:
+    - 6a6a5dc80c8a870d
+    - 712e6be549be50bb
+    - 60b2af54c16f37b9
+    - c57d86ae3bd3c6a9
+    - 814a07ff0e94b39d
+    grade: 2
+  - stories:
+    - 3ab4acbd04802e77
+    grade: 2
+  - stories:
+    - cedb81c43d62df17
+    grade: 2
+  - stories:
+    - 95b90caa9136dc74
+    - a53df8b7ed3ae5a6
+    grade: 2
+  - stories:
+    - 2d21510278096766
+    grade: 2
+  - stories:
+    - 475e41ccbd322434
+    grade: 2
+  - stories:
+    - 812b7e3bc8d76db3
+    grade: 1
+  - stories:
+    - 7c6fd55d0fb2f1eb
+    grade: 1
+  - stories:
+    - 259b592ef93038bc
+    grade: 1
+  - stories:
+    - bfcfd934b9a90a5d
+    grade: 1
+  - stories:
+    - b762405d8e63208a
+    grade: 1
+  - stories:
+    - f97e10cc02fbbabb
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Broad query whose answer is a class of events, not one event.
+  query_source: drafted
+  vetting: accepted
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+  note: ''
+- id: news-pattern-006
+  query: Medicare Advantage plan exits 2027
+  question_type: pattern
+  answerable: true
+  relevance_definition: Insurers leaving or shrinking Medicare Advantage markets for 2027.
+  expected_answer: Every story matching the relevance definition; see relevant.
+  relevant:
+  - stories:
+    - 818e2da32206cd2d
+    grade: 2
+  - stories:
+    - d5cbaf94c7a19bf6
+    grade: 2
+  - stories:
+    - 2ab570405a39b9c1
+    grade: 2
+  - stories:
+    - 821a714ee89a2a98
+    grade: 2
+  - stories:
+    - 25ca1478c7e046d0
+    grade: 2
+  - stories:
+    - 59caa033fdc32201
+    grade: 2
+  - stories:
+    - 6de2d037b293dbb7
+    grade: 2
+  - stories:
+    - ae7e2c58433a5fe9
+    grade: 2
+  - stories:
+    - d2e28dcab75463b6
+    grade: 2
+  - stories:
+    - d04480b910735879
+    grade: 2
+  - stories:
+    - 2365347fce00cb7d
+    grade: 1
+  - stories:
+    - 8e37b1c499c5615a
+    grade: 1
+  - stories:
+    - 46c4c03641c036c9
+    grade: 1
+  - stories:
+    - f29378450d4b8d5f
+    - 2c6e872be80945e1
+    grade: 1
+  - stories:
+    - 5a29ec6515102c1a
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Broad query whose answer is a class of events, not one event.
+  query_source: drafted
+  vetting: accepted
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+  note: ''
+- id: news-pattern-007
+  query: prior authorization changes
+  question_type: pattern
+  answerable: true
+  relevance_definition: A rule, pledge, payer policy change or report on prior authorization.
+  expected_answer: Every story matching the relevance definition; see relevant.
+  relevant:
+  - stories:
+    - 724ea1b9844fdcba
+    grade: 2
+  - stories:
+    - d3d2b7fda44e25c9
+    grade: 2
+  - stories:
+    - f79cc884ad75284a
+    - 22ab1c290c3ec360
+    grade: 2
+  - stories:
+    - 485c4edeeaebc18f
+    - c711d20924a9d9c2
+    grade: 2
+  - stories:
+    - 25a7c390f8bdcc65
+    - 030907d23694d33b
+    - 2a6032b3411d2647
+    - e11c40f850a184f8
+    grade: 2
+  - stories:
+    - 477400542d43509c
+    - 41948d08b9eab79d
+    - 8a6559deb9d484fd
+    grade: 2
+  - stories:
+    - 28e05b07af8503bf
+    grade: 2
+  - stories:
+    - 38e36340c075c0d5
+    - fd1784a407ba7624
+    - 6d114ead6062f26b
+    grade: 2
+  - stories:
+    - 41587f785a68862b
+    grade: 2
+  - stories:
+    - 563662c07dcc3893
+    - 5af45fde64770078
+    - 1f966d257a1fa761
+    grade: 2
+  - stories:
+    - 06968c4e3731c4a8
+    grade: 2
+  - stories:
+    - 881e0d590f8a3d7d
+    - 4f144c90a0da64b4
+    - dd252f5b6a8c92f1
+    - 53e8db82805f038f
+    grade: 2
+  - stories:
+    - ac09d3ec2c063c67
+    grade: 2
+  - stories:
+    - 13dc92b6d26c4306
+    - 7eae2109115ae857
+    grade: 2
+  - stories:
+    - da7eded7db5fafbd
+    - 054a6d5c98d9d255
+    grade: 2
+  - stories:
+    - 038d27e0501f122d
+    grade: 2
+  - stories:
+    - 1adc9654353fc8c8
+    grade: 2
+  - stories:
+    - fd7262dc4a4a6e49
+    grade: 1
+  - stories:
+    - 5941b43bf197922a
+    grade: 1
+  - stories:
+    - a1b09049ae113f2f
+    grade: 1
+  - stories:
+    - b49579ff72492e2a
+    grade: 1
+  - stories:
+    - ebdf148157f54879
+    grade: 1
+  - stories:
+    - 6bf8cfbc71c4ed93
+    grade: 1
+  - stories:
+    - 1f14427e33266334
+    grade: 1
+  - stories:
+    - 270a3a3d550755d4
+    grade: 1
+  - stories:
+    - e0a46a163fa297e2
+    grade: 1
+  - stories:
+    - 832f52e265cf9bbd
+    grade: 1
+  - stories:
+    - 475e41ccbd322434
+    grade: 1
+  - stories:
+    - a26775b3ff30db2f
+    grade: 1
+  - stories:
+    - efab1cf5dd014768
+    grade: 1
+  - stories:
+    - b4ebeaa38dc8ddb0
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Broad query whose answer is a class of events, not one event.
+  query_source: drafted
+  vetting: accepted
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+  note: ''
+- id: news-pattern-008
+  query: CY 2027 final rule
+  question_type: pattern
+  answerable: true
+  relevance_definition: A CMS calendar-year 2027 final rule (rule text, fact sheet or report).
+  expected_answer: Every story matching the relevance definition; see relevant.
+  relevant:
+  - stories:
+    - 60df9a2796a37e00
+    - 75bb77fdb2055da7
+    - c7ad2379dc4fc884
+    - d57385aca021d0bc
+    grade: 2
+  - stories:
+    - 67ea6c74954530a4
+    - 70c81f0725d45e3c
+    - 53aa7573b89d98fc
+    - e801eadd06949cf4
+    - cf25e461ef51e59b
+    - 9ff11b58182e4db2
+    grade: 2
+  - stories:
+    - c6a9a100fb2fed14
+    grade: 2
+  - stories:
+    - 1459c754ce210d7d
+    grade: 2
+  - stories:
+    - 66317a770bc9a641
+    grade: 1
+  - stories:
+    - 20e15465f561dcde
+    grade: 1
+  - stories:
+    - 9001143fad2f571c
+    grade: 1
+  - stories:
+    - b965f129c2e02780
+    grade: 1
+  - stories:
+    - e184d362287bea91
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Broad query whose answer is a class of events, not one event.
+  query_source: drafted
+  vetting: accepted
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+  note: ''

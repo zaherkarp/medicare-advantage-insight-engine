@@ -1,0 +1,954 @@
+# News retrieval track: held-out short acronym queries (FROZEN 2026-12-23).
+# Do not edit: a revision is a new dated file. Scored once per condition set.
+_meta:
+  status: frozen 2026-12-23 after owner vetting tier by tier (37 accepted, 3 rejected)
+  snapshot: evals/news/snapshot
+  snapshot_sha256: fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad
+  protocol: docs/research/01-news-track-protocol.md
+  split: heldout
+  grades:
+    2: directly answers
+    1: related, partially answers
+  purpose: 'Held out from the design of conditions D and E: written after their rules were fixed, scored once.'
+  selection_rule: 'Fixed before drafting (owner, 2026-12-23). (1) Acronyms in exactly 2 snapshot titles, minus the
+    short set''s 13 excluded tokens and CARE, PLAN (words), RIN (docket id), MSPA (claimant name), NC, NP (no single
+    event), HH (both titles are one rule already used): 16 acronyms. (2) Filled to 40 with a second anchor for the
+    short set''s acronyms in descending title count. Anchor: the most recent story with the acronym in its title
+    that no existing question uses as an anchor or relevant story and no earlier pool graded above 0. Query: the
+    acronym plus up to three words naming the anchor''s event.'
+  how_drafted: Expected answers from the anchor's title and summary. Relevant stories from regex scans for the acronym,
+    its long form and the event's distinctive terms. Stories reporting the same fact form one unit. No retrieval
+    condition was run before freezing.
+  known_limits: Candidate lists came from scans, so a relevant story sharing none of the scanned terms can be missed;
+    pooling after freezing is the backstop. Second anchors reuse the short set's acronyms, so the acronym itself
+    is not new, only the event.
+  vetting: 'Tier 1 queries (2026-12-23): 37 accepted, PA, OMB and VBC rejected. Tier 2 and tier 3 (2026-12-23):
+    accepted.'
+  patterns: 'Each accepted item carries ''pattern'' (15 event kinds) and ''pattern_family'' (4 groups: regulation
+    12, enforcement_and_litigation 7, market 8, policy_and_research 10), assigned from the anchor''s event alone
+    before any scoring (owner asked for grouping, 2026-12-23). Per-pattern groups hold 1 to 4 questions and are
+    descriptive only; family groups are the unit for comparisons.'
+  scored_items: every item whose vetting is not rejected
+  frozen_at: '2026-12-23'
+  content_sha256: ddb17dee259d1672a62c1bae03f038fc11369320934acd0b88526b956039df29
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8; see
+    ma_signal_monitor.research.news.questions.questions_sha256
+questions:
+- id: news-heldout-001
+  query: Louisiana AG Fauci
+  question_type: acronym_short
+  acronym: AG
+  anchor: 7ecce7e46f1ea5ca
+  answerable: true
+  expected_answer: Louisiana's attorney general said the state will investigate Anthony Fauci after a Senate hearing
+    (Aug. 2026).
+  relevant:
+  - stories:
+    - 7ecce7e46f1ea5ca
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: government_investigation
+  pattern_family: enforcement_and_litigation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-002
+  query: Aetna BJC agreement
+  question_type: acronym_short
+  acronym: BJC
+  anchor: 44cdbd84afc30a15
+  answerable: true
+  expected_answer: Aetna reached a coverage agreement with BJC and Washington University so Illinois retirees in
+    Metro East keep access (Nov. 2026).
+  relevant:
+  - stories:
+    - 44cdbd84afc30a15
+    grade: 2
+  - stories:
+    - 4fd627778a65fa49
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: payer_provider_contract
+  pattern_family: market
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-heldout-003
+  query: BMA accurate data campaign
+  question_type: acronym_short
+  acronym: BMA
+  anchor: 5442f69ec7d5ee0e
+  answerable: true
+  expected_answer: Better Medicare Alliance launched a campaign on accurate MA data ahead of MedPAC's June 2026
+    report.
+  relevant:
+  - stories:
+    - 5442f69ec7d5ee0e
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: advocacy_campaign
+  pattern_family: policy_and_research
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-004
+  query: CBO Part D projections
+  question_type: acronym_short
+  acronym: CBO
+  anchor: ba51f7bae9fb7c97
+  answerable: true
+  expected_answer: 'CBO''s update on its projections for Medicare Part D: drug negotiation, inflation rebates and
+    the Part D redesign.'
+  relevant:
+  - stories:
+    - ba51f7bae9fb7c97
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: study_or_report
+  pattern_family: policy_and_research
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-005
+  query: CHI St. Vincent Arkansas
+  question_type: acronym_short
+  acronym: CHI
+  anchor: 53a71b7b444dc304
+  answerable: true
+  expected_answer: CHI St. Vincent left Blue Cross Blue Shield of Arkansas's network after the two failed to reach
+    a contract (Sept. 2026).
+  relevant:
+  - stories:
+    - 53a71b7b444dc304
+    grade: 2
+  - stories:
+    - 85a175a5e73119b5
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: payer_provider_contract
+  pattern_family: market
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-heldout-006
+  query: CLIA virtual access rule
+  question_type: acronym_short
+  acronym: CLIA
+  anchor: c1b4909f471f5be7
+  answerable: true
+  expected_answer: CMS proposed CLIA changes allowing virtual access and digital images for gynecologic cytology
+    proficiency testing (Oct. 2026).
+  relevant:
+  - stories:
+    - c1b4909f471f5be7
+    grade: 2
+  - stories:
+    - a40f020eefc85a5b
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: proposed_rule_or_guidance
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-heldout-007
+  query: GOP MedPAC overpayments bill
+  question_type: acronym_short
+  acronym: GOP
+  anchor: 9e355f8c745ae80d
+  answerable: true
+  expected_answer: A GOP bill directs MedPAC to study MA overpayments in a way more favorable to insurers.
+  relevant:
+  - stories:
+    - 9e355f8c745ae80d
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: legislation
+  pattern_family: policy_and_research
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-008
+  query: HRSA 340B rebates
+  question_type: acronym_short
+  acronym: HRSA
+  anchor: 287d972fe43c2b72
+  answerable: true
+  expected_answer: HRSA unveiled a second 340B rebate demonstration ('rebates 2.0') (July 2026).
+  relevant:
+  - stories:
+    - 287d972fe43c2b72
+    grade: 2
+  - stories:
+    - e323ac2d2586f2fc
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: program_announcement
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-heldout-009
+  query: IRA negotiation draft guidance
+  question_type: acronym_short
+  acronym: IRA
+  anchor: c276d775f85e0a15
+  answerable: true
+  expected_answer: CMS draft guidance on manufacturer effectuation of the maximum fair price in 2028 under the IRA
+    negotiation program.
+  relevant:
+  - stories:
+    - c276d775f85e0a15
+    - 761242f1baa2910a
+    - 478508af0a6b0b72
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: proposed_rule_or_guidance
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-010
+  query: breast MRI insurance
+  question_type: acronym_short
+  acronym: MRI
+  anchor: 082ab0a51357ed75
+  answerable: true
+  expected_answer: A patient's approved breast MRI was still not paid by her insurer (KFF Health News bill story,
+    Aug. 2026).
+  relevant:
+  - stories:
+    - 082ab0a51357ed75
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: consumer_coverage_story
+  pattern_family: policy_and_research
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-011
+  query: Kaiser National Union PA
+  question_type: acronym_short
+  acronym: PA
+  anchor: c4893a14c5aaa380
+  answerable: true
+  expected_answer: 'Kaiser Foundation Health Plan v. National Union Fire Insurance Co. of Pittsburgh, PA: an Aug.
+    14, 2026 filing in N.D. Cal.'
+  relevant: []
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  vetting: rejected
+  note: the rule's anchor uses PA only as 'Pittsburgh, PA' in a company name
+  vetting_tiers:
+    query: rejected
+- id: news-heldout-012
+  query: RAPID breakthrough devices
+  question_type: acronym_short
+  acronym: RAPID
+  anchor: 6a575e4062b08041
+  answerable: true
+  expected_answer: CMS and FDA's RAPID pathway for Medicare coverage of breakthrough devices.
+  relevant:
+  - stories:
+    - 6a575e4062b08041
+    - 174b54cbfdb53c92
+    - 4bb775615eb75206
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: program_announcement
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-013
+  query: RFI PBM compensation
+  question_type: acronym_short
+  acronym: RFI
+  anchor: 2d21510278096766
+  answerable: true
+  expected_answer: A request for information on PBM compensation and data collection (June 2026).
+  relevant:
+  - stories:
+    - 2d21510278096766
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: proposed_rule_or_guidance
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-014
+  query: SBA fraud enforcement act
+  question_type: acronym_short
+  acronym: SBA
+  anchor: ec8b53ccad5e007f
+  answerable: true
+  expected_answer: S. 1199, the SBA Fraud Enforcement Extension Act, as passed by the Senate on April 29, 2026.
+  relevant:
+  - stories:
+    - ec8b53ccad5e007f
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: legislation
+  pattern_family: policy_and_research
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-015
+  query: VA dental contract Optum
+  question_type: acronym_short
+  acronym: VA
+  anchor: 8f416e2c407dd95a
+  answerable: true
+  expected_answer: The VA awarded Optum Serve a 10-year dental network contract worth up to $30B (Oct. 2026).
+  relevant:
+  - stories:
+    - 8f416e2c407dd95a
+    grade: 2
+  - stories:
+    - 303c5f7dcddc6ce9
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: business_deal
+  pattern_family: market
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-heldout-016
+  query: VBC capabilities
+  question_type: acronym_short
+  acronym: VBC
+  anchor: c5b8646ee03d91d7
+  answerable: true
+  expected_answer: A sponsored piece on capabilities needed to scale value-based care collaboration.
+  relevant: []
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  vetting: rejected
+  note: sponsored piece with no event
+  vetting_tiers:
+    query: rejected
+- id: news-heldout-017
+  query: CMS enrollment moratoria extension
+  question_type: acronym_short
+  acronym: CMS
+  anchor: '4194661476317175'
+  answerable: true
+  expected_answer: CMS extended its Medicare enrollment moratoria on new home health and hospice providers by six
+    months (Nov. 12, 2026).
+  relevant:
+  - stories:
+    - '4194661476317175'
+    - 0213ee119344af7b
+    - 39da0370129b9fe6
+    - 8d9b24d9748ba2b5
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: enforcement_or_program_integrity
+  pattern_family: enforcement_and_litigation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-018
+  query: AI health plan shopping
+  question_type: acronym_short
+  acronym: AI
+  anchor: c405cc577d8cf302
+  answerable: true
+  expected_answer: 'eHealth research: 48% of Americans have used an AI tool to review health insurance offerings
+    (Oct. 2026).'
+  relevant:
+  - stories:
+    - c405cc577d8cf302
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: study_or_report
+  pattern_family: policy_and_research
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-019
+  query: ACA broker moratorium ruling
+  question_type: acronym_short
+  acronym: ACA
+  anchor: 926677ab295a3d22
+  answerable: true
+  expected_answer: A federal judge lifted CMS's moratorium on new ACA broker registrations (Nov. 2026).
+  relevant:
+  - stories:
+    - 926677ab295a3d22
+    grade: 2
+  - stories:
+    - 13368ac0fa6c0482
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: lawsuit_against_government
+  pattern_family: enforcement_and_litigation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-heldout-020
+  query: BCBS adult daycares New York
+  question_type: acronym_short
+  acronym: BCBS
+  anchor: fe47d1b123e2a3e3
+  answerable: true
+  expected_answer: Anthem BCBS in New York is ending contracts with more than 200 social adult daycares (Nov. 2026).
+  relevant:
+  - stories:
+    - fe47d1b123e2a3e3
+    grade: 2
+  - stories:
+    - 3f9aa314f2404ee1
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: payer_provider_contract
+  pattern_family: market
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-heldout-021
+  query: CVS breakup Ohio
+  question_type: acronym_short
+  acronym: CVS
+  anchor: 7e19b4022a0f21f1
+  answerable: true
+  expected_answer: CVS announced a breakup; Ohio skeptics call it incomplete (Nov. 2026).
+  relevant:
+  - stories:
+    - 7e19b4022a0f21f1
+    grade: 2
+  - stories:
+    - c0f16ca397e6ecae
+    - 44122e0492346888
+    - ef998283aa146696
+    - e72cc4378ede4da2
+    grade: 1
+  - stories:
+    - ad84dfd885a42434
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: business_deal
+  pattern_family: market
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-heldout-022
+  query: MA voter campaign
+  question_type: acronym_short
+  acronym: MA
+  anchor: 5a29ec6515102c1a
+  answerable: true
+  expected_answer: Better Medicare Alliance's 'I'm an MA Voter' ad campaign before 2026 open enrollment and the
+    midterms.
+  relevant:
+  - stories:
+    - 5a29ec6515102c1a
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: advocacy_campaign
+  pattern_family: policy_and_research
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-023
+  query: SCAN chief clinical officer
+  question_type: acronym_short
+  acronym: SCAN
+  anchor: bbb6559c60460427
+  answerable: true
+  expected_answer: SCAN Health Plan named Gabriel Waterman, MD, chief clinical officer (Sept. 25, 2026).
+  relevant:
+  - stories:
+    - bbb6559c60460427
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: leadership_change
+  pattern_family: market
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-024
+  query: GLP-1 spending BCBS Massachusetts
+  question_type: acronym_short
+  acronym: GLP
+  anchor: 75e8e10d3469065d
+  answerable: true
+  expected_answer: GLP-1 spending rose 84% in a year at BCBS Massachusetts, driven by utilization (Oct. 2026 study).
+  relevant:
+  - stories:
+    - 75e8e10d3469065d
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: study_or_report
+  pattern_family: policy_and_research
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-025
+  query: HHS MA audits hearing
+  question_type: acronym_short
+  acronym: HHS
+  anchor: 54fc3e9d81d516a7
+  answerable: true
+  expected_answer: Federal judges pushed back on HHS arguments at a hearing in an MA audits lawsuit (Oct. 2026).
+  relevant:
+  - stories:
+    - 54fc3e9d81d516a7
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: lawsuit_against_government
+  pattern_family: enforcement_and_litigation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-026
+  query: AHA lab fee schedule comments
+  question_type: acronym_short
+  acronym: AHA
+  anchor: 1997cd71a23aea18
+  answerable: true
+  expected_answer: AHA comments to CMS on preliminary CY 2027 clinical laboratory fee schedule rates (Oct. 21, 2026).
+  relevant:
+  - stories:
+    - 1997cd71a23aea18
+    grade: 2
+  - stories:
+    - 34b3b90064fae02e
+    - 21c889a2dc9f173d
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: comment_letter
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-heldout-027
+  query: CY 2027 ESRD final rule
+  question_type: acronym_short
+  acronym: CY
+  anchor: 1459c754ce210d7d
+  answerable: true
+  expected_answer: CMS's CY 2027 ESRD prospective payment system final rule (CMS-1846-F).
+  relevant:
+  - stories:
+    - 1459c754ce210d7d
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: final_rule
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-028
+  query: ACHP legislative champions
+  question_type: acronym_short
+  acronym: ACHP
+  anchor: 1bb25b5ffd3f45c3
+  answerable: true
+  expected_answer: ACHP named Sens. Angus King and John Curtis its 2026 Legislative Champions for protecting Star
+    Ratings incentives.
+  relevant:
+  - stories:
+    - 1bb25b5ffd3f45c3
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: advocacy_campaign
+  pattern_family: policy_and_research
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-029
+  query: Oz CHOICE small businesses
+  question_type: acronym_short
+  acronym: CHOICE
+  anchor: 5a8eeeab2d90f751
+  answerable: true
+  expected_answer: CMS Administrator Oz urged small employers to consider CHOICE arrangements (Sept. 2026).
+  relevant:
+  - stories:
+    - 5a8eeeab2d90f751
+    grade: 2
+  - stories:
+    - 2ecbfd751cf64f8a
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: program_announcement
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-heldout-030
+  query: OIG Tennessee Medicaid overpayments
+  question_type: acronym_short
+  acronym: OIG
+  anchor: 7f5fb78798f57a83
+  answerable: true
+  expected_answer: OIG found Tennessee Medicaid claimed $59.3M improperly for children's case management services
+    (Sept. 2026).
+  relevant:
+  - stories:
+    - 7f5fb78798f57a83
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: enforcement_or_program_integrity
+  pattern_family: enforcement_and_litigation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-031
+  query: HCA Mission noncompliance
+  question_type: acronym_short
+  acronym: HCA
+  anchor: 84ce42491a73a115
+  answerable: true
+  expected_answer: Dogwood Health Trust told the NC attorney general HCA is in potential noncompliance with the
+    Mission Hospital agreement.
+  relevant:
+  - stories:
+    - 84ce42491a73a115
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: enforcement_or_program_integrity
+  pattern_family: enforcement_and_litigation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-032
+  query: ACCESS launch event
+  question_type: acronym_short
+  acronym: ACCESS
+  anchor: 48c8aa0f59e8a651
+  answerable: true
+  expected_answer: CMS planned a launch event for the ACCESS chronic care model (Aug. 2026).
+  relevant:
+  - stories:
+    - 48c8aa0f59e8a651
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: program_announcement
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-033
+  query: CHIP gender-affirming care rule
+  question_type: acronym_short
+  acronym: CHIP
+  anchor: 5d6ff5706db535bc
+  answerable: true
+  expected_answer: CMS finalized a ban on federal Medicaid and CHIP funding for gender-affirming care for children
+    (Aug. 2026).
+  relevant:
+  - stories:
+    - 5d6ff5706db535bc
+    - c395c64d1d7cc95b
+    - c2c3d078ca22ee07
+    - b03bedb8ed3413d6
+    - 272308d0e92669bc
+    - cde619b684fbd17c
+    grade: 2
+  - stories:
+    - 283c2b08ef0c545a
+    grade: 1
+  - stories:
+    - ce86d6712e3f094c
+    grade: 1
+  - stories:
+    - 6a79dde51057d5e3
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: final_rule
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted
+- id: news-heldout-034
+  query: FDA DeepHealth ultrasound
+  question_type: acronym_short
+  acronym: FDA
+  anchor: b7c703222ad18b62
+  answerable: true
+  expected_answer: DeepHealth got FDA clearance for an AI breast ultrasound reading tool (Aug. 2026).
+  relevant:
+  - stories:
+    - b7c703222ad18b62
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: regulatory_approval
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-035
+  query: FTC CVS insulin settlement
+  question_type: acronym_short
+  acronym: FTC
+  anchor: 95b90caa9136dc74
+  answerable: true
+  expected_answer: The FTC and CVS Health agreed to settle the PBM insulin pricing suit (July 2026).
+  relevant:
+  - stories:
+    - 95b90caa9136dc74
+    - a53df8b7ed3ae5a6
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: enforcement_or_program_integrity
+  pattern_family: enforcement_and_litigation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-036
+  query: FY 2027 LTCH final rule
+  question_type: acronym_short
+  acronym: FY
+  anchor: ed01ad1209bb2c8b
+  answerable: true
+  expected_answer: CMS's FY 2027 long-term care hospital final rule, a 2.3% payment update (July 2026).
+  relevant:
+  - stories:
+    - ed01ad1209bb2c8b
+    - 20e15465f561dcde
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: final_rule
+  pattern_family: regulation
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-037
+  query: KFF dual-eligible
+  question_type: acronym_short
+  acronym: KFF
+  anchor: 8b3f063d1e9b57af
+  answerable: true
+  expected_answer: KFF's facts on Medicare-Medicaid dual-eligible individuals (about 12 million people).
+  relevant:
+  - stories:
+    - 8b3f063d1e9b57af
+    - a7d63340fb51afa1
+    - 782f346b6a5dd19c
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: study_or_report
+  pattern_family: policy_and_research
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-038
+  query: OMB information collection
+  question_type: acronym_short
+  acronym: OMB
+  anchor: af84ea048370be24
+  answerable: true
+  expected_answer: A CMS Paperwork Reduction Act notice of an information collection submitted for OMB review (Oct.
+    29, 2026); the summary does not name the collection.
+  relevant: []
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  vetting: rejected
+  note: generic PRA notice; the summary does not name the collection
+  vetting_tiers:
+    query: rejected
+- id: news-heldout-039
+  query: Clover board US senator
+  question_type: acronym_short
+  acronym: US
+  anchor: b3fcc7d39b69c64d
+  answerable: true
+  expected_answer: Clover Health added former U.S. Sen. Robert Torricelli and MedPAC commissioner Brian Miller to
+    its board (Sept. 2026).
+  relevant:
+  - stories:
+    - b3fcc7d39b69c64d
+    grade: 2
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: leadership_change
+  pattern_family: market
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+- id: news-heldout-040
+  query: IBX ASC ownership
+  question_type: acronym_short
+  acronym: IBX
+  anchor: f1b81dbb1df94260
+  answerable: true
+  expected_answer: Independence Blue Cross took an ownership stake in a surgery center company and explained why
+    (Oct. 2026).
+  relevant:
+  - stories:
+    - f1b81dbb1df94260
+    grade: 2
+  - stories:
+    - a9bdc67681ca4b80
+    grade: 1
+  distractors: []
+  failure_mode_targeted: Short query led by an acronym; held out from condition design.
+  query_source: drafted
+  pattern: business_deal
+  pattern_family: market
+  vetting: accepted
+  note: ''
+  vetting_tiers:
+    query: accepted
+    grade_2: accepted
+    grade_1: accepted

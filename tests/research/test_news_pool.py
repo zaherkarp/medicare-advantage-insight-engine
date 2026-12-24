@@ -244,6 +244,10 @@ def test_evaluator_and_pool_refuse_an_unfrozen_question_file(tmp_path):
         "2026-12-22-lexical-d",
         "2026-12-22-short-e",
         "2026-12-22-lexical-e",
+        "2026-12-24-heldout-frozen",
+        "2026-12-24-heldout-pooled",
+        "2026-12-24-pattern-frozen",
+        "2026-12-24-pattern-pooled",
     ],
 )
 def test_committed_short_runs_reproduce(run_dir):
@@ -322,3 +326,47 @@ def test_condition_e_drops_payer_aliases():
     assert "WellCare" in d_table.expansions("Centene CHOICE")
     assert "WellCare" not in e_table.expansions("Centene CHOICE")
     assert "Affordable Care Act" in e_table.expansions("ACA subsidies")
+
+
+def test_precision_at_counts_each_unit_once():
+    """Two copies of one event earn one hit; an empty ranking scores 0."""
+    from ma_signal_monitor.research.news import metrics as M
+
+    units = [{"stories": ["a", "a2"], "grade": 2}, {"stories": ["b"], "grade": 1}]
+    assert M.precision_at(["a", "a2", "x", "b"], units, 4) == 0.5
+    assert M.precision_at([], units, 10) == 0.0
+    assert M.precision_at(["a"], [], 10) is None
+
+
+def test_heldout_and_pattern_sets_are_frozen_and_scored_by_family():
+    """The new sets load as frozen; the held-out run reports pattern families."""
+    from ma_signal_monitor.research.news import evaluate as E
+    from ma_signal_monitor.research.news import questions as Q
+
+    pat = Q.load_frozen(ROOT / "evals" / "news" / "questions-pattern.yaml")
+    assert len(pat["questions"]) == 8
+    res = E.run(
+        conditions=("B",), questions=ROOT / "evals" / "news" / "questions-heldout.yaml"
+    )
+    fam = res["by_family"]["B"]
+    assert sum(v["n"] for v in fam.values()) == 37
+    assert "pattern family" in E.report(res)
+
+
+def test_same_event_as_joins_an_existing_unit():
+    # A pooled story that reports an event already in a unit joins that unit
+    # (so the event still counts once); a target that is not one unit of the
+    # same grade is refused rather than silently becoming a new unit.
+    q = {"id": "q1", "relevant": [{"stories": ["a"], "grade": 2}], "distractors": []}
+
+    def pool(j):
+        qs = [{"id": "q1", "judgments": [j]}]
+        return {
+            "_meta": {"status": "frozen", "content_sha256": questions_sha256(qs)},
+            "questions": qs,
+        }
+
+    out = P.merged_units([q], pool({"story": "b", "grade": 2, "same_event_as": "a"}))
+    assert out["q1"] == [{"stories": ["a", "b"], "grade": 2}]
+    with pytest.raises(P.PoolError):
+        P.merged_units([q], pool({"story": "b", "grade": 1, "same_event_as": "a"}))
