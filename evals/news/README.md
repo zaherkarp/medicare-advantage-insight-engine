@@ -38,6 +38,10 @@ python -m ma_signal_monitor.research.news.snapshot fetch --dir evals/news/<new-d
 | `pool-2026-12-20-short.yaml` | Every condition's top 10 for the short queries, minus stories already judged. Graded by Claude and accepted as drafted, not reviewed item by item. Frozen 2026-12-20. |
 | `pool-2026-12-22-short-d.yaml` | Condition D's top 10 for the short queries, minus stories already judged: five stories, all for news-short-009, all grade 0. Owner accepted each grade. Frozen 2026-12-22. |
 | `pool-2026-12-22-short-e.yaml` | Condition E's top 10 for the short queries, minus stories already judged: four stories (news-short-003, 029), all grade 0. Owner accepted each grade. Frozen 2026-12-22. |
+| `questions-heldout.yaml` | 37 held-out acronym queries (3 more rejected), written after conditions D and E were fixed, each tagged with an event pattern and family. Vetted tier by tier. Frozen 2026-12-23. |
+| `questions-pattern.yaml` | 8 pattern queries (e.g. "lawsuit against CMS") whose answer is every story of a kind. Vetted tier by tier. Frozen 2026-12-24. |
+| `pool-2026-12-24-heldout.yaml` | Every condition's top 10 for the held-out set, minus stories already judged. Positives vetted tier by tier; grade-0 stories not reviewed item by item. Frozen 2026-12-24. |
+| `pool-2026-12-24-pattern.yaml` | The same for the pattern queries. Frozen 2026-12-24. |
 
 Scores against `questions.yaml` alone and scores with the pool added are
 reported as separate runs under `experiments/news/`. The pool never edits the
