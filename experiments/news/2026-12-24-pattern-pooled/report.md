@@ -1,6 +1,6 @@
 # News track: lexical results (pooled judgments)
 
-Run 2026-12-24T04:14:50+00:00 at commit `cd9036de977c`; snapshot `fc5139d1c335`, questions `evals/news/questions-pattern.yaml` `1f3ccd8cca46` (8 scored).
+Run 2026-12-24T04:15:45+00:00 at commit `68c42c268d43`; snapshot `fc5139d1c335`, questions `evals/news/questions-pattern.yaml` `1f3ccd8cca46` (8 scored).
 
 Judgments: the frozen set plus pool `evals/news/pool-2026-12-24-pattern.yaml` (content `6480095cfdc7`, depth 10), which adds 10 units.
 
@@ -21,6 +21,7 @@ Judgments: the frozen set plus pool `evals/news/pool-2026-12-24-pattern.yaml` (c
 | ndcg@10 | 0.364 | 0.288 | 0.283 | 0.461 | 0.488 | 0.489 | 0.489 |
 | recall@50_strict | 0.266 | 0.161 | 0.161 | 0.681 | 0.711 | 0.702 | 0.702 |
 | recall@50_lenient | 0.231 | 0.114 | 0.114 | 0.658 | 0.683 | 0.679 | 0.679 |
+| precision@10_lenient | 0.300 | 0.200 | 0.200 | 0.450 | 0.463 | 0.463 | 0.463 |
 | empty result on answerable | 2/8 | 2/8 | 2/8 | 0/8 | 0/8 | 0/8 | 0/8 |
 | abstained on unanswerable | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 |
 
