@@ -91,6 +91,14 @@ def score_question(
             out[f"recall@{k}_{level}"] = M.recall_at(ranking, units, k, level)
         out[f"mrr_{level}"] = M.reciprocal_rank(ranking, units, level)
     out["ndcg@10"] = M.ndcg_at(ranking, units, 10)
+    if q["question_type"] == "pattern":
+        # Pattern queries have more relevant units than a top 10 holds, so
+        # recall@10 is capped. They also get precision@10 (share of the top
+        # 10 that hit a graded unit, lenient) and recall@50. Added only for
+        # this type so committed runs on other sets reproduce unchanged.
+        for level in ("strict", "lenient"):
+            out[f"recall@50_{level}"] = M.recall_at(ranking, units, 50, level)
+        out["precision@10_lenient"] = M.precision_at(ranking, units, 10)
     out["unit_ranks"] = M.first_ranks(ranking, units)
     return out
 
@@ -118,6 +126,22 @@ def by_type(per_q: list[dict], cond: str, key: str) -> dict:
         if r["answerable"]:
             groups[r["question_type"]].append(r["conditions"][cond][key])
     return {t: {"n": len(v), "mean": _mean(v)} for t, v in sorted(groups.items())}
+
+
+def by_family(per_q: list[dict], cond: str) -> dict:
+    """MRR strict and nDCG@10 per pattern family (held-out set only)."""
+    groups: dict[str, list] = defaultdict(list)
+    for r in per_q:
+        if r["answerable"] and r.get("pattern_family"):
+            groups[r["pattern_family"]].append(r["conditions"][cond])
+    return {
+        f: {
+            "n": len(v),
+            "mrr_strict": _mean([x["mrr_strict"] for x in v]),
+            "ndcg@10": _mean([x["ndcg@10"] for x in v]),
+        }
+        for f, v in sorted(groups.items())
+    }
 
 
 def compare(per_q: list[dict], a: str, b: str) -> dict:
@@ -235,6 +259,13 @@ def run(
                 "query": q["query"],
                 "question_type": q["question_type"],
                 "answerable": q["answerable"],
+                # Present only on sets that tag patterns, so older committed
+                # runs keep their exact per-question records.
+                **(
+                    {"pattern_family": q["pattern_family"]}
+                    if q.get("pattern_family")
+                    else {}
+                ),
                 "conditions": {
                     c: score_question(
                         q,
@@ -266,6 +297,12 @@ def run(
         "by_type_recall@10_lenient": {
             c: by_type(per_q, c, "recall@10_lenient") for c in conditions
         },
+        # Only for sets whose questions carry a pattern family.
+        **(
+            {"by_family": {c: by_family(per_q, c) for c in conditions}}
+            if any(r.get("pattern_family") for r in per_q)
+            else {}
+        ),
         "comparisons": {
             f"{a}->{b}": compare(per_q, a, b)
             for a, b in PAIRS
@@ -322,6 +359,10 @@ def report(res: dict) -> str:
     ]
     metric_rows = [f"recall@{k}_{lvl}" for lvl in ("strict", "lenient") for k in M.KS]
     metric_rows += ["mrr_strict", "mrr_lenient", "ndcg@10"]
+    # Rows that only pattern-query sets record (absent keys render as n/a,
+    # so they are listed only when the first condition has them).
+    extra = ["recall@50_strict", "recall@50_lenient", "precision@10_lenient"]
+    metric_rows += [m for m in extra if agg[conds[0]].get(m) is not None]
     for m in metric_rows:
         lines.append(f"| {m} | " + " | ".join(_f(agg[c].get(m)) for c in conds) + " |")
     lines.append(
@@ -370,6 +411,20 @@ def report(res: dict) -> str:
             )
             + " |"
         )
+    if "by_family" in res:
+        lines += ["", "## MRR strict / nDCG@10 by pattern family", ""]
+        lines.append("| Family (n) | " + " | ".join(conds) + " |")
+        lines.append("|---|" + "---|" * len(conds))
+        for f, cell in res["by_family"][conds[0]].items():
+            lines.append(
+                f"| {f} ({cell['n']}) | "
+                + " | ".join(
+                    f"{_f(res['by_family'][c][f]['mrr_strict'])} / "
+                    f"{_f(res['by_family'][c][f]['ndcg@10'])}"
+                    for c in conds
+                )
+                + " |"
+            )
     ba = res["b_abstention"]
     lines += [
         "",

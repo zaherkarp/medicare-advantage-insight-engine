@@ -322,3 +322,28 @@ def test_condition_e_drops_payer_aliases():
     assert "WellCare" in d_table.expansions("Centene CHOICE")
     assert "WellCare" not in e_table.expansions("Centene CHOICE")
     assert "Affordable Care Act" in e_table.expansions("ACA subsidies")
+
+
+def test_precision_at_counts_each_unit_once():
+    """Two copies of one event earn one hit; an empty ranking scores 0."""
+    from ma_signal_monitor.research.news import metrics as M
+
+    units = [{"stories": ["a", "a2"], "grade": 2}, {"stories": ["b"], "grade": 1}]
+    assert M.precision_at(["a", "a2", "x", "b"], units, 4) == 0.5
+    assert M.precision_at([], units, 10) == 0.0
+    assert M.precision_at(["a"], [], 10) is None
+
+
+def test_heldout_and_pattern_sets_are_frozen_and_scored_by_family():
+    """The new sets load as frozen; the held-out run reports pattern families."""
+    from ma_signal_monitor.research.news import evaluate as E
+    from ma_signal_monitor.research.news import questions as Q
+
+    pat = Q.load_frozen(ROOT / "evals" / "news" / "questions-pattern.yaml")
+    assert len(pat["questions"]) == 8
+    res = E.run(
+        conditions=("B",), questions=ROOT / "evals" / "news" / "questions-heldout.yaml"
+    )
+    fam = res["by_family"]["B"]
+    assert sum(v["n"] for v in fam.values()) == 37
+    assert "pattern family" in E.report(res)

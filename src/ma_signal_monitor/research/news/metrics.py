@@ -60,6 +60,19 @@ def reciprocal_rank(ranking: list[str], units: list[dict], level: str) -> float 
     return 1.0 / min(ranks) if ranks else 0.0
 
 
+def precision_at(ranking: list[str], units: list[dict], k: int = 10) -> float | None:
+    """Share of the top-k positions holding a story from a graded (1 or 2) unit.
+
+    Each unit is credited once, at its first story, so a second copy of the
+    same event does not raise precision. Divided by k even when fewer than k
+    stories are returned, so an empty result scores 0. None with no units.
+    """
+    if not units:
+        return None
+    ranks = first_ranks(ranking, units)
+    return sum(1 for r in ranks if r is not None and r <= k) / k
+
+
 def ndcg_at(ranking: list[str], units: list[dict], k: int = 10) -> float | None:
     """Graded nDCG with gain = grade, each unit credited once at its first rank."""
     if not units:
