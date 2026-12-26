@@ -1,9 +1,14 @@
 """Tests for scripts/archive_guard.py, the CI archive-restore safety guard."""
 
+import os
 import sqlite3
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
+
+import pytest
+import yaml
 
 # scripts/ isn't an installed package; add it to sys.path for direct import,
 # mirroring the sys.path insertion scripts themselves use for src/ (see e.g.
@@ -47,14 +52,30 @@ def _seed(db_path: Path, n: int) -> None:
 class TestValidate:
     """`archive_guard.py validate <db_path>`."""
 
-    def test_valid_archive_passes_and_reports_row_count(self, tmp_path, capsys):
+    @pytest.mark.parametrize("row_count", [1, 5])
+    def test_valid_archive_passes_and_reports_row_count(
+        self, tmp_path, capsys, row_count
+    ):
         db_path = tmp_path / "archive.db"
-        _seed(db_path, 5)
+        _seed(db_path, row_count)
 
         exit_code = archive_guard.main(["validate", str(db_path)])
 
         assert exit_code == 0
-        assert capsys.readouterr().out.strip() == "5"
+        assert capsys.readouterr().out.strip() == str(row_count)
+
+    def test_schema_valid_archive_with_no_stories_fails(self, tmp_path, capsys):
+        db_path = tmp_path / "archive.db"
+        _seed(db_path, 0)
+        original_bytes = db_path.read_bytes()
+
+        exit_code = archive_guard.main(["validate", str(db_path)])
+
+        assert exit_code == 1
+        output = capsys.readouterr()
+        assert output.out == ""
+        assert "no stories" in output.err
+        assert db_path.read_bytes() == original_bytes
 
     def test_missing_file_fails(self, tmp_path, capsys):
         db_path = tmp_path / "nope.db"
@@ -107,6 +128,71 @@ class TestRowcount:
 
         assert exit_code == 0
         assert capsys.readouterr().out.strip() == "0"
+
+
+@pytest.mark.parametrize(
+    ("matched_key", "allow_cold_start", "row_count", "expected_code", "expected_rows"),
+    [
+        ("state-db-prior", "", 0, 1, None),
+        ("state-db-prior", "true", 0, 1, None),
+        ("state-db-prior", "", 1, 0, 1),
+        ("", "", None, 1, None),
+        ("", "true", None, 0, 0),
+    ],
+    ids=[
+        "empty-matched-archive",
+        "cold-start-permission-does-not-excuse-empty-match",
+        "populated-matched-archive",
+        "cache-miss-without-permission",
+        "explicitly-allowed-cache-miss",
+    ],
+)
+def test_deploy_restore_gate(
+    tmp_path, matched_key, allow_cold_start, row_count, expected_code, expected_rows
+):
+    """Exercise the real workflow gate offline, without cache or deploy steps."""
+    repo = Path(__file__).resolve().parents[1]
+    workflow = yaml.safe_load((repo / ".github/workflows/deploy-pages.yml").read_text())
+    script = next(
+        step["run"]
+        for step in workflow["jobs"]["build-deploy"]["steps"]
+        if step.get("name")
+        == "Validate restored archive (or confirm a genuine cold start)"
+    )
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts/archive_guard.py").write_bytes(
+        (repo / "scripts/archive_guard.py").read_bytes()
+    )
+    db_path = tmp_path / "data/state.db"
+    db_path.parent.mkdir()
+    if row_count is not None:
+        _seed(db_path, row_count)
+    original_bytes = db_path.read_bytes() if db_path.exists() else None
+    github_env = tmp_path / "github-env"
+    github_env.write_text("")
+
+    result = subprocess.run(
+        ["bash", "--noprofile", "--norc", "-e", "-o", "pipefail", "-c", script],
+        cwd=tmp_path,
+        env={
+            "PATH": str(Path(sys.executable).parent) + os.pathsep + os.defpath,
+            "MATCHED_KEY": matched_key,
+            "ALLOW_COLD_START": allow_cold_start,
+            "GITHUB_ENV": str(github_env),
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == expected_code, result.stdout + result.stderr
+    assert github_env.read_text() == (
+        "" if expected_rows is None else f"ARCHIVE_ROWS_BEFORE={expected_rows}\n"
+    )
+    if original_bytes is None:
+        assert not db_path.exists()
+    else:
+        assert db_path.read_bytes() == original_bytes
 
 
 class TestCompare:

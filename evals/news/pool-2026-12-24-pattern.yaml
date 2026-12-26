@@ -1,0 +1,210 @@
+# News retrieval track: pooled judgments for the pattern set, all conditions' top 10 (FROZEN 2026-12-24).
+# Do not edit: a revision is a new dated file.
+_meta:
+  status: frozen 2026-12-24 after owner vetting tier by tier
+  depth: 10
+  conditions:
+  - A0
+  - A1u
+  - A1
+  - B
+  - C
+  - D
+  - E
+  snapshot_sha256: fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad
+  questions_sha256: 1f3ccd8cca46fe2dc117d2117926e32e2ca87f6e4a02b58bd712065ea97c5680
+  grades:
+    2: directly answers
+    1: related, partially answers
+    0: not relevant
+  blind: no condition recorded; stories sorted by id
+  excludes: []
+  unit_rule: each newly judged story with grade 1 or 2 is its own unit, unless same_event_as names a story
+    in an existing unit reporting the same event, which it joins
+  how_judged: Drafted by Claude from title and summary with the question in view; positives shown to the
+    owner as tier 2 (grade 2) and tier 3 (grade 1) and accepted; all other pooled stories graded 0.
+  vetting: owner accepted tier 2 and tier 3 (2026-12-24); grade-0 stories were not reviewed item by item
+  frozen_at: '2026-12-24'
+  content_sha256: 14a2c5c286e0cfaed3552072f8f3e3a937d8af3634a121185d72512946c31717
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8;
+    see ma_signal_monitor.research.news.questions.questions_sha256
+  revised: '2026-12-24, before merge: same_event_as added so same-event stories join existing units (Codex
+    review on PR 128); grades unchanged'
+questions:
+- id: news-pattern-001
+  query: lawsuit against CMS
+  judgments:
+  - story: 001315d58d5ea456
+    grade: 0
+    reason: not an answer to this query
+  - story: 15c40091af76b2e8
+    grade: 0
+    reason: not an answer to this query
+  - story: 2f4ba37ccdbe09a2
+    grade: 0
+    reason: not an answer to this query
+  - story: 46d21eb75f876c1b
+    grade: 0
+    reason: not an answer to this query
+  - story: 54fc3e9d81d516a7
+    grade: 2
+    reason: owner-accepted draft
+  - story: a1c3b79c6e41b4a2
+    grade: 0
+    reason: not an answer to this query
+  - story: bba353a67c9d1c35
+    grade: 0
+    reason: not an answer to this query
+  - story: cedb81c43d62df17
+    grade: 0
+    reason: not an answer to this query
+  - story: d9acdf6d9be611a9
+    grade: 0
+    reason: not an answer to this query
+  - story: f3fe17c3a8b19680
+    grade: 0
+    reason: not an answer to this query
+- id: news-pattern-002
+  query: Star Ratings lawsuit
+  judgments:
+  - story: 4a71ee6205d11c41
+    grade: 0
+    reason: not an answer to this query
+  - story: 83a72c828dde3404
+    grade: 0
+    reason: not an answer to this query
+  - story: 946e6bd6e67699c6
+    grade: 1
+    reason: owner-accepted draft
+  - story: 9cb19516d97816c2
+    grade: 0
+    reason: not an answer to this query
+  - story: cfff4c98dca6b71c
+    grade: 0
+    reason: not an answer to this query
+- id: news-pattern-003
+  query: insurer hospital contract dispute
+  judgments:
+  - story: 8177cfdfe6a49c74
+    grade: 0
+    reason: not an answer to this query
+  - story: 95d2ee97e55baf16
+    grade: 2
+    reason: owner-accepted draft
+  - story: ad3134d12c23b0d8
+    grade: 0
+    reason: not an answer to this query
+  - story: c607924720187942
+    grade: 0
+    reason: not an answer to this query
+  - story: c85b33a247f41576
+    grade: 1
+    reason: owner-accepted draft
+  - story: e95e649c1def8997
+    grade: 0
+    reason: not an answer to this query
+  - story: f1b81dbb1df94260
+    grade: 0
+    reason: not an answer to this query
+  - story: f52fc76a63288408
+    grade: 1
+    reason: owner-accepted draft
+- id: news-pattern-004
+  query: Medicare Advantage upcoding enforcement
+  judgments:
+  - story: 60c47e30d19c007f
+    grade: 0
+    reason: not an answer to this query
+  - story: 7ba7b8a48c8eeb46
+    grade: 2
+    reason: owner-accepted draft
+  - story: 810226d60c4bf658
+    grade: 0
+    reason: not an answer to this query
+  - story: 9f0193ddc04259e1
+    grade: 0
+    reason: not an answer to this query
+  - story: a58ecfaeab97e7eb
+    grade: 0
+    reason: not an answer to this query
+  - story: ec8b53ccad5e007f
+    grade: 0
+    reason: not an answer to this query
+  - story: fb5db13891a983cf
+    grade: 0
+    reason: not an answer to this query
+- id: news-pattern-005
+  query: PBM reform
+  judgments:
+  - story: 66fa20d3d7fba53e
+    grade: 0
+    reason: not an answer to this query
+  - story: 7cd9505a75615254
+    grade: 0
+    reason: not an answer to this query
+  - story: 8f72fd5955221c0b
+    grade: 0
+    reason: not an answer to this query
+  - story: 90cf1a35faef9b00
+    grade: 0
+    reason: not an answer to this query
+  - story: caea5a6dd2502488
+    grade: 0
+    reason: not an answer to this query
+  - story: d1535d1fd249f5a8
+    grade: 0
+    reason: not an answer to this query
+- id: news-pattern-006
+  query: Medicare Advantage plan exits 2027
+  judgments:
+  - story: 15b553748b8e5030
+    grade: 0
+    reason: not an answer to this query
+  - story: 4d647a00f5bfaeeb
+    grade: 0
+    reason: not an answer to this query
+  - story: 5916e21823a58c60
+    grade: 0
+    reason: not an answer to this query
+  - story: 73d0574faab6d833
+    grade: 0
+    reason: not an answer to this query
+  - story: 90ff90403265a020
+    grade: 0
+    reason: not an answer to this query
+  - story: af181bed5c7b1075
+    grade: 0
+    reason: not an answer to this query
+  - story: ec0f1342b2de97f2
+    grade: 1
+    reason: owner-accepted draft
+  - story: f9b56cf0f34e1826
+    grade: 0
+    reason: not an answer to this query
+- id: news-pattern-007
+  query: prior authorization changes
+  judgments: []
+- id: news-pattern-008
+  query: CY 2027 final rule
+  judgments:
+  - story: 08e2d1eec408bf1f
+    grade: 0
+    reason: not an answer to this query
+  - story: 21c889a2dc9f173d
+    grade: 0
+    reason: not an answer to this query
+  - story: 5e0d698dea5c3a19
+    grade: 2
+    reason: owner-accepted draft
+    same_event_as: c6a9a100fb2fed14
+  - story: 6fb19470c8b55784
+    grade: 2
+    reason: owner-accepted draft
+    same_event_as: c6a9a100fb2fed14
+  - story: 8f6a1ac7bd7db488
+    grade: 0
+    reason: not an answer to this query
+  - story: f62219c2f472d28e
+    grade: 2
+    reason: owner-accepted draft
+    same_event_as: 60df9a2796a37e00

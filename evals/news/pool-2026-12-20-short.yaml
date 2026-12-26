@@ -1,0 +1,1354 @@
+# News retrieval track: pooled judgments for the short acronym queries (FROZEN 2026-12-20).
+# Grades accepted as drafted, not reviewed item by item. Do not edit: a revision is a new dated file.
+_meta:
+  status: frozen 2026-12-20; grades accepted as drafted, not reviewed item by item
+  depth: 10
+  conditions:
+  - A0
+  - A1u
+  - A1
+  - B
+  - C
+  snapshot_sha256: fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad
+  questions_sha256: 368f93de88b96aafdb11b1d607c29705e84b0f66861e953fe56d0a60824b53b8
+  grades:
+    2: directly answers
+    1: related, partially answers
+    0: not relevant
+  blind: no condition recorded; stories sorted by id
+  excludes: []
+  unit_rule: each newly judged story with grade 1 or 2 is its own unit
+  how_judged: Judged by Claude from each story's title and summary, with the question and its expected
+    answer in view and no record of which condition returned the story. Grade 1 for a related or earlier/later
+    stage of the same event, a final rule where the query asks for the proposal or the reverse, or a roundup
+    that plausibly includes it; otherwise 0.
+  vetting: accepted as drafted, not reviewed item by item (owner, 2026-12-20); the owner may revisit it
+    later
+  frozen_at: '2026-12-20'
+  content_sha256: c4e225639be9a85321c6021470597d03faaa7f6cb3314722e64c9125665b3a56
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8;
+    see ma_signal_monitor.research.news.questions.questions_sha256
+questions:
+- id: news-short-001
+  query: CMS work requirements delay
+  judgments:
+  - story: 2fc494b513857828
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 35383d40de616a5c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 41587f785a68862b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 459341a70a3db572
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 4b822e3a6834b43e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 88d715fb0a8ddc2e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8b5aaf8971dd0a3a
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 9001143fad2f571c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 92b3534faeeeb4de
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 9ff11b58182e4db2
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: cc4866a918c24e03
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e981bb8cf75c3143
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-002
+  query: Optum AI claims
+  judgments:
+  - story: 0bd543434f43008d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1f14427e33266334
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 303c5f7dcddc6ce9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 3ab4acbd04802e77
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 4645b7d779f1de9f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6bac61adfc366d90
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 805be6e4399e7d8e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 9cedcddb1a04f91e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 9e10d2d5bb56f4d1
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: d0d21d6082aa501e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: dd98cca299c4c125
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e828765eba0d5fa9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: efe9efab6e22a916
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-003
+  query: Aetna ACA exit
+  judgments:
+  - story: 15b553748b8e5030
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 4d647a00f5bfaeeb
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 508a713f5fd46e0f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 59caa033fdc32201
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 621e6a0ab4f646cc
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 73d0574faab6d833
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 74dfea18093aa2d3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7661b82645790ae4
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 94a64ea2397fbdd7
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: a26775b3ff30db2f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ad84dfd885a42434
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c8a327dd79c6bbf2
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: cea27c0b29c29efd
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ef998283aa146696
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-004
+  query: BCBS Massachusetts Q3
+  judgments:
+  - story: 0150968906568e6e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 24f585c4b49a5283
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 5071c7408150d04e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 5c48f9d360212618
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 75e8e10d3469065d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7aa1c21018f6bf79
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 88c255a8a05fcf42
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8d7a229cd2fce739
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: a8082b1a08c141cf
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f4bd2276aa7aca59
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: fd7262dc4a4a6e49
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-005
+  query: CVS GLP-1 net price
+  judgments:
+  - story: 1e14291417a03bd9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 51ec00e1b5aa81f5
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 74823607fb2f1fa0
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 95b90caa9136dc74
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b0dbbdcce3e6a281
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b762405d8e63208a
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c95722e003ab9a78
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: cea27c0b29c29efd
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e6300bae7f2c0794
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-006
+  query: MA provider directories rule
+  judgments:
+  - story: 0aa2098897ef5ec6
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1f15990ce5e83002
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 48879978355a36d5
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 88043ab9faaa6672
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c395c64d1d7cc95b
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-007
+  query: SCAN lawsuit
+  judgments:
+  - story: 05bb8b7b58f1180f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1623cae8b581b612
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 3dc0272bd1a85e71
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 5ff220ff735bbf59
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6abc9529ed4b56bc
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6eb43e001785ec2e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ab7d04f1748b7a29
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: bbb6559c60460427
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ca2c3bb254591300
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-008
+  query: GLP-1 coverage ACHP
+  judgments:
+  - story: 1a9cdfe70a64c9bb
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1bb25b5ffd3f45c3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1e14291417a03bd9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 51ec00e1b5aa81f5
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 74625bff311cd5e1
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ab0fad0cddad06ca
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b0dbbdcce3e6a281
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: cfff4c98dca6b71c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ec1f39e8adcfa714
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-009
+  query: Mount Carmel HHS
+  judgments:
+  - story: 093202a2854fb393
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 19b6a0b2816e84e1
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1c7db6e71960adb3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6a79dde51057d5e3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6aa5f776dab6396b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 784d8f699a8d0b7c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ab5ec02d954c72e5
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b498b1b1a01179d2
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: bade9f3326c0b12e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c8508e8415b09df9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ca0b9982f18368e1
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e1dea8763ee0a56b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e39c772cd522a3a1
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e9de69afb5a76b9a
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: efab1cf5dd014768
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f7dd364de135f1be
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-010
+  query: AHA Jefferson Aetna
+  judgments:
+  - story: 16bf2e8b0019bcab
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1997cd71a23aea18
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1fb297071df20406
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 3a1364a3e9391d2e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 74dfea18093aa2d3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 9fb287aebbec489e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: a95857100576eb53
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ad84dfd885a42434
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: bd19017507b77228
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: cea27c0b29c29efd
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ef6a2a4eb0b31e1c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ef998283aa146696
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f49690f279f120f5
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f9e6b35241a029c7
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-011
+  query: CY 2027 physician fee schedule
+  judgments:
+  - story: 08e2d1eec408bf1f
+    grade: 1
+    reason: The CY 2027 PFS proposed rule or comments on it; proposed, not the final rule.
+  - story: 21c889a2dc9f173d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 34b3b90064fae02e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 84d346b8f2c5c761
+    grade: 1
+    reason: The CY 2027 PFS proposed rule or comments on it; proposed, not the final rule.
+  - story: 861b049133810397
+    grade: 1
+    reason: The CY 2027 PFS proposed rule or comments on it; proposed, not the final rule.
+  - story: 9ff11b58182e4db2
+    grade: 1
+    reason: The RPM restriction delay, one provision of the final rule.
+  - story: df75d988819e5370
+    grade: 1
+    reason: The CY 2027 PFS proposed rule or comments on it; proposed, not the final rule.
+- id: news-short-012
+  query: ACHP risk adjustment
+  judgments:
+  - story: 6cf4ba3573768448
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8d88b116df8b63bf
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ad7b740992dd2e55
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: bac6adbd73c5fb46
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c5a38d5f2be4e64e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: dccd18edb829f9ec
+    grade: 1
+    reason: ACHP recommendations to CMS whose summary matches the anchor's (state directed payments).
+  - story: dd621d9aaf6b78d0
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e2f6f5d5961c265f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ec1f39e8adcfa714
+    grade: 1
+    reason: ACHP recommendations to CMS that include simplifying risk adjustment.
+- id: news-short-013
+  query: Centene CHOICE
+  judgments:
+  - story: 00d76efbbfbf1c83
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 0345b54b8d72befc
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 208a6e7579702b99
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 2ecbfd751cf64f8a
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6aa5f776dab6396b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 744e19083743d2d8
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7cd9505a75615254
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7e408df66736277c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: a8390dae2792e608
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b2ba93db2021bdea
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-014
+  query: OIG UnitedHealthcare Texas
+  judgments:
+  - story: 027fa3015a3af4aa
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 0345b54b8d72befc
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 0bd543434f43008d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1bfca62281a799e2
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 2c40650dc7f078fd
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 303c5f7dcddc6ce9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 33b9894097366fd5
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 4645b7d779f1de9f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 64e8df3e1a041cdb
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 66c398cc68dd8666
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7f5fb78798f57a83
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 805be6e4399e7d8e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e828765eba0d5fa9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: efab1cf5dd014768
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-015
+  query: HCA insurer lawsuits
+  judgments:
+  - story: 08a633694bd0228f
+    grade: 1
+    reason: Roundup of health system vs payer lawsuits; plausibly includes HCA's.
+  - story: 117aefb59a2221c1
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 54d7a8dce440c68f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b841ca97a3e96296
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c43176f59ce830e9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f4221b16253acad7
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-016
+  query: ACCESS model expansion
+  judgments:
+  - story: 60491237289d1c0b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 750fe3e456dc1982
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8138f6116b3e63ec
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 90ca9fcfab351282
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b0dbbdcce3e6a281
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b2dbe08ef5b494ea
+    grade: 1
+    reason: Participants joining the ACCESS model; about the model, not its expansion.
+- id: news-short-017
+  query: Molina Florida CHIP
+  judgments:
+  - story: 003336909245ae53
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 230d047afcc11c10
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 272308d0e92669bc
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 2f1d719aa7776719
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 529844ee711fb0e3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 5d6ff5706db535bc
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 744e19083743d2d8
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8584f79ea8be0854
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 95e08942b02662f0
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ab5ec02d954c72e5
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b03bedb8ed3413d6
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c2edbce61c16db81
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c395c64d1d7cc95b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: cde619b684fbd17c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: d057aa4cba1d4c1a
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e038ea8d2ef44ab3
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-018
+  query: FDA CMS AI states
+  judgments:
+  - story: 2a42e7316dd11ece
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 35383d40de616a5c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 396b279e3a9c48b9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 41c24ac4154d0a15
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 4bb775615eb75206
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 664c3bebf9e875a6
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6a575e4062b08041
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 784d8f699a8d0b7c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ab3a88124ddb3c01
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b7c703222ad18b62
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-019
+  query: FTC Hims
+  judgments:
+  - story: 8dc0cb6e1dcaeca0
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 95b90caa9136dc74
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: a53df8b7ed3ae5a6
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ab3a88124ddb3c01
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c5b815969d58f8c3
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-020
+  query: FY 2027 hospice wage index
+  judgments:
+  - story: 20e15465f561dcde
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 39da0370129b9fe6
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 3af8a3f337152294
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 473b3fc6ec57ab21
+    grade: 2
+    reason: Reports the finalized FY 2027 hospice payment update.
+  - story: 6c71e91135fd8f8f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8d9b24d9748ba2b5
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b965f129c2e02780
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c05765eb0c5c93f3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e184d362287bea91
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ed01ad1209bb2c8b
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-021
+  query: KFF drug plans counties
+  judgments:
+  - story: 2abb0354c658fad0
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 71b90eb4013e4a4e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 9eefaca9e72598fd
+    grade: 2
+    reason: The county-level MA drug plan availability analysis for 2027 behind the 193-county finding.
+  - story: ab7d04f1748b7a29
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ac601955c06cc47d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: d18466805eebd70c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: d22b4a70ba2f53ab
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e4ebd000e3afb774
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-022
+  query: OMB Review Choice Demonstration
+  judgments:
+  - story: 0345b54b8d72befc
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7489e2adb021ee96
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7f1c8a141c6fad11
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 93bd066e2d550823
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 9753c003036f349d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ac638e9becd5a0b6
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: af84ea048370be24
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b2ba93db2021bdea
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: d057aa4cba1d4c1a
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ecf5cfd9cc322ba4
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-023
+  query: US News Medicare Advantage
+  judgments:
+  - story: 0cc32bbb9b307999
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1973d2dc2b027818
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 2c2869c9697ed9ff
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 2d9cdaa22ba67bee
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 44cdbd84afc30a15
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6159c1a80868253a
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7b068358ef756143
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 805be6e4399e7d8e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 87433e8dccf2d717
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 91a843a9bfbe047e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 92d0501eb39492a7
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 94ab3181babb40d7
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: a475012d4158e4ea
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: aa470764feafb9de
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ab7d04f1748b7a29
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e17fcd0de7ee18e6
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e18eb1a05749b943
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f9e6b35241a029c7
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: feb9ae90e1e3041a
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-024
+  query: IBX Jefferson contract
+  judgments:
+  - story: 0cc46b40dc844d54
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1756c59ba6a5312d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 476401f9471bfdb3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8fad3d4674fc9f54
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: a9bdc67681ca4b80
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e64207ea65fe2131
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e91f421faff147eb
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f1b81dbb1df94260
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-026
+  query: RCM staffing AI
+  judgments:
+  - story: 020f25412a5012c4
+    grade: 1
+    reason: RCM workload and AI adoption, without the staffing-crunch framing.
+  - story: 19236b6a88d87725
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 3e90652321b830f3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7811030188b9130c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7a52982c83a1cd79
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7e842d2e3b925192
+    grade: 1
+    reason: AI-powered RCM tools gaining traction with providers.
+  - story: 810226d60c4bf658
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 85981d74afa6024d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: d11fbadd07cbf1af
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-027
+  query: ACO Shared Savings proposals
+  judgments:
+  - story: 67ea6c74954530a4
+    grade: 1
+    reason: The final rule's Shared Savings provisions; final, not the proposals.
+  - story: 84d346b8f2c5c761
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 861b049133810397
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: bc338b6f2a562758
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e68ad21bcef5a75e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f189d14508aec5fb
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f4b540fd7d97831c
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-028
+  query: AMA provider directory standard
+  judgments:
+  - story: 030907d23694d33b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 06968c4e3731c4a8
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 28e05b07af8503bf
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 5e550bd0af93c7b6
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 69a3d1f149daf803
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6a6a5dc80c8a870d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6bf8cfbc71c4ed93
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: be6ecf76ec92c94b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ce2e1612fa774dad
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: cfbc9f5e7bf28ead
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-029
+  query: UnitedHealthcare ASC study
+  judgments:
+  - story: 001315d58d5ea456
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 0bd543434f43008d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 17b1de5c19f9ceda
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 303c5f7dcddc6ce9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 4645b7d779f1de9f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 805be6e4399e7d8e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8f6a1ac7bd7db488
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 9fda8481491a72b4
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: a9bdc67681ca4b80
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c6965e25a961e246
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c6a9a100fb2fed14
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: d54406bd7538ac55
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: da019d66f255e4bc
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e828765eba0d5fa9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f1b81dbb1df94260
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: fb3bf06be06eb872
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-030
+  query: CCF provider tax comments
+  judgments:
+  - story: 0aa2098897ef5ec6
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1f15990ce5e83002
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 2c77db87c6fa665c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 2fc494b513857828
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 30e9bd0bbd222945
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 48879978355a36d5
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8ddbf057e32bf8cb
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f10ca1e63b39a0e2
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: fa92282b41a6bb43
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-031
+  query: DME enrollment final rule
+  judgments:
+  - story: 2bcbc6ab51bfeaef
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 4796daf6f6613709
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 66317a770bc9a641
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: d524152281da9060
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: d9ec1bb0a83d7247
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: f62219c2f472d28e
+    grade: 1
+    reason: The CY 2027 home health final rule without its DME or enrollment policies (same call as 75bb77).
+- id: news-short-032
+  query: DOJ upcoding crackdown
+  judgments:
+  - story: 0455d842fb4f8d3b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 330153c4b05e9b44
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 504bb03b9b9e844b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 810226d60c4bf658
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: a0afbc4cd61183e1
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: a58ecfaeab97e7eb
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: df8e34eb892de228
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-033
+  query: IRS UnitedHealth probe
+  judgments:
+  - story: 0455d842fb4f8d3b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 0bd543434f43008d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 303c5f7dcddc6ce9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 3ab4acbd04802e77
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 4645b7d779f1de9f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 516307bedddf350b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 61366e8bc75955d4
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 75254d4937dba147
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 805be6e4399e7d8e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8f5e115224821775
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b45f8acb9b56d37b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e828765eba0d5fa9
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e8d06da3454b64bd
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-034
+  query: NCQA ratings ACHP
+  judgments:
+  - story: 1a9cdfe70a64c9bb
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 1bb25b5ffd3f45c3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 305c13500668b4ba
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 5e713b888483c008
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 61819c32c861fcf2
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6842c3c2087bd700
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 75d9e8a35360eb18
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8ddbf057e32bf8cb
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 9462ce783fcc47eb
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ec1f39e8adcfa714
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-035
+  query: rural EMS Missouri
+  judgments:
+  - story: 0a79330fedaf12b0
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 307420c83030156a
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 379ea3aec8d43455
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 722410975489f1dd
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 75cecfcd0bcce0dc
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7a70f8e060a85a0b
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: d2d3dd5af5a4dbc4
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ed65704df9b605da
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-036
+  query: GE HealthCare orders
+  judgments:
+  - story: 19e1cc2ae97418d2
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 529844ee711fb0e3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6a79dde51057d5e3
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7129934e658e9cef
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 92c961f17d9bb5b7
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: abc19e2e06119033
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: db7d456f19467044
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ee90f900cdf3fa1e
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-037
+  query: HCSC Medicare Advantage footprint
+  judgments:
+  - story: 0f3d707d1101fc71
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 2365347fce00cb7d
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 2ab570405a39b9c1
+    grade: 1
+    reason: Ranking of MA insurers by 2027 county exits; plausibly includes HCSC's cuts.
+  - story: 2c6e872be80945e1
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 40910f2687ad8df6
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 59caa033fdc32201
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 88a5a2c5cd00ec42
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c5d5549e2a60da54
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-038
+  query: ICHRA CHOICE rebrand
+  judgments:
+  - story: 00d76efbbfbf1c83
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 0345b54b8d72befc
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 2ecbfd751cf64f8a
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 7e408df66736277c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b2ba93db2021bdea
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e0dcd1963b220973
+    grade: 1
+    reason: Centene CHOICE launch that notes the recent ICHRA rebrand.
+  - story: e137afefcb933090
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ffe98415e03daa28
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-039
+  query: IDR payer costs
+  judgments:
+  - story: 2bcbc6ab51bfeaef
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 409bdbfea6081cfe
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6859625def34c16a
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6b42a55f6c88533c
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ad3134d12c23b0d8
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ad69e7e2d096798c
+    grade: 1
+    reason: Health plans fixing out-of-network claims before they reach IDR.
+  - story: c77834d7279837fd
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e1c75da7fdc4603e
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: e38c32af5df6fbb5
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-040
+  query: IRF team meeting enforcement
+  judgments:
+  - story: 59caa033fdc32201
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 60c47e30d19c007f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 68b0dd61495b9811
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 6c71e91135fd8f8f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 93bd066e2d550823
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: a3e7c9d3eb2ee9a8
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: b965f129c2e02780
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: fb280e660ee7e921
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: fb5db13891a983cf
+    grade: 0
+    reason: Does not report the asked-about event.
+- id: news-short-041
+  query: 2027 OPPS proposed rule
+  judgments:
+  - story: 08e2d1eec408bf1f
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 5e0d698dea5c3a19
+    grade: 1
+    reason: The CY 2027 OPPS final rule; final, not the proposed rule.
+  - story: 7c68b068482bff7a
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 84d346b8f2c5c761
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 8f0cce36f629cf07
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: c6a9a100fb2fed14
+    grade: 1
+    reason: CMS fact sheet on the CY 2027 OPPS final rule.
+- id: news-short-043
+  query: RHTP funds states
+  judgments:
+  - story: 34e5e65ba473cccd
+    grade: 1
+    reason: A rural health funding announcement of the kind RHTP state awards take; RHTP not named.
+  - story: 3562349cb02453f1
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 3d23c9e714aaa361
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 4f584de4c617d001
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 5d6ff5706db535bc
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: 60c319b55c1ddf75
+    grade: 0
+    reason: Does not report the asked-about event.
+  - story: ce86d6712e3f094c
+    grade: 0
+    reason: Does not report the asked-about event.

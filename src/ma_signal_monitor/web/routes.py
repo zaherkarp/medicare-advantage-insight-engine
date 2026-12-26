@@ -87,6 +87,25 @@ class FeedbackIn(BaseModel):
     comment: str | None = Field(default=None, max_length=2000)
 
 
+def _public_silent_sources(health: dict[str, dict], config) -> list[dict]:
+    """Expose health metadata without passing operational errors to templates."""
+    from ma_signal_monitor.source_health import flag_silent_sources
+
+    public_health = {
+        name: {
+            "first_attempt_at": entry["first_attempt_at"],
+            "last_attempt_at": entry["last_attempt_at"],
+            "last_persisted_at": entry["last_persisted_at"],
+            "attempts": entry["attempts"],
+            "last_status": entry["last_status"]
+            if entry["last_status"] in {"ok", "empty", "error"}
+            else "unknown",
+        }
+        for name, entry in health.items()
+    }
+    return flag_silent_sources(public_health, config)
+
+
 def _story_view(row: sqlite3.Row) -> dict:
     """Turn a stories row into a template-friendly dict (JSON fields parsed)."""
     published = row["published_date"]
@@ -890,12 +909,10 @@ def register_routes(app: FastAPI, templates: Jinja2Templates) -> None:
         store = request.app.state.store
         default_cadence = f"every {config.ingest_interval_hours}h"
 
-        from ma_signal_monitor.source_health import flag_silent_sources
-
         health = store.get_source_fetch_health(
             lookback_days=max(60, config.source_silent_days * 2)
         )
-        silent = {f["source_name"]: f for f in flag_silent_sources(health, config)}
+        silent = {f["source_name"]: f for f in _public_silent_sources(health, config)}
 
         # Group by the first tag for a tidy directory layout.
         groups: dict[str, list] = {}
@@ -1552,6 +1569,15 @@ def register_routes(app: FastAPI, templates: Jinja2Templates) -> None:
         if row is None:
             raise HTTPException(status_code=404, detail="Story not found")
         view = _story_view(row)
+        # The eligibility badge audits the gate's keep/drop decisions, so it
+        # shows only when the gate is on. The rescue flag also stores a tier on
+        # every new story; without this the story page would publish it.
+        if not config.ma_eligibility_gate:
+            view = {**view, "eligibility_tier": None, "eligibility_reason": None}
+        # An editor's note from config/corrections.yaml, if this story has one.
+        # The summary above it stays the source's own words (see
+        # config.StoryCorrection for why the quote is never edited).
+        correction = config.corrections.get(item_id)
         # Link into the scoped timeline the same way the card captions do:
         # exactly one payer group → its payer timeline; else a real topic →
         # its topic timeline; else no link.
@@ -1576,6 +1602,7 @@ def register_routes(app: FastAPI, templates: Jinja2Templates) -> None:
                 "feedback": store.get_feedback_summary(item_id),
                 "also_covered": also_covered,
                 "timeline_href": timeline_href,
+                "correction": correction,
             },
         )
 
@@ -1644,12 +1671,10 @@ def register_routes(app: FastAPI, templates: Jinja2Templates) -> None:
         source_yield = store.get_source_yield(config.min_relevance_score)
         flagged = flag_low_yield_sources(source_yield, config)
         flagged_names = {f["source"] for f in flagged}
-        from ma_signal_monitor.source_health import flag_silent_sources
-
         source_health = store.get_source_fetch_health(
             lookback_days=max(60, config.source_silent_days * 2)
         )
-        silent_sources = flag_silent_sources(source_health, config)
+        silent_sources = _public_silent_sources(source_health, config)
         from ma_signal_monitor.trends import sparkline
 
         trend = store.get_weekly_counts(weeks=12, min_score=config.archive_min_score)

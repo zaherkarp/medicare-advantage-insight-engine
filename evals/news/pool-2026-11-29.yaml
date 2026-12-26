@@ -1,0 +1,814 @@
+# News retrieval track: pooled judgments (FROZEN 2026-11-29).
+# Do not edit: any change breaks content_sha256 and merged_units() refuses the file.
+_meta:
+  status: frozen 2026-11-29 after owner vetting (all drafted grades accepted)
+  depth: 10
+  conditions:
+  - A0
+  - A1u
+  - A1
+  - B
+  snapshot_sha256: fc5139d1c33524818b3da31208aabc049977c93824eee30280d1f451e3b85fad
+  questions_sha256: 1ac15119811b5fa6c672bb5de3a10e94e963d8fec7853ba76742cc79f4995c38
+  grades:
+    2: directly answers
+    1: related, partially answers
+    0: not relevant
+  blind: no condition recorded; stories sorted by id
+  unit_rule: each newly judged story with grade 1 or 2 is its own unit
+  how_judged: Judged by Claude from each story's title and summary, with the question and its expected
+    answer in view and no record of which condition returned the story. A summary that does not mention
+    the asked-about entity or event gets 0, except roundups that plausibly include it, which get 1 with
+    that stated.
+  frozen_at: '2026-11-29'
+  content_sha256: 73a78643fd8f0543c9d0a0db32e2e82d1af492dbce5ec7b9dd49e04d8642f667
+  content_sha256_rule: sha256 of the questions list as JSON with sorted keys, separators (',', ':'), UTF-8;
+    see ma_signal_monitor.research.news.questions.questions_sha256
+questions:
+- id: news-dev-001
+  query: SCAN Health Plan star ratings lawsuit
+  judgments:
+  - story: 4a71ee6205d11c41
+    grade: 0
+    reason: Not about SCAN's suit.
+  - story: 54d7a8dce440c68f
+    grade: 0
+    reason: Not about SCAN's suit.
+  - story: 766d0564842a5b6c
+    grade: 0
+    reason: Not about SCAN's suit.
+  - story: 80dc796ac6b703e4
+    grade: 0
+    reason: Not about SCAN's suit.
+  - story: 827041b75a7fc9f6
+    grade: 0
+    reason: Not about SCAN's suit.
+  - story: 83a72c828dde3404
+    grade: 0
+    reason: Not about SCAN's suit.
+  - story: cfff4c98dca6b71c
+    grade: 0
+    reason: Not about SCAN's suit.
+- id: news-dev-002
+  query: Humana quarterly dividend
+  judgments:
+  - story: 00ecf672546b3ae5
+    grade: 0
+    reason: Not Humana's dividend.
+  - story: 1583c9c0249c3567
+    grade: 0
+    reason: Not Humana's dividend.
+  - story: 27fe1e8f60444709
+    grade: 0
+    reason: Not Humana's dividend.
+  - story: 40910f2687ad8df6
+    grade: 0
+    reason: Not Humana's dividend.
+  - story: 555eab6f676cedca
+    grade: 0
+    reason: Not Humana's dividend.
+- id: news-dev-003
+  query: Anthem Medicare Advantage risk adjustment False Claims Act case
+  judgments:
+  - story: 369949b4a27c15af
+    grade: 0
+    reason: Not the Anthem case.
+  - story: 6cf4ba3573768448
+    grade: 0
+    reason: Not the Anthem case.
+  - story: ad7b740992dd2e55
+    grade: 0
+    reason: Not the Anthem case.
+  - story: bac6adbd73c5fb46
+    grade: 0
+    reason: Not the Anthem case.
+  - story: bd208f0ed957a2d4
+    grade: 0
+    reason: Not the Anthem case.
+  - story: c5a38d5f2be4e64e
+    grade: 0
+    reason: Not the Anthem case.
+  - story: dd621d9aaf6b78d0
+    grade: 0
+    reason: Not the Anthem case.
+  - story: e2f6f5d5961c265f
+    grade: 0
+    reason: Not the Anthem case.
+  - story: fddbb82df43581cc
+    grade: 0
+    reason: Not the Anthem case.
+- id: news-dev-004
+  query: CVS lawsuit over Medicare Advantage star ratings
+  judgments:
+  - story: 1e94c9e86e314b6f
+    grade: 0
+    reason: Not CVS's suit.
+  - story: 4a71ee6205d11c41
+    grade: 0
+    reason: Not CVS's suit.
+  - story: 766d0564842a5b6c
+    grade: 0
+    reason: Not CVS's suit.
+  - story: 80dc796ac6b703e4
+    grade: 0
+    reason: Not CVS's suit.
+  - story: 827041b75a7fc9f6
+    grade: 0
+    reason: Not CVS's suit.
+  - story: 87433e8dccf2d717
+    grade: 0
+    reason: Not CVS's suit.
+  - story: cfff4c98dca6b71c
+    grade: 0
+    reason: Not CVS's suit.
+  - story: f4221b16253acad7
+    grade: 0
+    reason: Not CVS's suit.
+  - story: feb9ae90e1e3041a
+    grade: 1
+    reason: Roundup of 2027 star-ratings suits; may include CVS, but its summary names no payer.
+- id: news-dev-005
+  query: IDR entities denied recertification
+  judgments:
+  - story: 3d1a32d02dcf300f
+    grade: 0
+    reason: Not about IDR recertification decisions.
+  - story: ad3134d12c23b0d8
+    grade: 0
+    reason: Not about IDR recertification decisions.
+  - story: ad69e7e2d096798c
+    grade: 0
+    reason: Not about IDR recertification decisions.
+  - story: b8182c70782bad15
+    grade: 0
+    reason: Not about IDR recertification decisions.
+  - story: c77834d7279837fd
+    grade: 0
+    reason: Not about IDR recertification decisions.
+  - story: ed286f376eee6a69
+    grade: 0
+    reason: Not about IDR recertification decisions.
+- id: news-dev-006
+  query: RPM third-party vendor payment delay
+  judgments:
+  - story: 448d2aede510714a
+    grade: 0
+    reason: Not about remote patient monitoring.
+  - story: 4b01047eaed743c8
+    grade: 0
+    reason: Not about remote patient monitoring.
+  - story: b25525d7e793859f
+    grade: 0
+    reason: Not about remote patient monitoring.
+  - story: c3952770731894ba
+    grade: 0
+    reason: Not about remote patient monitoring.
+  - story: d69321416e314010
+    grade: 0
+    reason: Not about remote patient monitoring.
+- id: news-dev-007
+  query: QBP spending 2026
+  judgments:
+  - story: 2c4821fe51ae120b
+    grade: 0
+    reason: Not about quality bonus spending.
+  - story: 4ab8b833487c3d2c
+    grade: 0
+    reason: Not about quality bonus spending.
+  - story: 53ed9f5a1534cd0a
+    grade: 0
+    reason: Not about quality bonus spending.
+  - story: 75e8e10d3469065d
+    grade: 0
+    reason: Not about quality bonus spending.
+  - story: 782f346b6a5dd19c
+    grade: 0
+    reason: Not about quality bonus spending.
+  - story: ca927ee7d277158a
+    grade: 0
+    reason: Not about quality bonus spending.
+  - story: d3a57847e792f828
+    grade: 0
+    reason: Not about quality bonus spending.
+  - story: de4f97e7ae5fde0f
+    grade: 0
+    reason: Not about quality bonus spending.
+  - story: fb280e660ee7e921
+    grade: 0
+    reason: Not about quality bonus spending.
+  - story: fdabada91e738c32
+    grade: 0
+    reason: Not about quality bonus spending.
+- id: news-dev-008
+  query: special needs plan footprint changes for 2027
+  judgments:
+  - story: 2ab570405a39b9c1
+    grade: 0
+    reason: Not about special needs plans for 2027.
+  - story: 2abb0354c658fad0
+    grade: 0
+    reason: Not about special needs plans for 2027.
+  - story: 2c2869c9697ed9ff
+    grade: 0
+    reason: Not about special needs plans for 2027.
+  - story: 53aa7573b89d98fc
+    grade: 0
+    reason: Not about special needs plans for 2027.
+  - story: 6abc9529ed4b56bc
+    grade: 0
+    reason: Not about special needs plans for 2027.
+  - story: 92d0501eb39492a7
+    grade: 0
+    reason: Not about special needs plans for 2027.
+  - story: d5cbaf94c7a19bf6
+    grade: 1
+    reason: Says several payers stay in MA for 2027 only through special needs plans.
+  - story: dc968ee0e52c1e1a
+    grade: 0
+    reason: Not about special needs plans for 2027.
+  - story: e02bf40687cc4ada
+    grade: 1
+    reason: Says MA growth continues to be driven by special needs plans.
+- id: news-dev-009
+  query: what did CMS rename ICHRA to
+  judgments:
+  - story: 4b822e3a6834b43e
+    grade: 0
+    reason: Does not say ICHRA was renamed.
+  - story: 7f5fb78798f57a83
+    grade: 0
+    reason: Does not say ICHRA was renamed.
+  - story: 821a714ee89a2a98
+    grade: 0
+    reason: Does not say ICHRA was renamed.
+  - story: 8b595734be287972
+    grade: 0
+    reason: Does not say ICHRA was renamed.
+  - story: b0ca061236da4562
+    grade: 0
+    reason: Does not say ICHRA was renamed.
+  - story: c9b53ce2812a0ed7
+    grade: 0
+    reason: Does not say ICHRA was renamed.
+  - story: e6053da7e33385ea
+    grade: 0
+    reason: Does not say ICHRA was renamed.
+  - story: e96712493522f957
+    grade: 0
+    reason: Does not say ICHRA was renamed.
+- id: news-dev-010
+  query: BCBSMA quarterly financial results
+  judgments:
+  - story: 1583c9c0249c3567
+    grade: 0
+    reason: Not BCBS Massachusetts results.
+  - story: 27fe1e8f60444709
+    grade: 0
+    reason: Not BCBS Massachusetts results.
+  - story: 35a69d13c9861b91
+    grade: 0
+    reason: Not BCBS Massachusetts results.
+  - story: 3798f66992ea8f75
+    grade: 0
+    reason: Not BCBS Massachusetts results.
+  - story: 4ef62945b988d78a
+    grade: 0
+    reason: Not BCBS Massachusetts results.
+  - story: 555eab6f676cedca
+    grade: 0
+    reason: Not BCBS Massachusetts results.
+  - story: 74dfea18093aa2d3
+    grade: 0
+    reason: Not BCBS Massachusetts results.
+  - story: be6ef99d307c8137
+    grade: 0
+    reason: Not BCBS Massachusetts results.
+- id: news-dev-011
+  query: IBX Medicare Advantage coding settlement
+  judgments:
+  - story: 25eef08082e7bb52
+    grade: 0
+    reason: Not the Independence Blue Cross settlement.
+  - story: 34351836520e5807
+    grade: 0
+    reason: Not the Independence Blue Cross settlement.
+  - story: 6cf4ba3573768448
+    grade: 0
+    reason: Not the Independence Blue Cross settlement.
+  - story: 7ba7b8a48c8eeb46
+    grade: 0
+    reason: Not the Independence Blue Cross settlement.
+  - story: 8d88b116df8b63bf
+    grade: 0
+    reason: Not the Independence Blue Cross settlement.
+  - story: b3288b673b2eabb3
+    grade: 0
+    reason: Not the Independence Blue Cross settlement.
+  - story: bac6adbd73c5fb46
+    grade: 0
+    reason: Not the Independence Blue Cross settlement.
+  - story: c5a38d5f2be4e64e
+    grade: 0
+    reason: Not the Independence Blue Cross settlement.
+  - story: e2f6f5d5961c265f
+    grade: 0
+    reason: Not the Independence Blue Cross settlement.
+  - story: ef6a2a4eb0b31e1c
+    grade: 0
+    reason: Not the Independence Blue Cross settlement.
+- id: news-dev-012
+  query: Medicare coverage of weight-loss drugs
+  judgments:
+  - story: 3352cbe0469d9646
+    grade: 0
+    reason: Not Medicare coverage of GLP-1 or weight-loss drugs.
+  - story: 3426884b3d50fe4d
+    grade: 0
+    reason: Not Medicare coverage of GLP-1 or weight-loss drugs.
+  - story: 3f88526e90fccead
+    grade: 0
+    reason: Not Medicare coverage of GLP-1 or weight-loss drugs.
+  - story: 6b42a55f6c88533c
+    grade: 0
+    reason: Not Medicare coverage of GLP-1 or weight-loss drugs.
+  - story: 74625bff311cd5e1
+    grade: 0
+    reason: Not Medicare coverage of GLP-1 or weight-loss drugs.
+  - story: 75bfa6466eca420f
+    grade: 0
+    reason: Not Medicare coverage of GLP-1 or weight-loss drugs.
+  - story: ab0fad0cddad06ca
+    grade: 0
+    reason: Not Medicare coverage of GLP-1 or weight-loss drugs.
+  - story: c3107168d08a926c
+    grade: 0
+    reason: Not Medicare coverage of GLP-1 or weight-loss drugs.
+  - story: cdc70abf3e019171
+    grade: 0
+    reason: Not Medicare coverage of GLP-1 or weight-loss drugs.
+- id: news-dev-013
+  query: inaccurate provider directories in Medicare Advantage
+  judgments:
+  - story: 05fe18fb8f9462c2
+    grade: 0
+    reason: Not about provider directories.
+  - story: 64a1687480879f44
+    grade: 0
+    reason: Not about provider directories.
+  - story: e17fcd0de7ee18e6
+    grade: 0
+    reason: Not about provider directories.
+- id: news-dev-014
+  query: Humana sells stake in its senior primary care clinics
+  judgments:
+  - story: 00ecf672546b3ae5
+    grade: 0
+    reason: Not the Humana CenterWell deal.
+  - story: 17b1de5c19f9ceda
+    grade: 0
+    reason: Not the Humana CenterWell deal.
+  - story: 27788eb9d541d398
+    grade: 0
+    reason: Not the Humana CenterWell deal.
+  - story: 4645b7d779f1de9f
+    grade: 0
+    reason: Not the Humana CenterWell deal.
+  - story: c3e0c17420656a0e
+    grade: 0
+    reason: Not the Humana CenterWell deal.
+  - story: d54406bd7538ac55
+    grade: 0
+    reason: Not the Humana CenterWell deal.
+- id: news-dev-015
+  query: Medicare Improvement Fund premium rebate
+  judgments:
+  - story: 287d972fe43c2b72
+    grade: 0
+    reason: Not the $90 premium rebate.
+  - story: 3b126b42ef08ad48
+    grade: 0
+    reason: Not the $90 premium rebate.
+  - story: 4b044c51b96b99cc
+    grade: 0
+    reason: Not the $90 premium rebate.
+  - story: 5a4df1a7ee8c4a1e
+    grade: 0
+    reason: Not the $90 premium rebate.
+  - story: 648213f52e5b3023
+    grade: 0
+    reason: Not the $90 premium rebate.
+  - story: 6dd4590707395129
+    grade: 0
+    reason: Not the $90 premium rebate.
+  - story: 8ac9fcd881b57852
+    grade: 0
+    reason: Not the $90 premium rebate.
+  - story: a40f020eefc85a5b
+    grade: 0
+    reason: Not the $90 premium rebate.
+- id: news-dev-017
+  query: which insurers gained or lost in the 2027 star ratings
+  judgments:
+  - story: 1973d2dc2b027818
+    grade: 0
+    reason: Does not say which insurers gained or lost in 2027 ratings.
+  - story: 30ad79d92199e95d
+    grade: 1
+    reason: Overall 2027 results (71% in 4+ star plans), not by insurer.
+  - story: 4a71ee6205d11c41
+    grade: 1
+    reason: CMS fact sheet on the 2027 ratings; overall, not by insurer.
+  - story: 69ea513923f5a81a
+    grade: 1
+    reason: Lists the 2027 five-star plans; partly answers who did well.
+  - story: 9cb19516d97816c2
+    grade: 0
+    reason: Does not say which insurers gained or lost in 2027 ratings.
+  - story: c5d5549e2a60da54
+    grade: 2
+    reason: Names Humana as the biggest winner in the 2027 ratings.
+  - story: cc937ff7ce861ac3
+    grade: 0
+    reason: Does not say which insurers gained or lost in 2027 ratings.
+  - story: cfff4c98dca6b71c
+    grade: 1
+    reason: Says ACHP member plans led the 2027 ratings; a group, not insurers.
+  - story: e4ac122c11e73998
+    grade: 0
+    reason: Does not say which insurers gained or lost in 2027 ratings.
+  - story: feb9ae90e1e3041a
+    grade: 1
+    reason: Insurers suing over their 2027 ratings, which implies losers; names none.
+- id: news-dev-018
+  query: Medicare Advantage upcoding settlements
+  judgments:
+  - story: 2c6e872be80945e1
+    grade: 0
+    reason: Not a Medicare Advantage upcoding settlement.
+  - story: 59caa033fdc32201
+    grade: 0
+    reason: Not a Medicare Advantage upcoding settlement.
+  - story: 67437a64fecfa8ac
+    grade: 0
+    reason: Not a Medicare Advantage upcoding settlement.
+  - story: a58ecfaeab97e7eb
+    grade: 0
+    reason: Not a Medicare Advantage upcoding settlement.
+  - story: b3288b673b2eabb3
+    grade: 2
+    reason: Two recent MA risk-adjustment settlements totalling about $1.1B.
+  - story: c5d5549e2a60da54
+    grade: 0
+    reason: Not a Medicare Advantage upcoding settlement.
+  - story: df8e34eb892de228
+    grade: 1
+    reason: OIG audits accusing Humana and UnitedHealthcare of upcoding; audits, not settlements.
+- id: news-dev-019
+  query: which insurers have sued CMS over their 2027 star ratings
+  judgments:
+  - story: 29769af9cab03fb7
+    grade: 0
+    reason: Not a 2027 star-ratings lawsuit.
+  - story: 4a71ee6205d11c41
+    grade: 0
+    reason: Not a 2027 star-ratings lawsuit.
+  - story: 5998a011c7d11ab0
+    grade: 0
+    reason: Not a 2027 star-ratings lawsuit.
+  - story: 827041b75a7fc9f6
+    grade: 0
+    reason: Not a 2027 star-ratings lawsuit.
+  - story: cc937ff7ce861ac3
+    grade: 0
+    reason: Not a 2027 star-ratings lawsuit.
+  - story: d2e28dcab75463b6
+    grade: 0
+    reason: Not a 2027 star-ratings lawsuit.
+  - story: e4ac122c11e73998
+    grade: 0
+    reason: Not a 2027 star-ratings lawsuit.
+- id: news-dev-020
+  query: which big insurers are pulling back from Medicare Advantage for 2027 and cutting plans
+  judgments:
+  - story: 2365347fce00cb7d
+    grade: 1
+    reason: Says some payers are slimming down MA reach; mainly about SNPs.
+  - story: 46c4c03641c036c9
+    grade: 1
+    reason: Frames major insurers pulling back from MA; mainly about SCAN's bet.
+  - story: 51f81f02f48e4990
+    grade: 1
+    reason: Large carriers cutting benefits for 2027, not plans.
+  - story: 853be84d0894dd9b
+    grade: 0
+    reason: Not about insurers pulling back from MA for 2027.
+  - story: af181bed5c7b1075
+    grade: 0
+    reason: Not about insurers pulling back from MA for 2027.
+  - story: c5d5549e2a60da54
+    grade: 0
+    reason: Not about insurers pulling back from MA for 2027.
+  - story: fb0a11b031442114
+    grade: 2
+    reason: Says 11 payers will not offer individual MA plans in 2027.
+- id: news-dev-021
+  query: how much will standalone Part D premiums change in 2027
+  judgments:
+  - story: 2abb0354c658fad0
+    grade: 0
+    reason: Not about 2027 stand-alone Part D premiums.
+  - story: 821a714ee89a2a98
+    grade: 0
+    reason: Not about 2027 stand-alone Part D premiums.
+  - story: 9753c003036f349d
+    grade: 1
+    reason: End of the Part D stabilization demonstration, which bears on PDP premiums.
+  - story: af181bed5c7b1075
+    grade: 0
+    reason: Not about 2027 stand-alone Part D premiums.
+  - story: bb3b8c16748ea7fb
+    grade: 0
+    reason: Not about 2027 stand-alone Part D premiums.
+  - story: e5b5e72d2d69d2a4
+    grade: 1
+    reason: CMS ending the Part D stabilization program, which bears on PDP premiums.
+- id: news-dev-022
+  query: what share of Medicare beneficiaries are enrolled in Medicare Advantage
+  judgments:
+  - story: 8b3f063d1e9b57af
+    grade: 0
+    reason: Does not give MA's share of Medicare enrollment.
+  - story: 8eb16e466356ec77
+    grade: 0
+    reason: Does not give MA's share of Medicare enrollment.
+  - story: 9b3aa4f608402ed4
+    grade: 0
+    reason: Does not give MA's share of Medicare enrollment.
+  - story: 9b98fe9229b7111e
+    grade: 0
+    reason: Does not give MA's share of Medicare enrollment.
+  - story: a7d63340fb51afa1
+    grade: 0
+    reason: Does not give MA's share of Medicare enrollment.
+  - story: b612399ca5c09fc3
+    grade: 0
+    reason: Does not give MA's share of Medicare enrollment.
+  - story: c0d59e87b5dadd36
+    grade: 0
+    reason: Does not give MA's share of Medicare enrollment.
+  - story: e6300bae7f2c0794
+    grade: 0
+    reason: Does not give MA's share of Medicare enrollment.
+  - story: f9e6b35241a029c7
+    grade: 0
+    reason: Does not give MA's share of Medicare enrollment.
+- id: news-dev-023
+  query: Medicare Advantage enrollment share projected for 2036
+  judgments:
+  - story: 02857061e1db85eb
+    grade: 0
+    reason: Does not give the 2036 projection.
+  - story: 0715b0cc8c476df7
+    grade: 0
+    reason: Does not give the 2036 projection.
+  - story: 2c6e872be80945e1
+    grade: 0
+    reason: Does not give the 2036 projection.
+  - story: 3c4ab1cc4af7b058
+    grade: 0
+    reason: Does not give the 2036 projection.
+  - story: 58a302d53579865a
+    grade: 0
+    reason: Does not give the 2036 projection.
+  - story: ac601955c06cc47d
+    grade: 0
+    reason: Does not give the 2036 projection.
+  - story: bb8dd0f08d314620
+    grade: 0
+    reason: Does not give the 2036 projection.
+  - story: c6abf2e7d9111e4e
+    grade: 1
+    reason: Gives the 2026 share (55% of eligible), not the 2036 projection.
+  - story: ec0f1342b2de97f2
+    grade: 0
+    reason: Does not give the 2036 projection.
+- id: news-dev-024
+  query: how many Medicare beneficiaries will have their plans terminated at the end of 2026
+  judgments:
+  - story: 0751990e0a728117
+    grade: 0
+    reason: Not about plan terminations at the end of 2026.
+  - story: 27fdb510908d98f3
+    grade: 0
+    reason: Not about plan terminations at the end of 2026.
+  - story: 568f0a6d38ee6076
+    grade: 1
+    reason: States losing the most plans in 2027; not the count of beneficiaries.
+  - story: 8512a21c81a0dae2
+    grade: 1
+    reason: 4.6 million MA enrollees had plan disruptions in 2026; a related but different count.
+  - story: 8eb16e466356ec77
+    grade: 1
+    reason: About 40,000 North Carolinians will lose plans; state-level only.
+  - story: c0d59e87b5dadd36
+    grade: 0
+    reason: Not about plan terminations at the end of 2026.
+  - story: d04480b910735879
+    grade: 0
+    reason: Not about plan terminations at the end of 2026.
+  - story: e20bd350c76f2925
+    grade: 0
+    reason: Not about plan terminations at the end of 2026.
+- id: news-dev-025
+  query: why is Providence Health Plan shutting down
+  judgments:
+  - story: 3fe20837891c6b55
+    grade: 0
+    reason: Not about Providence Health Plan.
+  - story: 8e252f6bae72edf5
+    grade: 0
+    reason: Not about Providence Health Plan.
+  - story: b89629faeafe4559
+    grade: 0
+    reason: Not about Providence Health Plan.
+  - story: ba62c8ddf4d29086
+    grade: 0
+    reason: Not about Providence Health Plan.
+  - story: dc968ee0e52c1e1a
+    grade: 0
+    reason: Not about Providence Health Plan.
+- id: news-dev-026
+  query: did the court let Aetna force Jefferson Health into arbitration over its level of severity policy
+  judgments:
+  - story: 08a633694bd0228f
+    grade: 0
+    reason: Not the Aetna-Jefferson arbitration ruling.
+  - story: 17b1de5c19f9ceda
+    grade: 0
+    reason: Not the Aetna-Jefferson arbitration ruling.
+  - story: 1ab356f83de66426
+    grade: 0
+    reason: Not the Aetna-Jefferson arbitration ruling.
+  - story: 1fb297071df20406
+    grade: 0
+    reason: Not the Aetna-Jefferson arbitration ruling.
+  - story: 3b8fe0e5ba7d8106
+    grade: 0
+    reason: Not the Aetna-Jefferson arbitration ruling.
+  - story: 58bdbcccf4802182
+    grade: 0
+    reason: Not the Aetna-Jefferson arbitration ruling.
+  - story: 6e27b12b5860d248
+    grade: 0
+    reason: Not the Aetna-Jefferson arbitration ruling.
+- id: news-dev-027
+  query: did UnitedHealth's independent audit look at how it denies claims
+  judgments:
+  - story: 16e80dbc6af56fda
+    grade: 0
+    reason: Not UnitedHealth's policy audit.
+  - story: 259b592ef93038bc
+    grade: 0
+    reason: Not UnitedHealth's policy audit.
+  - story: 3ab4acbd04802e77
+    grade: 0
+    reason: Not UnitedHealth's policy audit.
+  - story: 4645b7d779f1de9f
+    grade: 0
+    reason: Not UnitedHealth's policy audit.
+  - story: 821a714ee89a2a98
+    grade: 0
+    reason: Not UnitedHealth's policy audit.
+  - story: 8e30f6ed2422515c
+    grade: 0
+    reason: Not UnitedHealth's policy audit.
+  - story: ab776a7fbc90a716
+    grade: 0
+    reason: Not UnitedHealth's policy audit.
+  - story: ed0002ab699f6d1c
+    grade: 0
+    reason: Not UnitedHealth's policy audit.
+- id: news-dev-028
+  query: Clover Health star ratings court win appealed
+  judgments:
+  - story: 393a0fadce988061
+    grade: 0
+    reason: Not about the Clover appeal.
+  - story: 827041b75a7fc9f6
+    grade: 1
+    reason: The court-ordered 2026 recalculation; context for the appeal.
+  - story: c5d5549e2a60da54
+    grade: 0
+    reason: Not about the Clover appeal.
+  - story: e4ac122c11e73998
+    grade: 1
+    reason: CMS appealing the Georgia ruling behind the 2026 recalculations; likely the same appeal, but
+      Clover is not named.
+- id: news-dev-029
+  query: what does the end of the Part D premium stabilization demonstration mean for Medicare Advantage
+  judgments:
+  - story: 6ba55694229cee09
+    grade: 0
+    reason: Not about the Part D demonstration.
+  - story: 7f244a05792ac634
+    grade: 0
+    reason: Not about the Part D demonstration.
+  - story: 818e2da32206cd2d
+    grade: 0
+    reason: Not about the Part D demonstration.
+- id: news-dev-030
+  query: 2028 Medicare Advantage advance notice payment increase
+  judgments:
+  - story: 34351836520e5807
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 3af8a3f337152294
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 3e90652321b830f3
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 478508af0a6b0b72
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 5d997e7a1ac9ec59
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 66fa20d3d7fba53e
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 761242f1baa2910a
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: cfcc56c820e9a4fd
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: d4abf8464599baa8
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: ec1f39e8adcfa714
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+- id: news-dev-031
+  query: Kaiser Permanente lawsuit over 2027 star ratings
+  judgments:
+  - story: 1e94c9e86e314b6f
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 1ecfe2316127be2b
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 4a71ee6205d11c41
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 63129ca5f6e1807f
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 766d0564842a5b6c
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 827041b75a7fc9f6
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: cfff4c98dca6b71c
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: e34fb100a4dca234
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: f4221b16253acad7
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+- id: news-dev-032
+  query: Humana merger with Cigna
+  judgments:
+  - story: 25607f38faea98e1
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 28009c843763dd45
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 396b279e3a9c48b9
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 3c9a05ab006ea544
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 3d6b9460a03785cd
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 40910f2687ad8df6
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 7544a720ccd10101
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 7d80a688d39dbb41
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: 9fb287aebbec489e
+    grade: 0
+    reason: Unanswerable question; does not answer it.
+  - story: b3bc8e90605b9cfb
+    grade: 0
+    reason: Unanswerable question; does not answer it.
