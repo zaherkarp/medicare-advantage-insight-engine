@@ -68,6 +68,7 @@ distinct groups so `UnitedHealthcare`+`UnitedHealth` is +0.20, not +0.40.
 | `scorecard.py` | Labels-vs-archive precision/recall + FP-type breakdown, current vs candidate. |
 | `shadow_report.py` | Replays a window of the archive through the gate offline and lists which stories would leave the feed, the public drafts and the briefing. Changes nothing in production. |
 | `backtest.py` | Compares four selection policies side by side (A threshold, B gate only, C threshold plus gate-brief, D threshold minus gate noise): per-day volume over any archive window, accuracy on every labeled holdout, and the stories where A and C disagree as an unlabeled set. |
+| [`GATE_REPLAY.md`](GATE_REPLAY.md) | October diagnostic findings, the four-way replay, and the fresh acceptance run. |
 | `../../tests/test_relevance_eligibility.py` | Regression tests pinning the tier decisions on the Aug-14 cases. |
 
 ## Run it
