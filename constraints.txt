@@ -18,14 +18,14 @@
 annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0
-APScheduler==3.11.3
+APScheduler==3.11.4
 certifi==2026.11.20
 charset-normalizer==3.5.3
 click==8.5.1
 coverage==7.18.0
-fastapi==0.168.3
+fastapi==0.168.5
 feedparser==6.0.14
-feedparser-sgmllib==2.1.0
+feedparser-sgmllib==2.2.0
 h11==0.16.0
 httpcore==1.0.9
 httptools==0.9.0
@@ -39,7 +39,7 @@ packaging==26.4
 pluggy==1.7.0
 pydantic==2.14.4
 pydantic_core==2.50.5
-Pygments==2.21.0
+Pygments==2.21.1
 pytest==9.2.0
 pytest-cov==7.1.0
 python-dotenv==1.2.4
@@ -47,7 +47,7 @@ PyYAML==6.0.5
 requests==2.34.2
 responses==0.26.3
 ruff==0.17.7
-starlette==1.11.1
+starlette==1.11.2
 typing-inspection==0.4.5
 typing_extensions==4.16.0
 tzlocal==5.4.5
